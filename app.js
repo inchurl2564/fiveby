@@ -466,7 +466,7 @@
   // One screen that plays itself. Each scene: [line, line under it, columns lit, seconds to hold once it is typed].
   const u = (f, word) => `<b class="${f}">${word}</b>`;
   const SCENES = [
-    ["Become the person you’d like to be seen as.", "", 0, 1.5],
+    ["Become the person you’d like to be seen as.", "", 0, 2.2],
     ["You’re having people over on Friday.", "", 0, 1.1],
     [`What’s on the ${u("food", "stove")}?`, "", 1, 0.9],
     [`What are you ${u("style", "wearing")}?`, "", 2, 0.9],
@@ -480,9 +480,11 @@
   const LAST = SCENES.length - 1;
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   let scene = 0, playing = false, timer = 0, typing = 0;
+  let settled = false;       // has the opening line shrunk into place yet?
+  let complete = () => {};   // finishes the line being typed
 
   $("mosaic").innerHTML = FACETS.map((f, c) => f.categories.map((cat, r) =>
-    `<i data-f="${f.id}" data-col="${c}" style="--r:${4 - r}">${cat.items[0][0]}</i>`).join("")).join("");
+    `<i data-f="${f.id}" data-col="${c}" style="--r:${4 - r};--d:${c + r}">${cat.items[0][0]}</i>`).join("")).join("");
   $("choices").innerHTML = FACETS.map((f, i) => btn("choose", f.promise, `data-f="${f.id}" data-v="${f.id}" style="--r:${i}"`)).join("") +
     btn("choose", "does a bit of all of it", 'data-v="all" style="--r:5"');
 
@@ -491,11 +493,16 @@
   function drawScene(instant = calm.matches) {
     stop();
     const [line, under, lit, secs] = SCENES[scene], end = scene === LAST;
+    const big = scene === 0 && !settled;
+    $("intro").classList.toggle("opening", big);
+    $("mosaic").classList.remove("arrive");
     const h = $("line"), light = n => { for (const t of $("mosaic").children) t.classList.toggle("lit", +t.dataset.col < n); };
     // Lay the whole line out first, unseen, so nothing moves while it types.
     // Screen readers get it in one piece.
     h.innerHTML = `<span class="sr">${line.replace(/<[^>]+>/g, "")}</span><span aria-hidden="true">${
-      line.split(/(<[^>]+>)/).map(p => p[0] === "<" ? p : [...p].map(c => `<i>${c}</i>`).join("")).join("")}</span>`;
+      line.split(/(<[^>]+>)/).map(p => p[0] === "<" ? p : 
+        // The opening line moves word by word, so each word needs a box of its own.
+        scene ? letterize(p) : p.split(" ").map(w => `<span class="w">${letterize(w)}</span>`).join(letterize(" "))).join("")}</span>`;
     $("under").textContent = under;
     $("under").classList.remove("on");
     $("mosaic").hidden = end;
@@ -518,25 +525,54 @@
       clearInterval(typing);
       $("under").classList.add("on");
       $("choices").hidden = !end;
-      if (playing && !end) timer = setTimeout(() => { scene++; drawScene(); }, secs * 1000);
+      if (playing) schedule();
     };
-    if (instant) while (n < letters.length) type(); else typing = setInterval(type, TYPE_MS);
+    complete = () => { while (n < letters.length) type(); };
+    if (instant) complete(); else typing = setInterval(type, big ? 38 : TYPE_MS);
+  }
+  const letterize = text => [...text].map(c => `<i>${c}</i>`).join("");
+
+  function schedule() {
+    clearTimeout(timer);
+    if (scene === LAST) return;
+    timer = scene === 0 && !settled ? setTimeout(shrinkLine, 900) : setTimeout(advance, SCENES[scene][3] * 1000);
+  }
+
+  // Shrink the opening line into its place while the grid appears beside it.
+  function shrinkLine() {
+    stop(); complete(); stop();
+    settled = true;
+    const words = [...$("line").querySelectorAll(".w")];
+    const from = words.map(w => w.getBoundingClientRect());
+    // Keep the same line breaks at both sizes, so the words shrink as one block.
+    words.forEach((w, i) => { if (i && from[i].top - from[i - 1].top > 5) w.before(document.createElement("br")); });
+    $("line").querySelectorAll(".caret").forEach(l => l.classList.remove("caret"));
+    $("intro").classList.remove("opening");
+    $("mosaic").classList.add("arrive");
+    words.forEach((w, i) => {
+      const to = w.getBoundingClientRect(), a = from[i];
+      w.animate([
+        { transform: `translate(${a.left - to.left}px, ${a.top - to.top}px) scale(${a.height / to.height})` },
+        { transform: "none" }
+      ], { duration: 1000, easing: "cubic-bezier(.65,0,.2,1)" });
+    });
+    if (playing) schedule();
   }
   function drawReel() {
     $("reel").innerHTML = scene === LAST ? btn("replay", "Play it again", 'class="link"')
       : btn("advance", "Next", 'class="btn"') + btn("pause", playing ? "Pause" : "Play", 'class="link"');
   }
-  function play() { scene = 0; playing = !calm.matches; drawScene(); }
+  function play() { scene = 0; playing = !calm.matches; settled = calm.matches; drawScene(); }
   function stop() { clearTimeout(timer); clearInterval(typing); }
-  function advance() { if (scene < LAST) { scene++; drawScene(); } }
+  function advance() { if (scene === 0 && !settled) shrinkLine(); else if (scene < LAST) { scene++; drawScene(); } }
 
   acts.replay = play;
   acts.advance = () => { advance(); const b = $("reel").querySelector("[data-act=advance]") || $("reel").querySelector("button"); b.focus({ preventScroll: true }); };
-  acts.pause = () => { playing = !playing; drawScene(true); $("reel").querySelector("[data-act=pause]").focus(); };
+  acts.pause = () => { playing = !playing; stop(); if (playing) schedule(); else complete(); drawReel(); $("reel").querySelector("[data-act=pause]").focus(); };
   $("intro").addEventListener("click", e => { if (!e.target.closest("button")) advance(); });
   document.addEventListener("visibilitychange", () => {
     if (page !== "intro") return;
-    if (document.hidden) stop(); else drawScene(true);
+    if (document.hidden) { stop(); complete(); stop(); } else if (playing) schedule();
   });
 
   page = state.seen ? "app" : "intro";
