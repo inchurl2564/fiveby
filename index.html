@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Five by Life</title>
-<meta name="claude:search" content="Five by Life, a taste and self-improvement guide for food, style, movies, music and books. A short scrolling story leads to a shuffled evening: a dish, an outfit, a film, an album and a book in five bold colors. People keep, swap and save mixes, and tap through five by five grids of picks they already know.">
+<meta name="claude:search" content="Five by Life, a taste and self-improvement guide for food, style, movies, music and books. A short animated intro leads to a shuffled evening: a dish, an outfit, a film, an album and a book in five bold colors. People keep, swap and save mixes, and tap through five by five grids of picks they already know.">
 <meta name="description" content="Food, style, movies, music and books. Five parts of life, five picks at a time.">
-<meta name="theme-color" content="#e6ebe4">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 5'%3E%3Cpath fill='%23ff7445' d='M0 0h1v5H0z'/%3E%3Cpath fill='%232d49f0' d='M1 0h1v5H1z'/%3E%3Cpath fill='%23f3c316' d='M2 0h1v5H2z'/%3E%3Cpath fill='%23ff92c8' d='M3 0h1v5H3z'/%3E%3Cpath fill='%23087551' d='M4 0h1v5H4z'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#f0eef1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 5'%3E%3Cpath fill='%23e26d4e' d='M0 0h1v5H0z'/%3E%3Cpath fill='%232b3a67' d='M1 0h1v5H1z'/%3E%3Cpath fill='%23e3ae3b' d='M2 0h1v5H2z'/%3E%3Cpath fill='%23cda3c4' d='M3 0h1v5H3z'/%3E%3Cpath fill='%232b685b' d='M4 0h1v5H4z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -17,34 +17,15 @@
 </header>
 
 <main id="intro" hidden>
-  <section class="hook">
-    <h1>Become the person you’d like to be seen as.</h1>
-    <p>Food, style, movies, music and books. Five parts of life, five picks at a time.</p>
-    <a class="btn" href="#evening">Show me how</a>
-  </section>
-
-  <section class="evening" id="evening" aria-label="Why all five">
-    <div class="stage" aria-hidden="true"><div class="mosaic" id="mosaic"></div></div>
-    <div class="steps" id="steps">
-      <p data-n="0">You’re having people over on Friday.</p>
-      <p data-n="1">What’s on the <b class="food">stove</b>?</p>
-      <p data-n="2">What are you <b class="style">wearing</b> when you open the door?</p>
-      <p data-n="3">Someone mentions a <b class="movies">film</b> you’ve never seen.</p>
-      <p data-n="4">What’s <b class="music">playing</b>?</p>
-      <p data-n="5">Someone asks what you’ve been <b class="books">reading</b>.</p>
-      <p data-n="6">That’s all five, before dessert. <small>You don’t have to love every one of them. It’s just nice to have them handled.</small></p>
-    </div>
-  </section>
-
-  <section class="promise">
-    <h2>Start where you are. Spend what you like.</h2>
-    <p>Good taste isn’t the same as spending more. Buy the sauce or make it. Thrift the blazer. Borrow the book. Skip what isn’t you.</p>
-  </section>
-
-  <section class="buyin" id="buyin">
-    <h2>I’d like to be someone who…</h2>
-    <div class="choices" id="choices"></div>
-  </section>
+  <div class="words">
+    <h1 id="line" aria-live="polite"></h1>
+    <p id="under"></p>
+  </div>
+  <div class="scene">
+    <div class="mosaic" id="mosaic" aria-hidden="true"></div>
+    <div class="choices" id="choices" hidden></div>
+  </div>
+  <div class="reel" id="reel"></div>
 </main>
 
 <main id="app" hidden>

@@ -324,7 +324,7 @@
 
   /* ---------- actions ---------- */
 
-  function show(p) { page = p; notice = ""; mode = null; draw(); window.scrollTo({ top: 0, behavior: "instant" }); }
+  function show(p) { page = p; notice = ""; mode = null; draw(); if (p === "intro") play(); else stop(); window.scrollTo({ top: 0, behavior: "instant" }); }
   function openTab(t) {
     tab = t; sel = null; notice = "";
     mode = t === "food" && !state.foodAsked ? "needs-page" : null; openBand = null;
@@ -463,18 +463,58 @@
 
   /* ---------- intro ---------- */
 
-  $("mosaic").innerHTML = FACETS.map(f => Array.from({ length: 5 }, (_, r) => `<i data-f="${f.id}" style="--r:${r}"></i>`).join("")).join("");
-  $("choices").innerHTML = FACETS.map(f => btn("choose", f.promise, `data-f="${f.id}" data-v="${f.id}"`)).join("") +
-    btn("choose", "does a bit of all of it", 'data-v="all"');
-  const lines = [...$("steps").children], tiles = [...$("mosaic").children];
-  function light() {
-    if (page !== "intro") return;
-    const n = lines.filter(p => p.getBoundingClientRect().top < innerHeight * .45).length - 1;
-    tiles.forEach((t, i) => t.classList.toggle("lit", Math.floor(i / 5) < n));
+  // One screen that plays itself. Each scene: [line, line under it, columns lit, seconds].
+  const u = (f, word) => `<b class="${f}">${word}</b>`;
+  const SCENES = [
+    ["Become the person you’d like to be seen as.", "", 0, 2.4],
+    ["You’re having people over on Friday.", "", 0, 1.8],
+    [`What’s on the ${u("food", "stove")}?`, "", 1, 1.6],
+    [`What are you ${u("style", "wearing")}?`, "", 2, 1.6],
+    [`Someone mentions a ${u("movies", "film")} you’ve never seen.`, "", 3, 1.9],
+    [`What’s ${u("music", "playing")}?`, "", 4, 1.5],
+    [`Someone asks what you’re ${u("books", "reading")}.`, "", 5, 1.8],
+    ["That’s all five, before dessert.", "Five parts of life, five picks at a time.", 5, 2.3],
+    ["Good taste isn’t the same as spending more.", "Start where you are. Skip what isn’t you.", 5, 2.6],
+    ["I’d like to be someone who…", "Pick one to lead with. You’ll get all five.", 5, 0]
+  ];
+  const LAST = SCENES.length - 1;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  let scene = 0, playing = false, timer = 0;
+
+  $("mosaic").innerHTML = FACETS.map((f, c) => f.categories.map((cat, r) =>
+    `<i data-f="${f.id}" data-col="${c}" style="--r:${4 - r}">${cat.items[0][0]}</i>`).join("")).join("");
+  $("choices").innerHTML = FACETS.map((f, i) => btn("choose", f.promise, `data-f="${f.id}" data-v="${f.id}" style="--r:${i}"`)).join("") +
+    btn("choose", "does a bit of all of it", 'data-v="all" style="--r:5"');
+
+  function drawScene() {
+    clearTimeout(timer);
+    const [line, under, lit, secs] = SCENES[scene], end = scene === LAST;
+    $("line").innerHTML = `<span>${line}</span>`;
+    $("under").textContent = under;
+    for (const t of $("mosaic").children) t.classList.toggle("lit", +t.dataset.col < lit);
+    $("mosaic").hidden = end;
+    $("choices").hidden = !end;
+    drawReel();
+    if (playing && !end) timer = setTimeout(() => { scene++; drawScene(); }, secs * 1000);
   }
-  addEventListener("scroll", light, { passive: true });
-  addEventListener("resize", light);
+  function drawReel() {
+    $("reel").innerHTML = scene === LAST ? btn("replay", "Play it again", 'class="link"')
+      : btn("advance", "Next", 'class="btn"') + btn("pause", playing ? "Pause" : "Play", 'class="link"');
+  }
+  function play() { scene = 0; playing = !calm.matches; drawScene(); }
+  function stop() { clearTimeout(timer); }
+  function advance() { if (scene < LAST) { scene++; drawScene(); } }
+
+  acts.replay = play;
+  acts.advance = () => { advance(); const b = $("reel").querySelector("[data-act=advance]") || $("choices").querySelector("button"); b.focus({ preventScroll: true }); };
+  acts.pause = () => { playing = !playing; drawScene(); $("reel").querySelector("[data-act=pause]").focus(); };
+  $("intro").addEventListener("click", e => { if (!e.target.closest("button")) advance(); });
+  document.addEventListener("visibilitychange", () => {
+    if (page !== "intro") return;
+    if (document.hidden) stop(); else drawScene();
+  });
 
   page = state.seen ? "app" : "intro";
-  draw(); light();
+  draw();
+  if (page === "intro") play();
 })();
