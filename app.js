@@ -474,7 +474,7 @@
     [`Someone mentions a ${u("movies", "film")} you’ve never seen.`, "", 3, 1.1],
     [`What’s ${u("music", "playing")}?`, "", 4, 0.9],
     [`Someone asks what you’re ${u("books", "reading")}.`, "", 5, 1.1],
-    ["That’s all five, before dessert.", "Five parts of life, five picks at a time.", 5, 1.8],
+    ["That’s all five, before dessert.", "What you cook, wear, watch, play and read is how people get to know you, and how you connect with them.", 5, 4.2],
     ["Good taste isn’t / the same as / spending more.", "Start where you are. Skip what isn’t you.", 5, 1.9],
     ["I’d like to be someone who…", "Pick one to lead with. You’ll get all five.", 5, 0]
   ];
