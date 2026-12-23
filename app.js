@@ -3,7 +3,7 @@
   const $ = id => document.getElementById(id);
   const facet = id => FACETS.find(f => f.id === id);
 
-  const LEVELS = { basics: "Just the basics", own: "Hold my own" };
+  const LEVELS = { basics: "Just the basics (5)", own: "Hold my own (25)" };
   const DIETS = {
     all: ["Anything goes", ""],
     pesc: ["Pescatarian", "meat"],
@@ -172,6 +172,7 @@
       </section>`;
     }).join("");
     $("mix").innerHTML = mode === "needs-page" ? needsForm(false) : `
+      <header class="what"><h2>One plan, all five</h2><p>Pick the occasion. Keep what you like, shuffle the rest, and tap any pick for more.</p></header>
       <div class="moments" role="group" aria-label="What's the occasion?">${MOMENTS.map(m => btn("moment", m.name, `data-v="${m.id}" ${pressed(m.id === state.moment)}`)).join("")}</div>
       <div class="bands">${bands}</div>
       <div class="deal">${btn("shuffle", "Shuffle", 'class="btn big"')}${btn("save", savedNow() ? "Saved" : "Save this one", `class="btn quiet" ${savedNow() ? "disabled" : ""}`)}</div>`;
@@ -200,11 +201,12 @@
   }
 
   function drawBar() {
-    $("bar").hidden = mode === "needs-page";
-    const own = levelOf(tab) === "own";
+    const f = facet(tab);
+    const what = `<header class="what"><h2>${levelOf(tab) === "own" ? f.title : f.title.replace("25", "5")}</h2><p>${f.about}</p></header>`;
+    if (mode === "needs-page") { $("bar").innerHTML = what; return; }
     const tune = tab === "food" || tab === "style"
       ? select("budget", "Budget", state.budget[tab], [["tight", "Keep it cheap"], ["mid", "Balanced"], ["flex", "Happy to spend"]]) : "";
-    $("bar").innerHTML = `<div class="ways">${btn("tapmode", TAP[tab], `data-v="mark" ${pressed(state.tap === "mark")}`)}${btn("tapmode", "Tell me more", `data-v="read" ${pressed(state.tap === "read")}`)}</div>` +
+    $("bar").innerHTML = what + `<div class="ways">${btn("tapmode", TAP[tab], `data-v="mark" ${pressed(state.tap === "mark")}`)}${btn("tapmode", "Tell me more", `data-v="read" ${pressed(state.tap === "read")}`)}</div>` +
       select("level", "Seen as", levelOf(tab), [["basics", LEVELS.basics], ["own", LEVELS.own], ["wide", "Well-rounded (soon)", 1], ["deep", "Expert in training (soon)", 1]]) +
       (state.tap === "read" ? tune + (tab === "food" ? select("time", "Time", state.time, [["little", "Not much"], ["some", "I like to cook"]]) : "") : "") +
       (tab === "food" ? btn("needs", foodSummary(), 'class="pick"') : "");
@@ -489,7 +491,7 @@
   $("choices").innerHTML = FACETS.map((f, i) => btn("choose", f.promise, `data-f="${f.id}" data-v="${f.id}" style="--r:${i}"`)).join("") +
     btn("choose", "does a bit of all of it", 'data-v="all" style="--r:5"');
 
-  const WORD_MS = 150; // between words
+  const ROW_MS = 400; // between rows of text
 
   function drawScene(instant = calm.matches) {
     stop();
@@ -498,7 +500,7 @@
     $("intro").classList.toggle("opening", big);
     $("mosaic").classList.remove("arrive");
     const h = $("line"), light = n => { for (const t of $("mosaic").children) t.classList.toggle("lit", +t.dataset.col < n); };
-    // Lay the whole line out first, unseen, so nothing moves as the words fade in.
+    // Lay the whole line out first, unseen, so nothing moves as it fades in.
     // Screen readers get it in one piece.
     const words = line.match(/(?:<[^>]+>|[^\s<])+/g);
     h.innerHTML = `<span class="sr">${line.replace(/<[^>]+>| \/(?= )/g, "")}</span><span aria-hidden="true">${
@@ -510,21 +512,27 @@
     light(scene ? SCENES[scene - 1][2] : 0);
     drawReel();
 
-    const boxes = [...h.querySelectorAll(".w")];
-    const key = boxes.find(w => w.querySelector("b")) || boxes[boxes.length - 1];
+    // Words that sit on the same row appear together, however the line has wrapped.
+    const rows = [];
+    let top = null;
+    for (const w of h.querySelectorAll(".w")) {
+      if (w.offsetTop !== top) { rows.push([]); top = w.offsetTop; }
+      rows[rows.length - 1].push(w);
+    }
+    const key = rows.find(row => row.some(w => w.querySelector("b"))) || rows[rows.length - 1];
     let n = 0;
     const next = () => {
-      const w = boxes[n++];
-      w.classList.add("on");
-      if (w === key) light(lit); // the column lands with the word it belongs to
-      if (n < boxes.length) return;
+      const row = rows[n++];
+      row.forEach(w => w.classList.add("on"));
+      if (row === key) light(lit); // the column lands with the word it belongs to
+      if (n < rows.length) return;
       clearInterval(speaking);
       $("under").classList.add("on");
       $("choices").hidden = !end;
       if (playing) schedule();
     };
-    complete = () => { while (n < boxes.length) next(); };
-    if (instant) complete(); else { next(); speaking = setInterval(next, big ? 230 : WORD_MS); }
+    complete = () => { while (n < rows.length) next(); };
+    if (instant) complete(); else { next(); if (n < rows.length) speaking = setInterval(next, big ? 520 : ROW_MS); }
   }
 
   function schedule() {
