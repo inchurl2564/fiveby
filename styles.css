@@ -110,19 +110,24 @@ button.pick{padding:10px 12px;font-weight:600}
 #list li small{display:block;font-weight:400;font-size:14px}
 #list footer{margin-top:56px;border-top:1px solid var(--line);padding-top:12px}
 
-/* Food, step by step */
+/* Food and Style, step by step */
 .stepper{flex:0 0 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
 .stepper button{border:0;border-radius:6px;background:var(--card);padding:10px 14px;text-align:left;line-height:1.25}
 .stepper b{display:block;font-weight:700}
 .stepper small{font-size:14px;color:var(--soft)}
-.stepper [aria-current=step]{background:var(--food)}
+.stepper [aria-current=step]{background:var(--c);color:var(--on)}
 .stepper [aria-current=step] small{color:inherit}
 @media(hover:hover){.stepper button:not([aria-current=step]):hover{background:#e2dee5}}
 #facet.wide .work{display:block}
 .group{font-size:22px;margin:22px 0 10px}
 .dishes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:var(--gap);align-items:start}
 .dish{border-radius:8px;background:color-mix(in srgb,var(--c) 26%,var(--card))}
-.dish.ready{background:var(--c)}
+.dish.ready{background:var(--c);color:var(--on)}
+.dish.ready :focus-visible{outline-color:var(--on)}
+.dish.ready .dishface:focus-visible{outline-offset:-5px}
+.dish.ready[data-f=style] .opts button{border-color:currentColor}
+@media(hover:hover){.dish.ready[data-f=style] .opts button:not([aria-pressed=true]):hover{background:#ffffff26}}
+.dish.ready[data-f=style] .opts [aria-pressed=true],.dish.ready[data-f=style] .btn{background:#fff;color:var(--ink)}
 .dish.open{grid-column:1/-1}
 .dishface{width:100%;min-height:112px;border:0;background:none;text-align:left;padding:16px;display:flex;flex-direction:column;gap:6px;justify-content:space-between;line-height:1.35}
 .dishface .name{font-size:28px;margin:0}
