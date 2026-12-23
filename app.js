@@ -463,10 +463,11 @@
 
   /* ---------- intro ---------- */
 
-  // One screen that plays itself. Each scene: [line, line under it, columns lit, seconds to hold once it is typed].
+  // One screen that plays itself. A slash is a fixed line break.
+  // Each scene: [line, line under it, columns lit, seconds to hold once it is all there].
   const u = (f, word) => `<b class="${f}">${word}</b>`;
   const SCENES = [
-    ["Become the person you’d like to be seen as.", "", 0, 2.2],
+    ["Become / the person / you’d like / to be seen as.", "", 0, 2.2],
     ["You’re having people over on Friday.", "", 0, 1.1],
     [`What’s on the ${u("food", "stove")}?`, "", 1, 0.9],
     [`What are you ${u("style", "wearing")}?`, "", 2, 0.9],
@@ -474,21 +475,21 @@
     [`What’s ${u("music", "playing")}?`, "", 4, 0.9],
     [`Someone asks what you’re ${u("books", "reading")}.`, "", 5, 1.1],
     ["That’s all five, before dessert.", "Five parts of life, five picks at a time.", 5, 1.8],
-    ["Good taste isn’t the same as spending more.", "Start where you are. Skip what isn’t you.", 5, 1.9],
+    ["Good taste isn’t / the same as / spending more.", "Start where you are. Skip what isn’t you.", 5, 1.9],
     ["I’d like to be someone who…", "Pick one to lead with. You’ll get all five.", 5, 0]
   ];
   const LAST = SCENES.length - 1;
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
-  let scene = 0, playing = false, timer = 0, typing = 0;
+  let scene = 0, playing = false, timer = 0, speaking = 0;
   let settled = false;       // has the opening line shrunk into place yet?
-  let complete = () => {};   // finishes the line being typed
+  let complete = () => {};   // shows the rest of the line at once
 
   $("mosaic").innerHTML = FACETS.map((f, c) => f.categories.map((cat, r) =>
     `<i data-f="${f.id}" data-col="${c}" style="--r:${4 - r};--d:${c + r}">${cat.items[0][0]}</i>`).join("")).join("");
   $("choices").innerHTML = FACETS.map((f, i) => btn("choose", f.promise, `data-f="${f.id}" data-v="${f.id}" style="--r:${i}"`)).join("") +
     btn("choose", "does a bit of all of it", 'data-v="all" style="--r:5"');
 
-  const TYPE_MS = 26; // per letter
+  const WORD_MS = 150; // between words
 
   function drawScene(instant = calm.matches) {
     stop();
@@ -497,12 +498,11 @@
     $("intro").classList.toggle("opening", big);
     $("mosaic").classList.remove("arrive");
     const h = $("line"), light = n => { for (const t of $("mosaic").children) t.classList.toggle("lit", +t.dataset.col < n); };
-    // Lay the whole line out first, unseen, so nothing moves while it types.
+    // Lay the whole line out first, unseen, so nothing moves as the words fade in.
     // Screen readers get it in one piece.
-    h.innerHTML = `<span class="sr">${line.replace(/<[^>]+>/g, "")}</span><span aria-hidden="true">${
-      line.split(/(<[^>]+>)/).map(p => p[0] === "<" ? p : 
-        // The opening line moves word by word, so each word needs a box of its own.
-        scene ? letterize(p) : p.split(" ").map(w => `<span class="w">${letterize(w)}</span>`).join(letterize(" "))).join("")}</span>`;
+    const words = line.match(/(?:<[^>]+>|[^\s<])+/g);
+    h.innerHTML = `<span class="sr">${line.replace(/<[^>]+>| \/(?= )/g, "")}</span><span aria-hidden="true">${
+      words.map(w => w === "/" ? "<br>" : `<span class="w">${w}</span>`).join(" ")}</span>`;
     $("under").textContent = under;
     $("under").classList.remove("on");
     $("mosaic").hidden = end;
@@ -510,27 +510,22 @@
     light(scene ? SCENES[scene - 1][2] : 0);
     drawReel();
 
-    const letters = [...h.querySelectorAll("i")];
-    const word = letters.filter(l => l.parentElement.tagName === "B").pop() || letters[letters.length - 1];
+    const boxes = [...h.querySelectorAll(".w")];
+    const key = boxes.find(w => w.querySelector("b")) || boxes[boxes.length - 1];
     let n = 0;
-    const type = () => {
-      const l = letters[n++];
-      l.classList.add("on");
-      if (l.textContent !== " ") { // a space at a line's end has no width to hang the cursor on
-        letters.forEach(x => x.classList.remove("caret"));
-        l.classList.add("caret");
-      }
-      if (l === word) light(lit); // the column lands with the word it belongs to
-      if (n < letters.length) return;
-      clearInterval(typing);
+    const next = () => {
+      const w = boxes[n++];
+      w.classList.add("on");
+      if (w === key) light(lit); // the column lands with the word it belongs to
+      if (n < boxes.length) return;
+      clearInterval(speaking);
       $("under").classList.add("on");
       $("choices").hidden = !end;
       if (playing) schedule();
     };
-    complete = () => { while (n < letters.length) type(); };
-    if (instant) complete(); else typing = setInterval(type, big ? 38 : TYPE_MS);
+    complete = () => { while (n < boxes.length) next(); };
+    if (instant) complete(); else { next(); speaking = setInterval(next, big ? 230 : WORD_MS); }
   }
-  const letterize = text => [...text].map(c => `<i>${c}</i>`).join("");
 
   function schedule() {
     clearTimeout(timer);
@@ -544,9 +539,6 @@
     settled = true;
     const words = [...$("line").querySelectorAll(".w")];
     const from = words.map(w => w.getBoundingClientRect());
-    // Keep the same line breaks at both sizes, so the words shrink as one block.
-    words.forEach((w, i) => { if (i && from[i].top - from[i - 1].top > 5) w.before(document.createElement("br")); });
-    $("line").querySelectorAll(".caret").forEach(l => l.classList.remove("caret"));
     $("intro").classList.remove("opening");
     $("mosaic").classList.add("arrive");
     words.forEach((w, i) => {
@@ -563,7 +555,7 @@
       : btn("advance", "Next", 'class="btn"') + btn("pause", playing ? "Pause" : "Play", 'class="link"');
   }
   function play() { scene = 0; playing = !calm.matches; settled = calm.matches; drawScene(); }
-  function stop() { clearTimeout(timer); clearInterval(typing); }
+  function stop() { clearTimeout(timer); clearInterval(speaking); }
   function advance() { if (scene === 0 && !settled) shrinkLine(); else if (scene < LAST) { scene++; drawScene(); } }
 
   acts.replay = play;
