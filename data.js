@@ -385,3 +385,12 @@ const FACETS = [
     ]
   }
 ];
+
+// Step one of Food. [name, what to use instead if they can't have it, tags]
+const STAPLES = [
+  { name: "Fridge", items: [["Butter", "Coconut oil", "dairy"], ["Eggs", "Canned coconut milk", "eggs"], ["Milk", "A plant milk that suits you", "dairy"]] },
+  { name: "Fresh", items: [["Onions", "", ""], ["Garlic", "", ""], ["Lemons", "", ""]] },
+  { name: "Cupboard", items: [["Rice", "", ""], ["Pasta", "Rice noodles", "gluten"], ["Flour", "Cornstarch", "gluten"]] },
+  { name: "Jars and cans", items: [["Canned tomatoes", "", ""], ["Dijon mustard", "", ""], ["Soy sauce", "Coconut aminos", "soy gluten"]] },
+  { name: "Seasoning", items: [["Olive oil", "", ""], ["Salt and pepper", "", ""], ["Vinegar", "", ""]] }
+];

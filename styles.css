@@ -110,6 +110,27 @@ button.pick{padding:10px 12px;font-weight:600}
 #list li small{display:block;font-weight:400;font-size:14px}
 #list footer{margin-top:56px;border-top:1px solid var(--line);padding-top:12px}
 
+/* Food, step by step */
+.stepper{flex:0 0 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.stepper button{border:0;border-radius:6px;background:var(--card);padding:10px 14px;text-align:left;line-height:1.25}
+.stepper b{display:block;font-weight:700}
+.stepper small{font-size:14px;color:var(--soft)}
+.stepper [aria-current=step]{background:var(--food)}
+.stepper [aria-current=step] small{color:inherit}
+@media(hover:hover){.stepper button:not([aria-current=step]):hover{background:#e2dee5}}
+#facet.wide .work{display:block}
+.group{font-size:22px;margin:22px 0 10px}
+.dishes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:var(--gap);align-items:start}
+.dish{border-radius:8px;background:color-mix(in srgb,var(--c) 26%,var(--card))}
+.dish.ready{background:var(--c)}
+.dish.open{grid-column:1/-1}
+.dishface{width:100%;min-height:112px;border:0;background:none;text-align:left;padding:16px;display:flex;flex-direction:column;gap:6px;justify-content:space-between;line-height:1.35}
+.dishface .name{font-size:28px;margin:0}
+.dish.open .dishface{min-height:0}
+.dishin{padding:0 16px 18px;max-width:75ch}
+.dishin .note{color:inherit;margin-top:14px}
+.dishin .opts{margin:8px 0 16px}
+
 /* Tonight */
 .moments{display:flex;flex-wrap:wrap;gap:6px;padding:14px 0}
 .moments button{border:1.5px solid var(--ink);background:none;border-radius:6px;padding:9px 14px;font-weight:650}
@@ -178,6 +199,7 @@ button.pick{padding:10px 12px;font-weight:600}
   .pick:has([data-change=level]) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .pick select{min-width:0;flex:1;text-overflow:ellipsis}
   .pick:last-child:nth-child(odd){grid-column:1/-1}
+  .stepper ~ .pick:last-child:nth-child(odd){grid-column:auto}
   .work{display:flex;flex-direction:column;align-items:stretch;gap:14px}
   .grid{gap:4px}
   .grid h3{font-size:12px;font-stretch:75%;font-weight:600;overflow-wrap:anywhere}
@@ -220,6 +242,11 @@ button.pick{padding:10px 12px;font-weight:600}
   .tally .why{margin:0;font-size:15px;line-height:1.25}
   .tally .btn{grid-column:1/-1;margin:6px 0 0;padding:11px}
   .tally .note{display:none}
+  .stepper{grid-column:1/-1;gap:4px}
+  .stepper button{padding:8px 10px;font-size:15px}
+  .stepper small{font-size:13px}
+  .dishface{min-height:88px;padding:14px}
+  .dishface .name{font-size:24px}
 }
 @media(max-width:860px) and (max-height:620px){
   #intro{gap:10px}

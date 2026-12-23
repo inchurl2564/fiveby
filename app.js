@@ -24,7 +24,7 @@
   const fresh = () => ({
     seen: false, first: null, level: {}, budget: { food: "mid", style: "mid" }, time: "some",
     diet: "all", avoid: [], foodAsked: false, status: {}, ways: {}, no: {}, slots: {},
-    moment: "friends", picks: {}, keep: {}, nights: [], tap: "mark"
+    moment: "friends", picks: {}, keep: {}, nights: [], tap: "mark", step: "staples", have: {}
   });
   let state = fresh();
   try { state = Object.assign(state, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { /* private mode: keep it in memory */ }
@@ -35,6 +35,7 @@
   let sel = null;       // { f, c, r }
   let mode = null;      // "reason" | "needs" | null: what the card is asking
   let notice = "";
+  let openDish = null;  // the recipe showing its details
   let openBand = null;  // the band showing its details
   let rolled = [];      // bands that just changed, so they can animate
 
@@ -165,7 +166,7 @@
       const a = about(f, t), open = openBand === f, kept = state.keep[f];
       return `<section class="band ${open ? "open" : ""} ${kept ? "kept" : ""} ${rolled.includes(f) ? "roll" : ""}" data-f="${f}" data-band="${f}">
         <button class="face" data-act="band" data-v="${f}" aria-expanded="${open}"><span class="verb">${verb}</span><span class="name">${t}</span>${a.by ? `<span class="by">${a.by}</span>` : ""}<span class="why">${a.why}</span></button>
-        ${open ? `<div class="inside"><p>${a.more}</p>${a.parts.length ? `<p class="parts">${f === "food" ? "Uses" : "The full look:"} ${a.parts.join(", ").toLowerCase()}.</p>` : ""}
+        ${open ? `<div class="inside"><p>${a.more}</p>${a.parts.length ? `<p class="parts">${f === "food" ? "Uses" : "The full look:"} ${low(a.parts.join(", "))}.</p>` : ""}
           ${f === "food" ? btn("needs", state.foodAsked ? foodSummary() : "Plant-based for now. Tell it what you eat", 'class="link"') : ""}
           ${btn("never", "Never show me this", `class="link" data-v="${f}"`)}</div>` : ""}
         <div class="tools">${btn("keep", kept ? "Kept" : "Keep", `data-v="${f}" ${pressed(kept)} aria-label="Keep ${t.replace(/"/g, "&quot;")}"`)}${btn("reroll", "Swap", `data-v="${f}" aria-label="Swap ${t.replace(/"/g, "&quot;")}"`)}</div>
@@ -202,15 +203,106 @@
 
   function drawBar() {
     const f = facet(tab);
-    const what = `<header class="what"><h2>${levelOf(tab) === "own" ? f.title : f.title.replace("25", "5")}</h2><p>${f.about}</p></header>`;
-    if (mode === "needs-page") { $("bar").innerHTML = what; return; }
+    const title = levelOf(tab) === "own" ? f.title : f.title.replace("25", "5");
+    if (mode === "needs-page") {
+      $("bar").innerHTML = `<header class="what"><h2>Let’s get you cooking</h2><p>Three steps: stock the staples, build a small pantry, then cook from it. One quick question first.</p></header>`;
+      return;
+    }
+    const coach = tab === "food" ? COACH[state.step] : [title, f.about];
+    const what = (tab === "food" ? stepper() : "") + `<header class="what"><h2>${coach[0]}</h2><p>${coach[1]}</p></header>`;
+    if (tab === "food" && state.step !== "pantry") {
+      $("bar").innerHTML = what + btn("needs", foodSummary(), 'class="pick"') +
+        (state.step === "recipes" ? select("budget", "Budget", state.budget.food, BUDGETS) : "");
+      return;
+    }
     const tune = tab === "food" || tab === "style"
-      ? select("budget", "Budget", state.budget[tab], [["tight", "Keep it cheap"], ["mid", "Balanced"], ["flex", "Happy to spend"]]) : "";
+      ? select("budget", "Budget", state.budget[tab], BUDGETS) : "";
     $("bar").innerHTML = what + `<div class="ways">${btn("tapmode", TAP[tab], `data-v="mark" ${pressed(state.tap === "mark")}`)}${btn("tapmode", "Tell me more", `data-v="read" ${pressed(state.tap === "read")}`)}</div>` +
       select("level", "Seen as", levelOf(tab), [["basics", LEVELS.basics], ["own", LEVELS.own], ["wide", "Well-rounded (soon)", 1], ["deep", "Expert in training (soon)", 1]]) +
       (state.tap === "read" ? tune + (tab === "food" ? select("time", "Time", state.time, [["little", "Not much"], ["some", "I like to cook"]]) : "") : "") +
       (tab === "food" ? btn("needs", foodSummary(), 'class="pick"') : "");
   }
+  const BUDGETS = [["tight", "Keep it cheap"], ["mid", "Balanced"], ["flex", "Happy to spend"]];
+
+  /* ---------- food, step by step ---------- */
+
+  const COACH = {
+    staples: ["Start with the staples", "The everyday things most recipes assume you have. Tap what’s in your kitchen now, and pick up the rest as you need it."],
+    pantry: ["Build your pantry", "A handful is enough to start cooking. Tap what you have, and I’ll tell you what to add next."],
+    recipes: ["Now cook something", "Sorted by what you already have, with the closest first."]
+  };
+  const staple = i => i[2] && !edible(i[2].split(" ")) ? i[1] : i[0];
+  const staples = () => STAPLES.flatMap(g => g.items.map(staple));
+  const got = t => state.status["food:" + t] === "mine";
+  const stocks = () => facet("food").categories[1].items.map(i => i[0]);
+  // Any stock can stand in for any other.
+  const hasPart = p => got(p) || (stocks().includes(p) && stocks().some(got));
+  const missing = d => d[3].filter(p => !hasPart(p));
+  const dishes = () => DISHES.filter(d => fits("food", d[0]))
+    
+    .map(d => ({ d, need: missing(d).map(p => stocks().includes(p) ? "Vegetable stock" : p) })) // the one stock that covers them all
+    .sort((a, b) => a.need.length / a.d[3].length - b.need.length / b.d[3].length);
+  const low = t => t.toLowerCase().replace(/italian|cajun|dijon/g, w => w[0].toUpperCase() + w.slice(1));
+
+  function stepper() {
+    const ready = dishes().filter(x => !x.need.length).length, list = staples();
+    const pantry = columns().flatMap(c => c.cells).filter(c => itemAt(c) && got(itemAt(c)[0])).length;
+    return `<div class="stepper" role="group" aria-label="Steps">${[
+      ["staples", "Staples", `${list.filter(n => state.have[n]).length} of ${list.length}`],
+      ["pantry", "Pantry", `${pantry} so far`],
+      ["recipes", "Recipes", `${ready} ready`]
+    ].map(([id, n, sub], i) => btn("step", `<b>${i + 1}. ${n}</b><small>${sub}</small>`, `data-v="${id}" aria-current="${state.step === id ? "step" : "false"}"`)).join("")}</div>`;
+  }
+
+  // The most useful thing to add: whatever is missing from the dinner they're closest to.
+  function nextBuy() {
+    const shown = columns().flatMap(c => c.cells).map(itemAt).filter(Boolean).map(i => i[0]);
+    const close = dishes().find(x => x.need.length && x.need.some(p => shown.includes(p)) && x.need.every(p => shown.includes(p) || stocks().includes(p)));
+    if (!close) return null;
+    return { dish: close.d[0], left: close.need.length, item: close.need.find(p => shown.includes(p)) };
+  }
+
+  function drawStaples() {
+    const rows = [0, 1, 2];
+    $("board").innerHTML = `<div class="grid">${STAPLES.map(g => `<h3>${g.name}</h3>`).join("")}${rows.map(r => STAPLES.map(g => {
+      const n = staple(g.items[r]);
+      return btn("have", `<b>${n}</b>`, `class="tile ${state.have[n] ? "mine" : ""}" data-f="food" data-v="${n}" ${pressed(state.have[n])}`);
+    }).join("")).join("")}</div>`;
+    const list = staples(), n = list.filter(x => state.have[x]).length, left = list.length - n;
+    const line = !n ? "Most kitchens have a few of these already." : !left ? "Fully stocked. On to the good part." :
+      left <= 4 ? `Only ${left} to pick up: ${list.filter(x => !state.have[x]).join(", ").toLowerCase().replace("dijon", "Dijon")}.` : "Good start. You can move on any time.";
+    coachCard(`<p class="score"><b>${n}</b> of ${list.length}</p><p class="why">${line}</p>${btn("step", "Next: build your pantry", 'class="btn" data-v="pantry"')}`);
+  }
+
+  function drawPantryCoach() {
+    const cells = columns().flatMap(c => c.cells).filter(c => itemAt(c));
+    const n = cells.filter(c => got(itemAt(c)[0])).length;
+    const ready = dishes().filter(x => !x.need.length).length, nb = nextBuy();
+    const line = nb ? `Add <b>${low(nb.item)}</b> next. ${nb.left === 1 ? "It’s all you need for" : `You’re ${nb.left} away from`} ${low(nb.dish)}.` : "You can cook everything here.";
+    coachCard(`<p class="score"><b>${n}</b> in your pantry</p><p class="why">${line}</p>
+      ${btn("step", ready ? `Next: cook ${ready === 1 ? "your first dinner" : `one of ${ready} dinners`}` : "See the recipes", 'class="btn" data-v="recipes"')}`);
+  }
+  function coachCard(html) {
+    const card = $("card");
+    card.hidden = false; card.dataset.f = "food"; card.classList.add("tally"); card.innerHTML = html;
+  }
+
+  function drawRecipes() {
+    const groups = [["Ready to cook", x => !x.need.length], ["Almost there", x => x.need.length > 0 && x.need.length <= 2], ["For later", x => x.need.length > 2]];
+    const all = dishes();
+    $("card").hidden = true;
+    $("board").innerHTML = groups.map(([name, test]) => {
+      const list = all.filter(test);
+      return list.length ? `<h3 class="group">${name}</h3><div class="dishes">${list.map(({ d, need }) => {
+        const open = openDish === d[0];
+        return `<section class="dish ${need.length ? "" : "ready"} ${open ? "open" : ""}" data-f="food">
+          <button class="dishface" data-act="dish" data-v="${d[0]}" aria-expanded="${open}"><span class="name">${d[0]}</span><span>${need.length ? "Needs " + low(need.join(", ")) : d[1]}</span></button>
+          ${open ? `<div class="dishin"><p>${d[2]}</p><p class="note">Tap what you have:</p><div class="opts">${d[3].map(p => btn("part", p + (!got(p) && hasPart(p) ? " (your stock works)" : ""), `data-v="${p}" ${pressed(hasPart(p))}`)).join("")}</div>${btn("cook", "Put it in tonight’s plan", `class="btn" data-v="${d[0]}"`)}</div>` : ""}
+        </section>`;
+      }).join("")}</div>` : "";
+    }).join("") || "<p>No dish fits those filters yet. Try loosening one.</p>";
+  }
+
   const TAP = { food: "I've got this", style: "I own this", movies: "I've seen it", music: "I know it", books: "I've read it" };
   const LEFT = { food: "Tap everything you already keep or make.", style: "Tap everything already in your closet.", movies: "Tap everything you've seen.", music: "Tap every album you know.", books: "Tap everything you've read." };
   const foodSummary = () => DIETS[state.diet][0] + (state.avoid.length ? ", no " + state.avoid.join(", ") : "");
@@ -226,6 +318,9 @@
 
   function drawBoard() {
     if (mode === "needs-page") { $("board").innerHTML = needsForm(false); return; }
+    $("facet").classList.toggle("wide", tab === "food" && state.step === "recipes");
+    if (tab === "food" && state.step === "staples") return drawStaples();
+    if (tab === "food" && state.step === "recipes") return drawRecipes();
     const cols = columns(), rows = cols[0].cells.length, reading = state.tap === "read";
     let html = cols.map(c => `<h3>${c.name}</h3>`).join("");
     for (let r = 0; r < rows; r++) for (const col of cols) {
@@ -250,12 +345,13 @@
 
   function drawCard() {
     const card = $("card");
+    if (tab === "food" && state.step !== "pantry" && !mode) return; // those steps draw their own
     const hide = mode === "needs-page" || !sel || !itemAt(sel);
     card.hidden = hide;
     if (hide) return;
     card.dataset.f = sel.f;
     card.classList.toggle("tally", state.tap === "mark" && mode !== "needs");
-    if (state.tap === "mark" && mode !== "needs") { drawScore(); return; }
+    if (state.tap === "mark" && mode !== "needs") { if (tab === "food") drawPantryCoach(); else drawScore(); return; }
     if (mode === "needs") { card.innerHTML = needsForm(true); return; }
     const f = facet(sel.f), cat = f.categories[sel.c], item = itemAt(sel), k = key(sel.f, item);
     const way = wayOf(sel.f, item), [text, small] = wayText(sel, item, way);
@@ -381,6 +477,11 @@
       openTab("mix"); show("app");
     },
     forget: b => { state.nights.splice(+b.dataset.v, 1); draw(); },
+    step: b => { state.step = b.dataset.v; state.tap = "mark"; mode = null; openDish = null; draw(); window.scrollTo({ top: 0, behavior: "instant" }); },
+    have: b => { const n = b.dataset.v; if (state.have[n]) delete state.have[n]; else state.have[n] = true; draw(); },
+    dish: b => { openDish = openDish === b.dataset.v ? null : b.dataset.v; draw(); },
+    part: b => { const k = "food:" + b.dataset.v; if (state.status[k] === "mine") delete state.status[k]; else state.status[k] = "mine"; draw(); },
+    cook: b => { state.picks.food = b.dataset.v; state.keep.food = true; openTab("mix"); show("app"); },
     tapmode: b => { state.tap = b.dataset.v; mode = null; notice = ""; draw(); },
     gap: () => {
       const open = columns().flatMap(c => c.cells).filter(c => itemAt(c) && state.status[key(c.f, itemAt(c))] !== "mine");
@@ -418,7 +519,7 @@
     needsdone: () => { state.foodAsked = true; if (mode === "needs") swapOut(); else mode = null; draw(); },
     restore: b => { delete state.no[b.dataset.f + ":" + b.dataset.v]; draw(); },
     goto: b => {
-      const f = b.dataset.f; openTab(f); state.level[f] = "own"; state.tap = "read";
+      const f = b.dataset.f; openTab(f); state.level[f] = "own"; state.tap = "read"; if (f === "food") state.step = "pantry";
       facet(f).categories.forEach((_, c) => slots(f, c).forEach((i, r) => { if (i && i[0] === b.dataset.v) sel = { f, c, r }; }));
       const m = mode; show("app"); mode = m; draw();
     },
