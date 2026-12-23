@@ -1,0 +1,361 @@
+(() => {
+  const KEY = "life5x5";
+  const $ = id => document.getElementById(id);
+  const facet = id => FACETS.find(f => f.id === id);
+
+  const LEVELS = { basics: "Just the basics", own: "Hold my own" };
+  const DIETS = {
+    all: ["Anything goes", ""],
+    pesc: ["Pescatarian", "meat"],
+    veg: ["Vegetarian", "meat fish shellfish"],
+    vegan: ["Vegan", "meat fish shellfish dairy eggs"]
+  };
+  const AVOID = ["dairy", "eggs", "fish", "shellfish", "nuts", "peanuts", "soy", "gluten", "sesame"];
+  const WAYS = {
+    food: ["Make it", "Buy it"],
+    style: ["Thrift it", "Buy it new"],
+    movies: ["Watch it", "Just know it"],
+    music: ["One song", "Whole album"],
+    books: ["Read it", "Listen", "Just know it"]
+  };
+  const EASY = { food: 1, style: 0, movies: 1, music: 0, books: 2 };
+  const EASY_LABEL = { food: "the quick version", style: "the thrifted version", movies: "the two-line version", music: "one song", books: "the two-line version" };
+
+  const fresh = () => ({
+    seen: false, first: null, level: {}, budget: { food: "mid", style: "mid" }, time: "some",
+    diet: "all", avoid: [], foodAsked: false, status: {}, ways: {}, no: {}, slots: {}
+  });
+  let state = fresh();
+  try { state = Object.assign(state, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { /* private mode: keep it in memory */ }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+
+  let page = "intro";
+  let tab = "all";
+  let sel = null;       // { f, c, r }
+  let mode = null;      // "reason" | "needs" | null: what the card is asking
+  let notice = "";
+
+  /* ---------- picks ---------- */
+
+  const key = (f, item) => f + ":" + item[0];
+
+  function allowed(f, item) {
+    if (state.no[key(f, item)]) return false;
+    if (f !== "food") return true;
+    const tags = item[4].split(" ");
+    const out = DIETS[state.diet][1].split(" ").concat(state.avoid);
+    if (state.budget.food === "tight") out.push("pricey");
+    return !tags.some(t => t && out.includes(t));
+  }
+
+  // Five slots per category. A slot keeps its pick until it stops fitting,
+  // so one swap never moves anything else.
+  function slots(f, c) {
+    const id = f + "." + c;
+    const items = facet(f).categories[c].items;
+    const now = state.slots[id] || items.slice(0, 5).map(i => i[0]);
+    const keep = now.map(t => { const i = items.find(x => x[0] === t); return i && allowed(f, i) ? i : null; });
+    const result = keep.map((item, r) => {
+      if (item) return item;
+      const next = items.find(i => allowed(f, i) && !keep.includes(i)) || null;
+      keep[r] = next;
+      return next;
+    });
+    state.slots[id] = result.map(i => i ? i[0] : "");
+    return result;
+  }
+
+  const levelOf = f => state.level[f] || "basics";
+  const order = () => state.first
+    ? [facet(state.first), ...FACETS.filter(f => f.id !== state.first)] : FACETS;
+
+  // Both views are the same shape: columns of picks.
+  function columns() {
+    if (tab === "all") {
+      return order().map(f => ({ name: f.name, f: f.id, cells: f.categories.map((_, c) => ({ f: f.id, c, r: 0 })) }));
+    }
+    const rows = levelOf(tab) === "own" ? 5 : 1;
+    return facet(tab).categories.map((cat, c) => ({
+      name: cat.name, f: tab, cells: Array.from({ length: rows }, (_, r) => ({ f: tab, c, r }))
+    }));
+  }
+  const itemAt = s => slots(s.f, s.c)[s.r];
+  const same = (a, b) => a && b && a.f === b.f && a.c === b.c && a.r === b.r;
+
+  function wayOf(f, item) {
+    const chosen = state.ways[key(f, item)];
+    if (chosen !== undefined) return chosen;
+    if (f === "food") {
+      if (state.time === "little") return 1;
+      if (state.budget.food === "tight") return item[5] === "buy" ? 1 : 0;
+      return 0;
+    }
+    if (f === "style") return state.budget.style === "flex" ? 1 : 0;
+    return 0;
+  }
+
+  function wayText(s, item, way) {
+    const cat = facet(s.f).categories[s.c];
+    if (s.f === "food") {
+      const cheap = (item[5] === "buy" ? 1 : 0) === way ? "Usually the cheaper way. " : "";
+      const keeps = way === 0 && cat.keeps ? cat.keeps : "";
+      return [way ? item[3] : item[2], cheap + keeps];
+    }
+    if (s.f === "style") return [way ? cat.fresh : cat.thrift, "The right fit: " + item[2]];
+    if (s.f === "movies") return way ? [item[3], ""] : ["Check your library and the free streaming services first.", ""];
+    if (s.f === "music") return way ? ["Front to back, in order, while you cook or walk.", ""] : ["Start with “" + item[3] + ".”", ""];
+    return [["Your library probably has it.", ""], ["Many libraries lend audiobooks free through an app.", ""], [item[3], ""]][way];
+  }
+
+  /* ---------- drawing ---------- */
+
+  const btn = (act, label, extra = "") => `<button data-act="${act}" ${extra}>${label}</button>`;
+  const pressed = on => `aria-pressed="${!!on}"`;
+  const select = (act, label, value, options) =>
+    `<label class="pick"><span>${label}</span><select data-change="${act}">${options.map(([v, t, off]) =>
+      `<option value="${v}" ${v === value ? "selected" : ""} ${off ? "disabled" : ""}>${t}</option>`).join("")}</select></label>`;
+
+  function drawNav() {
+    const n = Object.keys(state.status).length;
+    $("nav").innerHTML = page === "intro"
+      ? btn("skip", "Skip to my grid", 'class="link"')
+      : btn("list", n ? `My list (${n})` : "My list", 'class="link"') + btn("intro", "Why five?", 'class="link"');
+  }
+
+  function drawTabs() {
+    $("tabs").innerHTML = [["all", "All five"], ...FACETS.map(f => [f.id, f.name])]
+      .map(([id, n]) => btn("tab", n, `data-f="${id}" data-v="${id}" aria-current="${id === tab}"`)).join("");
+  }
+
+  function drawBar() {
+    $("bar").hidden = mode === "needs-page";
+    if (tab === "all") {
+      $("bar").innerHTML = "<p>Your Life 5x5: the basics for all five. Tap a pick, tell it what you think, and it changes to fit you.</p>";
+      return;
+    }
+    const money = select("budget", "Budget", state.budget[tab], [["tight", "Keep it cheap"], ["mid", "Balanced"], ["flex", "Happy to spend"]]);
+    $("bar").innerHTML = `<p>${facet(tab).core}</p>` +
+      select("level", "Seen as", levelOf(tab), [["basics", LEVELS.basics], ["own", LEVELS.own], ["wide", "Well-rounded (soon)", 1], ["deep", "Expert in training (soon)", 1]]) +
+      (tab === "food" || tab === "style" ? money : "") +
+      (tab === "food" ? select("time", "Time", state.time, [["little", "Not much"], ["some", "I like to cook"]]) +
+        btn("needs", foodSummary(), 'class="pick"') : "");
+  }
+  const foodSummary = () => DIETS[state.diet][0] + (state.avoid.length ? ", no " + state.avoid.join(", ") : "");
+
+  function needsForm(swapping) {
+    return `<div class="${swapping ? "" : "ask"}" data-f="food">
+      <h2>${swapping ? "Before I swap it: anything you don’t eat?" : "Anything you don’t eat?"}</h2>
+      <h3>I eat</h3><div class="opts">${Object.entries(DIETS).map(([id, d]) => btn("diet", d[0], `data-v="${id}" ${pressed(state.diet === id)}`)).join("")}</div>
+      <h3>Leave out</h3><div class="opts">${AVOID.map(a => btn("avoid", a[0].toUpperCase() + a.slice(1), `data-v="${a}" ${pressed(state.avoid.includes(a))}`)).join("")}</div>
+      ${btn("needsdone", swapping ? "Swap it" : "Show my food", 'class="btn"')}
+      <small class="note">This is a starting filter, not a safety check. If you have an allergy, always read the label.</small></div>`;
+  }
+
+  function drawBoard() {
+    if (tab === "food" && mode === "needs-page") { $("board").innerHTML = needsForm(false); return; }
+    const cols = columns();
+    const rows = cols[0].cells.length;
+    let html = cols.map(c => `<h3>${c.name}</h3>`).join("");
+    for (let r = 0; r < rows; r++) for (const col of cols) {
+      const s = col.cells[r], item = itemAt(s);
+      if (!item) { html += '<div class="empty">Nothing left that fits. Loosen a filter or bring one back from My list.</div>'; continue; }
+      const st = state.status[key(s.f, item)];
+      html += btn("open", `<b style="font-weight:inherit">${item[0]}</b>` +
+        (st ? `<em>${st === "mine" ? "✓" : "★"}<span> ${st === "mine" ? "Yours" : "Intrigued"}</span></em>` : ""),
+        `class="tile ${st || ""}" data-f="${s.f}" data-c="${s.c}" data-r="${s.r}" ${pressed(same(s, sel))}`);
+    }
+    let more = "";
+    if (tab === "all" && sel) more = btn("tab", `See more ${facet(sel.f).name.toLowerCase()}`, `class="btn" data-v="${sel.f}" data-more="1"`);
+    else if (tab !== "all" && levelOf(tab) === "basics") more = btn("expand", `Show me all 25`, 'class="btn"');
+    $("board").innerHTML = `<div class="grid">${html}</div>${more ? `<div class="more">${more}</div>` : ""}`;
+  }
+
+  function drawCard() {
+    const card = $("card");
+    const hide = mode === "needs-page" || !sel || !itemAt(sel);
+    card.hidden = hide;
+    if (hide) return;
+    card.dataset.f = sel.f;
+    if (mode === "needs") { card.innerHTML = needsForm(true); return; }
+    const f = facet(sel.f), cat = f.categories[sel.c], item = itemAt(sel), k = key(sel.f, item);
+    const way = wayOf(sel.f, item), [text, small] = wayText(sel, item, way);
+    const media = sel.f !== "food" && sel.f !== "style";
+    const labels = cat.ways || WAYS[sel.f];
+    const why = media ? item[2] : item[1];
+    const react = mode === "reason"
+      ? `<p><b>What put you off?</b></p>` + f.reasons.map(([id, t]) => btn("reason", t, `data-v="${id}"`)).join("") + btn("cancel", "Never mind", 'class="link" style="border:0"')
+      : btn("mine", sel.f === "food" ? "Already do this" : media ? "Already know it" : "Already own it", pressed(state.status[k] === "mine")) +
+        btn("want", "Intrigued", pressed(state.status[k] === "want")) + btn("no", "Not for me");
+    card.innerHTML = `
+      ${notice ? `<p class="note" style="margin:0 0 10px">${notice}</p>` : ""}
+      <p class="kind">${tab === "all" ? f.name + ", " + cat.name.toLowerCase() : cat.name}</p>
+      <h2>${item[0]}</h2>${media ? `<p class="by">${item[1]}</p>` : ""}
+      <p class="why">${why}</p>
+      <div class="ways">${labels.map((l, i) => btn("way", l, `data-v="${i}" ${pressed(i === way)}`)).join("")}</div>
+      <div class="how"><p>${text}</p>${small ? `<small>${small}</small>` : ""}</div>
+      <div class="react" ${mode === "reason" ? 'style="grid-template-columns:1fr"' : ""}>${react}</div>
+      <div class="steprow">${btn("prev", "Previous", 'class="link"')}${btn("next", "Next", 'class="link"')}</div>`;
+  }
+
+  function drawList() {
+    const rows = want => FACETS.flatMap(f => f.categories.flatMap(c => c.items
+      .filter(i => want === "no" ? state.no[key(f.id, i)] : state.status[key(f.id, i)] === want)
+      .map(i => ({ f, c, i }))));
+    const group = (title, want, act, hint) => {
+      const r = rows(want);
+      return r.length ? `<h3>${title}</h3><ul>${r.map(({ f, c, i }) => `<li>${btn(act,
+        `<span>${i[0]}<small>${f.name}, ${c.name.toLowerCase()}${hint}</small></span>`,
+        `class="tile ${want === "mine" ? "mine" : ""}" data-f="${f.id}" data-v="${i[0].replace(/"/g, "&quot;")}"`)}</li>`).join("")}</ul>` : "";
+    };
+    const body = group("Want to try", "want", "goto", "") + group("Already yours", "mine", "goto", "") + group("Not for you", "no", "restore", ". Tap to bring it back");
+    $("list").innerHTML = `<h2>My list</h2>${body || "<p>Nothing here yet. Mark a pick as Intrigued and it will show up here.</p>"}
+      <footer><p class="note">Saved in this browser only.</p>${btn("back", "Back to my grid", 'class="btn" style="margin:12px 12px 0 0"')}${btn("reset", "Start over", 'class="link"')}</footer>`;
+  }
+
+  function draw() {
+    const active = document.activeElement;
+    const sig = active && active.dataset && active.dataset.act
+      ? [active.dataset.act, active.dataset.v, active.dataset.f, active.dataset.c, active.dataset.r].join("|") : null;
+    const change = active && active.dataset ? active.dataset.change : null;
+    for (const p of ["intro", "app", "list"]) $(p).hidden = p !== page;
+    drawNav();
+    if (page === "app") {
+      const cells = columns().flatMap(c => c.cells);
+      if (!sel || !cells.some(c => same(c, sel)) || !itemAt(sel)) sel = cells.find(c => itemAt(c)) || null;
+      drawTabs(); drawBar(); drawBoard(); drawCard();
+    }
+    if (page === "list") drawList();
+    save();
+    if (sig) { // redrawing replaces the buttons, so hand keyboard focus back
+      const again = [...document.querySelectorAll("[data-act]")].find(b =>
+        [b.dataset.act, b.dataset.v, b.dataset.f, b.dataset.c, b.dataset.r].join("|") === sig);
+      if (again) again.focus({ preventScroll: true });
+      else if (page === "app") { const b = $("card").querySelector("button"); if (b) b.focus({ preventScroll: true }); }
+    } else if (change) { const s = document.querySelector(`[data-change="${change}"]`); if (s) s.focus({ preventScroll: true }); }
+  }
+
+  /* ---------- actions ---------- */
+
+  function show(p) { page = p; notice = ""; mode = null; draw(); window.scrollTo({ top: 0, behavior: "instant" }); }
+  function openTab(t) {
+    tab = t; sel = null; notice = "";
+    mode = t === "food" && !state.foodAsked ? "needs-page" : null;
+  }
+  function start(choice) {
+    state.seen = true;
+    if (choice) {
+      state.first = choice === "all" ? null : choice;
+      if (state.first) state.level[state.first] = "own";
+    }
+    tab = "all"; sel = { f: state.first || "food", c: 0, r: 0 };
+    show("app");
+  }
+  function swapOut() {
+    const old = itemAt(sel);
+    state.no[key(sel.f, old)] = true;
+    delete state.status[key(sel.f, old)];
+    const next = itemAt(sel);
+    mode = null;
+    notice = next ? `${old[0]} is out. How about this instead?` : "";
+  }
+  function step(d) {
+    const cols = columns(), cells = cols[0].cells.flatMap((_, r) => cols.map(c => c.cells[r])).filter(c => itemAt(c));
+    sel = cells[(cells.findIndex(c => same(c, sel)) + d + cells.length) % cells.length];
+    mode = null; notice = "";
+  }
+  function mark(v) {
+    const k = key(sel.f, itemAt(sel));
+    if (state.status[k] === v) delete state.status[k]; else state.status[k] = v;
+    notice = "";
+  }
+
+  const acts = {
+    home: () => show(state.seen ? "app" : "intro"),
+    intro: () => { show("intro"); },
+    skip: () => start(null),
+    list: () => show("list"),
+    back: () => show("app"),
+    choose: b => start(b.dataset.v),
+    tab: b => { openTab(b.dataset.v); if (b.dataset.more) state.level[tab] = "own"; draw(); },
+    expand: () => { state.level[tab] = "own"; draw(); },
+    open: b => { sel = { f: b.dataset.f, c: +b.dataset.c, r: +b.dataset.r }; mode = null; notice = ""; draw(); },
+    prev: () => { step(-1); draw(); },
+    next: () => { step(1); draw(); },
+    way: b => { state.ways[key(sel.f, itemAt(sel))] = +b.dataset.v; draw(); },
+    mine: () => { mark("mine"); draw(); },
+    want: () => { mark("want"); draw(); },
+    no: () => { mode = "reason"; notice = ""; draw(); },
+    cancel: () => { mode = null; draw(); },
+    reason: b => {
+      const k = key(sel.f, itemAt(sel));
+      const easy = EASY[sel.f];
+      // "Too much work" doesn't mean "I don't want it": offer the easy way first.
+      if (b.dataset.v === "effort" && wayOf(sel.f, itemAt(sel)) !== easy) {
+        state.ways[k] = easy; mode = null; notice = `Kept it, but switched to ${EASY_LABEL[sel.f]}.`;
+      } else if (sel.f === "food" && !state.foodAsked) mode = "needs";
+      else swapOut();
+      draw();
+    },
+    needs: () => { mode = "needs-page"; draw(); },
+    diet: b => { state.diet = b.dataset.v; state.slots = dropFood(); draw(); },
+    avoid: b => {
+      const a = b.dataset.v;
+      state.avoid = state.avoid.includes(a) ? state.avoid.filter(x => x !== a) : [...state.avoid, a];
+      state.slots = dropFood(); draw();
+    },
+    needsdone: () => { state.foodAsked = true; if (mode === "needs") swapOut(); else mode = null; draw(); },
+    restore: b => { delete state.no[b.dataset.f + ":" + b.dataset.v]; draw(); },
+    goto: b => {
+      const f = b.dataset.f; openTab(f); state.level[f] = "own";
+      facet(f).categories.forEach((_, c) => slots(f, c).forEach((i, r) => { if (i && i[0] === b.dataset.v) sel = { f, c, r }; }));
+      const m = mode; show("app"); mode = m; draw();
+    },
+    reset: b => {
+      if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = "Tap again to clear everything"; return; }
+      state = fresh(); sel = null; tab = "all"; show("intro");
+    }
+  };
+  // Filters changed, so refill food from the core rather than from old swaps.
+  function dropFood() { return Object.fromEntries(Object.entries(state.slots).filter(([k]) => !k.startsWith("food."))); }
+
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-act]");
+    if (b && acts[b.dataset.act]) acts[b.dataset.act](b);
+  });
+  document.addEventListener("change", e => {
+    const c = e.target.dataset.change, v = e.target.value;
+    if (!c) return;
+    if (c === "level") state.level[tab] = v;
+    if (c === "budget") { state.budget[tab] = v; if (tab === "food") state.slots = dropFood(); }
+    if (c === "time") state.time = v;
+    draw();
+  });
+
+  // Swipe between cards on a phone.
+  let x0 = null, y0 = 0;
+  $("card").addEventListener("touchstart", e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  $("card").addEventListener("touchend", e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    x0 = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy) && !mode) { step(dx < 0 ? 1 : -1); draw(); }
+  });
+
+  /* ---------- intro ---------- */
+
+  $("mosaic").innerHTML = FACETS.map(f => Array.from({ length: 5 }, (_, r) => `<i data-f="${f.id}" style="--r:${r}"></i>`).join("")).join("");
+  $("choices").innerHTML = FACETS.map(f => btn("choose", f.promise, `data-f="${f.id}" data-v="${f.id}"`)).join("") +
+    btn("choose", "does a bit of all of it", 'data-v="all"');
+  const lines = [...$("steps").children], tiles = [...$("mosaic").children];
+  function light() {
+    if (page !== "intro") return;
+    const n = lines.filter(p => p.getBoundingClientRect().top < innerHeight * .45).length - 1;
+    tiles.forEach((t, i) => t.classList.toggle("lit", Math.floor(i / 5) < n));
+  }
+  addEventListener("scroll", light, { passive: true });
+  addEventListener("resize", light);
+
+  page = state.seen ? "app" : "intro";
+  if (state.seen && state.first) sel = { f: state.first, c: 0, r: 0 };
+  draw(); light();
+})();
