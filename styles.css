@@ -69,7 +69,6 @@ button.pick{padding:10px 12px;font-weight:600}
 @media(hover:hover){.tile:not(.mine):hover{background:color-mix(in srgb,var(--c) 52%,var(--card))}}
 .tile.mine{background:var(--c);color:var(--on)}
 .tile.want{box-shadow:inset 0 0 0 3px var(--c)}
-.tile[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:0}
 .tile em{position:absolute;top:9px;right:9px;font-style:normal;font-size:13px;font-weight:700}
 .empty{border:1px dashed var(--line);border-radius:6px;min-height:104px;padding:10px;font-size:14px;color:var(--soft)}
 .more{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
@@ -102,6 +101,52 @@ button.pick{padding:10px 12px;font-weight:600}
 #list li small{display:block;font-weight:400;font-size:14px}
 #list footer{margin-top:56px;border-top:1px solid var(--line);padding-top:12px}
 
+/* Tonight */
+.moments{display:flex;flex-wrap:wrap;gap:6px;padding:14px 0}
+.moments button{border:1.5px solid var(--ink);background:none;border-radius:6px;padding:9px 14px;font-weight:650}
+.moments [aria-pressed=true]{background:var(--ink);color:#fff}
+.bands{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--gap);height:max(440px,calc(100svh - 270px))}
+.band{background:var(--c);color:var(--on);border-radius:8px;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.band :focus-visible{outline-color:var(--on);outline-offset:-5px}
+.band.kept{box-shadow:inset 0 0 0 5px var(--ink)}
+.face{flex:1;background:none;border:0;color:inherit;text-align:left;padding:18px;display:flex;flex-direction:column;align-items:flex-start;min-height:0}
+.verb{font-weight:650;font-size:17px}
+.name{font-weight:850;font-stretch:72%;font-size:clamp(30px,3.3vw,54px);line-height:.98;letter-spacing:-.015em;margin-top:10px;overflow-wrap:break-word;max-width:100%}
+.face .by{margin-top:8px;font-weight:600}
+.face .why{margin-top:auto;padding-top:12px;font-size:17px;line-height:1.35}
+.inside{padding:0 18px 8px;font-size:15px;line-height:1.4;overflow:auto;flex:0 1 auto}
+.inside p+p{margin-top:8px}
+.inside .link{padding:8px 0;margin-right:14px;text-align:left}
+.band.open .name{font-size:clamp(26px,2.3vw,36px)}
+.band.open .why{margin-top:0}
+.band.open .face{flex:0 0 auto}
+.band.open .tools{margin-top:auto}
+.tools{display:flex;gap:6px;padding:0 12px 12px}
+.tools button{flex:1;border:1.5px solid currentColor;background:none;color:inherit;border-radius:6px;padding:10px 4px;font-weight:650}
+.tools [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.roll .name{animation:deal .45s cubic-bezier(.2,.9,.3,1) both}
+.roll .why,.roll .by{animation:fade .5s .15s both}
+.band:nth-child(2) *{animation-delay:.06s}.band:nth-child(3) *{animation-delay:.12s}.band:nth-child(4) *{animation-delay:.18s}.band:nth-child(5) *{animation-delay:.24s}
+@keyframes deal{from{transform:translateY(60px);opacity:0}}
+@keyframes fade{from{opacity:0}}
+.deal{display:flex;gap:8px;padding:14px 0}
+.big{font-size:20px;padding:15px 40px}
+.quiet{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.quiet:disabled{opacity:.65;cursor:default}
+@media(hover:hover){.quiet:not(:disabled):hover{background:#d6ded5}}
+
+.bar .ways{margin:0;min-width:270px;background:#d3dbd2}
+.tile b{font-weight:inherit}
+.tile.sel{outline:3px solid var(--ink)}
+.tile.mine{animation:pop .28s}
+@keyframes pop{40%{transform:scale(1.07)}}
+.score{font-size:24px;font-weight:650}
+.score b{font-size:96px;font-weight:850;font-stretch:80%;line-height:.9;letter-spacing:-.03em}
+.card .btn{margin-top:18px}
+.nights{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.nights [data-f]{background:var(--c);color:var(--on);padding:9px 12px;font-weight:750;font-stretch:80%;font-size:18px;line-height:1.15}
+.nights .link{margin-right:10px}
+
 @media(max-width:860px){
   .evening{display:block;padding:0}
   .stage{height:auto;padding:12px 16px;background:var(--ground);z-index:2;display:block}
@@ -123,11 +168,10 @@ button.pick{padding:10px 12px;font-weight:600}
   .work{display:flex;flex-direction:column;align-items:stretch;gap:14px}
   .grid{gap:4px}
   .grid h3{font-size:12px;font-stretch:75%;font-weight:600;overflow-wrap:anywhere}
-  .tile{min-height:32px;height:32px;padding:0;border-radius:4px}
-  .tile b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .tile em{inset:0;display:grid;place-items:center}
+  .tile{min-height:66px;padding:5px;border-radius:4px;font-size:13px;font-stretch:62%;line-height:1.05;overflow-wrap:break-word;hyphens:auto}
+  .tile em{top:3px;right:4px}
   .tile em span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .empty{min-height:32px;padding:0;font-size:0}
+  .empty{min-height:66px;padding:4px;font-size:12px;font-stretch:70%;line-height:1.1}
   .more{margin-top:8px}
   .more .btn{padding:10px 16px}
   #list .tile{height:auto;min-height:56px;padding:10px 12px;align-items:center}
@@ -141,5 +185,27 @@ button.pick{padding:10px 12px;font-weight:600}
   .react button:last-child{grid-column:1/-1}
   .steprow{display:flex;justify-content:space-between;align-items:center;margin:12px -6px -8px}
   .top{padding-block:6px}
+  .bar .ways{grid-column:1/-1;min-width:0}
+  .moments{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:10px 16px;scrollbar-width:none}
+  .moments button{flex:none;padding:9px 12px;font-size:15px}
+  .bands{display:flex;flex-direction:column;height:auto;gap:4px}
+  .band{flex-direction:row;flex-wrap:wrap;align-items:center;min-height:calc((100svh - 268px)/5);touch-action:pan-y}
+  .face{padding:8px 4px 8px 14px;flex:1 1 0;min-width:0}
+  .band.open .face{flex:1 1 0}
+  .verb{font-size:14px}
+  .name,.band.open .name{font-size:clamp(23px,6.6vw,32px);margin-top:1px}
+  .face .by,.face .why{display:none}
+  .open .face .by,.open .face .why{display:block;margin-top:4px;padding:0;font-size:15px}
+  .inside{order:3;flex:1 0 100%;padding:0 14px 10px}
+  .tools,.band.open .tools{padding:8px 10px 8px 4px;margin:0;gap:4px}
+  .tools button{padding:11px 9px;font-size:14px}
+  .deal{position:sticky;bottom:0;background:var(--ground);z-index:2;margin:0 -16px;padding:10px 16px}
+  .deal .btn{flex:1;padding:14px 8px;font-size:17px}
+  .score b{font-size:44px}
+  .tally{position:sticky;bottom:0;z-index:2;display:grid;grid-template-columns:auto 1fr;gap:2px 14px;align-items:center;margin:0 -16px;padding:10px 16px 12px;border-radius:0;border-top-width:6px}
+  .tally .score{font-size:16px;white-space:nowrap}
+  .tally .why{margin:0;font-size:15px;line-height:1.25}
+  .tally .btn{grid-column:1/-1;margin:6px 0 0;padding:11px}
+  .tally .note{display:none}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}

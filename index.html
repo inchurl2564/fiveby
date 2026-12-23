@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Five by Life</title>
-<meta name="claude:search" content="Five by Life, a taste and self-improvement guide for food, style, movies, music and books. A short scrolling story leads to a colorful five by five grid of picks. People mark picks as known, intriguing or not for them, and the grid swaps to suit their diet, budget and time.">
+<meta name="claude:search" content="Five by Life, a taste and self-improvement guide for food, style, movies, music and books. A short scrolling story leads to a shuffled evening: a dish, an outfit, a film, an album and a book in five bold colors. People keep, swap and save mixes, and tap through five by five grids of picks they already know.">
 <meta name="description" content="Food, style, movies, music and books. Five parts of life, five picks at a time.">
 <meta name="theme-color" content="#e6ebe4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 5'%3E%3Cpath fill='%23ff7445' d='M0 0h1v5H0z'/%3E%3Cpath fill='%232d49f0' d='M1 0h1v5H1z'/%3E%3Cpath fill='%23f3c316' d='M2 0h1v5H2z'/%3E%3Cpath fill='%23ff92c8' d='M3 0h1v5H3z'/%3E%3Cpath fill='%23087551' d='M4 0h1v5H4z'/%3E%3C/svg%3E">
@@ -49,10 +49,13 @@
 
 <main id="app" hidden>
   <nav class="tabs" id="tabs" aria-label="Facets"></nav>
-  <div class="bar" id="bar"></div>
-  <div class="work">
-    <div class="board" id="board"></div>
-    <article class="card" id="card" aria-live="polite"></article>
+  <div id="mix"></div>
+  <div id="facet" hidden>
+    <div class="bar" id="bar"></div>
+    <div class="work">
+      <div class="board" id="board"></div>
+      <article class="card" id="card" aria-live="polite"></article>
+    </div>
   </div>
 </main>
 
@@ -60,6 +63,7 @@
 
 <noscript><p style="padding:2rem">Five by Life needs JavaScript to build your grid.</p></noscript>
 <script src="data.js"></script>
+<script src="nights.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

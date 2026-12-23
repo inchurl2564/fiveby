@@ -216,7 +216,7 @@ const FACETS = [
         ]
       },
       {
-        name: "Crime and consequences",
+        name: "Crime stories",
         items: [
           ["The Godfather", "1972", "A family story that happens to be about the mob.", "\"An offer he can't refuse,\" and the horse's head."],
           ["Pulp Fiction", "1994", "Told out of order, and impossible to stop quoting.", "The dance contest, the briefcase and the Royale with Cheese."],
