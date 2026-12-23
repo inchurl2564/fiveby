@@ -26,3 +26,9 @@ Progress is saved in the visitor's own browser. There are no accounts and nothin
 Well-rounded and Expert in training grids, stamps, the "Right now" picks,
 culture swaps, and accounts. The picks are a first draft: recipes haven't been
 test-cooked and the allergen tags haven't been professionally checked.
+
+## Publishing a change
+
+GitHub Pages serves `main`. Browsers keep files for 10 minutes, so when you change
+a script or stylesheet, also change the `?v=` number beside it in `index.html`.
+That makes visitors get the new version straight away.
