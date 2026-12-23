@@ -32,3 +32,10 @@ test-cooked and the allergen tags haven't been professionally checked.
 GitHub Pages serves `main`. Browsers keep files for 10 minutes, so when you change
 a script or stylesheet, also change the `?v=` number beside it in `index.html`.
 That makes visitors get the new version straight away.
+
+## The through line
+
+You're becoming the person you'd like to be seen as, and people are coming over
+Friday. Each facet gets you ready for one moment of that evening, ends by leading
+into the next, and Tonight puts all five together. New copy should fit that story.
+The lines live in `STORY` in `app.js`.

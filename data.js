@@ -14,8 +14,6 @@ const FACETS = [
     id: "food",
     name: "Food",
     promise: "can cook something great without a recipe",
-    title: "25 things that make dinner easy",
-    about: "Mix one from each column and dinner is mostly decided. Tap what you already have or make. The rest is where to go next.",
     reasons: [["taste", "Don't like it"], ["effort", "Too much work"], ["cost", "Costs too much"]],
     categories: [
       {
@@ -98,8 +96,6 @@ const FACETS = [
     id: "style",
     name: "Style",
     promise: "always looks put together",
-    title: "25 pieces that all work together",
-    about: "Stick to navy, white, gray and tan, plus one color you love, and you can get dressed for almost anything. Tap what’s already in your closet.",
     reasons: [["taste", "Not me"], ["life", "Wrong for my life"], ["effort", "Costs too much"]],
     categories: [
       {
@@ -178,8 +174,8 @@ const FACETS = [
     id: "movies",
     name: "Movies",
     promise: "gets every movie reference",
-    title: "25 movies everyone’s always talking about",
-    about: "They’re behind the quotes and jokes other people seem to get. Tap the ones you’ve seen. The rest is your watchlist.",
+    title: "Everyone’s talking about 25 movies",
+    about: "A shared favorite turns strangers into friends. Tap the ones you’ve seen. The rest are first watches you still get to have.",
     reasons: [["taste", "Not my taste"], ["hype", "Overhyped"], ["effort", "Won't sit through it"]],
     categories: [
       {
@@ -248,8 +244,8 @@ const FACETS = [
     id: "music",
     name: "Music",
     promise: "puts on the right music",
-    title: "25 albums people keep coming back to",
-    about: "A few from every corner, so there’s always something right to put on. Tap the ones you know. One song is enough to start on the rest.",
+    title: "25 albums that change a room",
+    about: "The right record makes people stay longer. Tap the ones you know. One song is enough to start on the rest.",
     reasons: [["taste", "Not my sound"], ["hype", "Overhyped"], ["effort", "Too long"]],
     categories: [
       {
@@ -318,8 +314,8 @@ const FACETS = [
     id: "books",
     name: "Books",
     promise: "always has a good book going",
-    title: "25 books that keep coming up",
-    about: "The ones people mention, recommend and argue about. Tap what you’ve read. Listening counts.",
+    title: "25 books worth bringing up",
+    about: "A good book gives you something to say and something to ask. Tap the ones you’ve read. Listening counts.",
     reasons: [["taste", "Not my thing"], ["hype", "Overhyped"], ["effort", "Too long"]],
     categories: [
       {
