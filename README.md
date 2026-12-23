@@ -1,4 +1,4 @@
-# Life 5x5
+# Five by Life
 
 Food, style, movies, music and books: five parts of life, five picks at a time.
 

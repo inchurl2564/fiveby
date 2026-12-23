@@ -130,7 +130,7 @@
   function drawBar() {
     $("bar").hidden = mode === "needs-page";
     if (tab === "all") {
-      $("bar").innerHTML = "<p>Your Life 5x5: the basics for all five. Tap a pick, tell it what you think, and it changes to fit you.</p>";
+      $("bar").innerHTML = "<p>Your five by five: the basics for all five parts of life. Tap a pick, tell it what you think, and it changes to fit you.</p>";
       return;
     }
     const money = select("budget", "Budget", state.budget[tab], [["tight", "Keep it cheap"], ["mid", "Balanced"], ["flex", "Happy to spend"]]);
