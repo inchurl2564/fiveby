@@ -123,6 +123,18 @@ button.pick{padding:10px 12px;font-weight:600}
 .chapters b{font-size:22px;font-weight:800}
 .chapters .begun{background:var(--c);color:var(--on)}
 
+.onward div{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:14px}
+.stamp{border:2px dashed var(--line);border-radius:10px;padding:16px;min-height:128px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;line-height:1.3;font-size:15px;color:var(--soft)}
+.stamp b{font-size:21px;font-weight:850;font-stretch:80%;line-height:1.05}
+.stamp.got{border:3px double var(--food);color:var(--ink);background:var(--card);transform:rotate(-1.5deg)}
+.stamp.got:nth-child(even){transform:rotate(1.2deg)}
+.toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-90px);background:var(--ink);color:#fff;border-radius:8px;padding:12px 20px;font-weight:650;z-index:9;transition:transform .35s;pointer-events:none;width:max-content;max-width:92vw}
+.toast.on{transform:translate(-50%,0)}
+.opts.tight{margin-bottom:8px}
+.ask .goal{margin:0 0 22px}
+.dishin .btn{margin:0 8px 8px 0}
+
 /* Food and Style, step by step */
 .stepper{flex:0 0 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
 .stepper button{border:0;border-radius:6px;background:var(--card);padding:10px 14px;text-align:left;line-height:1.25}
@@ -263,7 +275,10 @@ button.pick{padding:10px 12px;font-weight:600}
   .hint{display:none}
   .what .aim{margin:0 0 3px;color:var(--ink)}
   .onward{margin-top:22px;padding:16px 0 8px}
+  .onward div{width:100%}
   .onward .btn{flex:1 0 100%;padding:14px}
+  .stamps{grid-template-columns:1fr 1fr;gap:8px}
+  .tally .link{grid-column:1/-1;padding:4px 0 0;justify-self:center}
   .chapters{grid-template-columns:minmax(0,1fr);gap:4px}
   .chapters button{min-height:0;padding:12px 14px;gap:2px}
   .chapters b{font-size:18px}

@@ -16,6 +16,7 @@ Open `index.html` in a browser. There is nothing to install or build.
 - `data.js`: every pick. Edit this to change the content.
 - `nights.js`: the dishes, outfits and occasions Tonight mixes together
 - `app.js`: Tonight, the grids, swaps, filters and saved progress
+- `food.js`: the further food grids, their dinners, and stamps
 - `styles.css`: the look, for phone and desktop
 - `fonts/`: Archivo, under the SIL Open Font License
 
@@ -35,7 +36,12 @@ That makes visitors get the new version straight away.
 
 ## The through line
 
-You're becoming the person you'd like to be seen as, and people are coming over
-Friday. Each facet gets you ready for one moment of that evening, ends by leading
-into the next, and Tonight puts all five together. New copy should fit that story.
-The lines live in `STORY` in `app.js`.
+Decide who you'd like to be seen as, start with what you already have, take one
+step, let people see it, then take the next. It never ends, and it always has a
+purpose. New copy should fit that. The lines live in `STORY` and `SCENES` in `app.js`.
+
+## Food's levels
+
+`food.js` holds the Well-rounded and Chef in training grids, their dinners and the
+stamps. Where someone is now sets where they start; how they want to be seen sets
+the grid. The recipes are untested drafts.
