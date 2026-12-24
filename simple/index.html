@@ -4,47 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Five by Life</title>
-<meta name="description" content="Pick how you’d like to be seen. Get five small things that show it.">
+<meta name="description" content="Pick how you’d like to be seen, and grow into it one small thing at a time: something to cook, wear, watch, play and read.">
 <style>
 @font-face{font-family:Archivo;src:url(../fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 :root{--ink:#211a29;--soft:#625a6b;--ground:#f0edf0;--card:#fff;--line:#cfc9d3}
 *{box-sizing:border-box;margin:0}
 body{background:var(--ground);color:var(--ink);font:500 17px/1.4 Archivo,system-ui,sans-serif;min-height:100svh}
 button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 [data-f=cook]{--c:#e36d4f;--on:#211a29}
 [data-f=wear]{--c:#2b3a67;--on:#fff}
 [data-f=watch]{--c:#e3ae3b;--on:#211a29}
 [data-f=play]{--c:#cba3c6;--on:#211a29}
 [data-f=read]{--c:#2b6a5b;--on:#fff}
 header{display:flex;justify-content:space-between;align-items:center;padding:12px clamp(16px,4vw,48px)}
-.mark{background:none;border:0;padding:8px 0;font-weight:800;font-stretch:112%;font-size:20px;letter-spacing:-.02em}
+.mark{color:inherit;text-decoration:none;display:inline-block;background:none;border:0;padding:8px 0;font-weight:800;font-stretch:112%;font-size:20px;letter-spacing:-.02em}
 .link{background:none;border:0;padding:10px 6px;text-decoration:underline;text-underline-offset:4px}
 main{max-width:1400px;margin:0 auto;padding:clamp(8px,3svh,40px) clamp(16px,4vw,48px) 64px}
 h1{font-size:clamp(36px,6vw,84px);line-height:1;font-weight:800;font-stretch:112%;letter-spacing:-.035em;text-wrap:balance}
 h2{font-size:clamp(24px,2.6vw,36px);font-weight:800;font-stretch:108%;letter-spacing:-.02em;line-height:1.1}
 .lead{font-size:clamp(18px,1.8vw,24px);margin-top:14px;max-width:46ch;text-wrap:pretty}
 .traits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:clamp(20px,4svh,40px)}
-.traits button{background:var(--card);border:0;border-radius:10px;text-align:left;padding:18px;min-height:128px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;line-height:1.25}
+.traits a{color:inherit;text-decoration:none;background:var(--card);border:0;border-radius:10px;text-align:left;padding:18px;min-height:128px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;line-height:1.25}
 .traits b{font-size:clamp(21px,2.1vw,30px);font-weight:800;letter-spacing:-.02em;line-height:1}
 .traits span{color:var(--soft);font-size:16px}
-@media(hover:hover){.traits button:hover{background:var(--ink);color:#fff}.traits button:hover span{color:#fff}}
-.bar{display:flex;gap:4px;height:8px}
-.bar i{flex:1;border-radius:3px;background:#e4dfe7}
-.bar i.on{background:var(--c)}
-.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:clamp(20px,4svh,36px)}
-.card{border-radius:10px;padding:16px;background:color-mix(in srgb,var(--c) 26%,#fff);display:flex;flex-direction:column;min-height:min(400px,50svh);transition:background .35s,color .35s}
-.card.done{background:var(--c);color:var(--on)}
-.card small{font-size:15px;font-weight:650}
-.card h2{margin-top:6px;font-size:clamp(22px,1.9vw,29px);overflow-wrap:break-word}
-.card .by{font-size:15px;margin-top:4px}
-.card .why{margin:10px 0 12px}
-.how{font-size:16px;border-top:1px solid currentColor;padding-top:10px;margin-bottom:14px}
-.acts{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}
-.do{background:var(--ink);color:#fff;border:0;border-radius:7px;padding:12px 16px;font-weight:700;flex:1 0 100%}
-.done .do{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
-.finish{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:22px}
-.btn{background:var(--ink);color:#fff;border:0;border-radius:7px;padding:15px 24px;font-weight:700;font-size:18px}
+@media(hover:hover){.traits a:hover{background:var(--ink);color:#fff}.traits a:hover span{color:#fff}}
 .life{margin-top:56px}
 .lead+.life{margin-top:24px}
 .next{margin-top:44px}
@@ -58,14 +42,8 @@ h2{font-size:clamp(24px,2.6vw,36px);font-weight:800;font-stretch:108%;letter-spa
 footer{margin-top:44px;color:var(--soft);font-size:15px}
 @media(max-width:1000px){
   .traits{grid-template-columns:1fr 1fr;gap:8px}
-  .traits button{min-height:0;padding:14px}
+  .traits a{min-height:0;padding:14px}
   .traits span{font-size:15px}
-  .five{grid-template-columns:1fr;gap:8px}
-  .card{min-height:0;padding:14px}
-  .card h2{font-size:23px;margin-top:2px}
-  .card .why{margin:4px 0 10px}
-  .do{flex:1 1 auto;padding:11px 14px}
-  .acts{gap:2px 10px;flex-wrap:nowrap}
 }
 @media(max-width:600px){
   .row{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
@@ -77,115 +55,60 @@ footer{margin-top:44px;color:var(--soft);font-size:15px}
 </style>
 </head>
 <body>
-<header><button class="mark" data-act="home">Five by Life</button></header>
+<header><a class="mark" href="./">Five by Life</a></header>
 <main id="page"></main>
-<script src="picks.js?v=20261224004004"></script>
+<script src="picks.js?v=20261224230046"></script>
+<script src="../journey/curious.js?v=20261224230046"></script>
+<script src="../journey/paths.js?v=20261224230046"></script>
 <script>
 (() => {
-  const PARTS = [
-    ["cook", "Cook", "I’ve made it"], ["wear", "Wear", "I’ve worn it"], ["watch", "Watch", "I’ve seen it"],
-    ["play", "Play", "I’ve played it"], ["read", "Read", "I’ve read it"]];
-  const KEY = "fiveby-simple", page = document.getElementById("page");
-  // go: a five in progress, by trait. rows: finished fives, newest last.
-  const fresh = () => ({ go: {}, rows: [] });
-  let state = fresh(), open = null;
-  try { state = Object.assign(state, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { /* private mode: keep it in memory */ }
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
-  const trait = id => TRAITS.find(t => t.id === id);
-  const count = g => PARTS.filter(([f]) => g && g.done[f]).length;
+  const PARTS = Object.keys(PATH), page = document.getElementById("page");
+  const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
 
-  // A trait someone comes back to offers what they haven't done yet.
-  function begin(t) {
-    const past = state.rows.filter(r => r.t === t.id).flatMap(r => PARTS.map(([f]) => f + r.pick[f]));
-    const pick = {};
-    for (const [f] of PARTS) pick[f] = Math.max(0, t.picks[f].findIndex((_, i) => !past.includes(f + i)));
-    return { pick, done: {} };
-  }
-
-  // Curious goes all the way down, on its own page.
-  const JOURNEY = { curious: "../curious/" };
-  const steps = () => { try { return JSON.parse(localStorage.getItem("fiveby-curious")).cards.length; } catch (e) { return 0; } };
-  const bar = g => `<div class="bar" aria-hidden="true">${PARTS.map(([f]) => `<i data-f="${f}" class="${g && g.done[f] ? "on" : ""}"></i>`).join("")}</div>`;
-
-  function life() {
-    const rows = [...state.rows, ...Object.keys(state.go).filter(id => count(state.go[id])).map(id => ({ t: id, ...state.go[id] }))].reverse();
-    if (!rows.length) return "";
-    const line = r => `<div class="row"><b>${trait(r.t).word}</b>${PARTS.map(([f]) => r.done[f] ? `<i data-f="${f}" class="on"><span>${trait(r.t).picks[f][r.pick[f]][0]}</span></i>` : "<i></i>").join("")}</div>`;
-    const blank = `<div class="row blank"><b></b>${"<i></i>".repeat(5)}</div>`;
-    return `<section class="life">${state.rows.length ? "" : "<h2>Your five by five</h2><p>It fills in as you go.</p>"}${rows.map(line).join("")}${blank.repeat(Math.max(0, 5 - rows.length))}</section>`;
-  }
-
-  function home() {
-    const traits = `<div class="traits">${TRAITS.map(t => { const g = state.go[t.id], n = count(g), k = JOURNEY[t.id] ? steps() : 0;
-        return `<button data-act="pick" data-v="${t.id}"><b>${t.word}</b><span>${k ? `${k} ${k === 1 ? "thing" : "things"} so far` : n && !JOURNEY[t.id] ? `${n} of 5 so far` : t.says}</span>${n && !JOURNEY[t.id] ? bar(g) : ""}</button>`; }).join("")}</div>`;
-    const u = (f, w) => `<u data-f="${f}">${w}</u>`;
-    // Once there's a finished five, lead with what they've built.
-    const top = state.rows.length
-      ? `<h1>Your five by five</h1><p class="lead">This is what people get to see. You’re never finished, and that’s the fun of it.</p>${life()}<h2 class="next">How would you like to be seen next?</h2>${traits}`
-      : `<h1>How would you like to be seen?</h1><p class="lead">Pick one. You’ll get five small things that show it: something to ${u("cook", "cook")}, ${u("wear", "wear")}, ${u("watch", "watch")}, ${u("play", "play")} and ${u("read", "read")}.</p>${traits}${life()}`;
-    return `${top}
-      ${state.rows.length || Object.keys(state.go).length ? '<footer>Saved in this browser only. <button class="link" data-act="reset">Start over</button></footer>' : ""}`;
-  }
-
-  function howTo(f, i) {
-    if (f === "play") return `Start with “${i[3]}.” If you like it, let the rest play.`;
-    if (f === "watch") return "Check your library and the free streaming services first.";
-    if (f === "read") return "Your library probably has it. Many lend the audiobook free, too.";
-    return i[3];
-  }
-
-  function five(t) {
-    const g = state.go[t.id] || (state.go[t.id] = begin(t)), n = count(g), all = n === 5;
-    return `<h1>${all ? `That’s you. ${t.word}.` : t.word}</h1>
-      <p class="lead">${all ? `${t.says} Anyone who spends an evening with you can see it.` : `<b>${t.says}</b> Here are five ways to show it. Start with any one you like.`}</p>
-      ${all ? '<div class="finish"><button class="btn" data-act="keep">Add it to my five by five</button></div>' : ""}
-      <div class="five">${PARTS.map(([f, verb, did]) => {
-        const i = t.picks[f][g.pick[f]], done = g.done[f];
-        return `<section class="card ${done ? "done" : ""}" data-f="${f}"><small>${verb}</small><h2>${i[0]}</h2>${i[1] ? `<p class="by">${i[1]}</p>` : ""}
-          <p class="why">${i[2]}</p>${open === f ? `<p class="how">${howTo(f, i)}</p>` : ""}
-          <div class="acts"><button class="do" data-act="done" data-v="${f}" aria-pressed="${!!done}">${done ? "Done" : did}</button>
-          <button class="link" data-act="how" data-v="${f}" aria-expanded="${open === f}">How</button>${done ? "" : `<button class="link" data-act="swap" data-v="${f}">Swap</button>`}</div></section>`;
-      }).join("")}</div>
-      <div class="finish"><button class="link" data-act="home">Pick a different one</button></div>`;
-  }
+  // The first version stopped after five things. Carry those over as the first step of each journey.
+  (() => {
+    const old = read("fiveby-simple");
+    if (!old) return;
+    const all = [...(old.rows || []), ...Object.entries(old.go || {}).map(([t, g]) => ({ t, ...g }))];
+    const found = {};
+    for (const r of all) for (const f of PARTS) {
+      const t = TRAITS.find(x => x.id === r.t), i = t && r.done && r.done[f] && t.picks[f][r.pick[f]];
+      const s = i && PATHS[r.t][f].start.find(x => x.t === i[0]);
+      if (s) (found[r.t] = found[r.t] || []).push([f, s]);
+    }
+    try {
+      for (const [t, list] of Object.entries(found)) if (!read("fiveby-" + t)) {
+        const at = Object.fromEntries(PARTS.map(f => [f, { lvl: 0, cur: PATHS[t][f].start[0], ask: "", going: false, n: 0, seen: [] }]));
+        for (const [f, s] of list) at[f] = { lvl: 0, cur: s, ask: "where", leads: s.next, going: false, n: 0, seen: [s.id] };
+        localStorage.setItem("fiveby-" + t, JSON.stringify({ at, nots: [], cards: list.map(([f, s]) => ({ f, lvl: 0, t: s.t, by: s.by || "", why: s.why, say: "Done", note: "" })) }));
+      }
+      localStorage.removeItem("fiveby-simple");
+    } catch (e) { /* storage is full or off: leave the old copy alone */ }
+  })();
 
   function draw() {
-    const a = document.activeElement, sig = a && a.dataset.act ? [a.dataset.act, a.dataset.v] : null;
-    const t = trait(location.hash.slice(1));
-    page.innerHTML = t ? five(t) : home();
-    save();
-    if (sig) { const b = [...page.querySelectorAll("[data-act]")].find(x => x.dataset.act === sig[0] && x.dataset.v === sig[1]); if (b) b.focus({ preventScroll: true }); }
+    const mine = TRAITS.map(t => ({ t, cards: (read("fiveby-" + t.id) || {}).cards || [] }));
+    const begun = mine.filter(m => m.cards.length), total = begun.reduce((n, m) => n + m.cards.length, 0);
+    const u = f => `<u data-f="${f}">${f}</u>`;
+    const traits = `<div class="traits">${mine.map(({ t, cards: c }) => `<a href="../journey/#${t.id}"><b>${t.word}</b><span>${c.length ? `${c.length} ${c.length === 1 ? "thing" : "things"} so far` : t.says}</span></a>`).join("")}</div>`;
+    // Who they're becoming down, the parts of life across. Each square is as far as they've got.
+    const life = begun.length ? `${begun.map(({ t, cards }) => `<div class="row"><b>${t.word}</b>${PARTS.map(f => {
+      const c = cards.filter(x => x.f === f).pop();
+      return c ? `<i data-f="${f}" class="on"><span>${safe(c.t)}</span></i>` : "<i></i>"; }).join("")}</div>`).join("")}${`<div class="row blank"><b></b>${"<i></i>".repeat(5)}</div>`.repeat(Math.max(0, 5 - begun.length))}` : "";
+    page.innerHTML = (total >= 5
+      ? `<h1>Your five by five</h1><p class="lead">This is what people get to see. You’re never finished, and that’s the fun of it.</p><section class="life">${life}</section><h2 class="next">How would you like to be seen?</h2>${traits}`
+      : `<h1>How would you like to be seen?</h1><p class="lead">Pick one to grow into. You’ll start with five small things that show it, something to ${u("cook")}, ${u("wear")}, ${u("watch")}, ${u("play")} and ${u("read")}, and each one leads to the next.</p>${traits}${life ? `<section class="life"><h2>Your five by five</h2><p>It fills in as you go.</p>${life}</section>` : ""}`)
+      + (total ? '<footer>Saved in this browser only. <button class="link" data-act="reset">Start everything over</button></footer>' : "");
   }
-  const go = hash => { if (location.hash.slice(1) === hash) { draw(); scrollTo(0, 0); } else location.hash = hash; };
-  addEventListener("hashchange", () => { open = null; draw(); scrollTo(0, 0); });
+  const safe = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-  const acts = {
-    home: () => go(""),
-    pick: b => { if (JOURNEY[b.dataset.v]) location.href = JOURNEY[b.dataset.v]; else go(b.dataset.v); },
-    how: b => { open = open === b.dataset.v ? null : b.dataset.v; draw(); },
-    swap: b => {
-      const t = trait(location.hash.slice(1)), g = state.go[t.id], f = b.dataset.v;
-      g.pick[f] = (g.pick[f] + 1) % t.picks[f].length; draw();
-    },
-    done: b => {
-      const g = state.go[location.hash.slice(1)], f = b.dataset.v;
-      if (g.done[f]) delete g.done[f]; else g.done[f] = true;
-      if (count(g) === 5) open = null;
-      draw();
-      if (count(g) === 5) scrollTo({ top: 0, behavior: "smooth" });
-    },
-    keep: () => {
-      const id = location.hash.slice(1);
-      state.rows.push({ t: id, ...state.go[id] }); delete state.go[id];
-      go("");
-    },
-    reset: b => {
-      if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Tap again to clear everything"; return; }
-      state = fresh(); draw(); scrollTo(0, 0);
-    }
-  };
-  document.addEventListener("click", e => { const b = e.target.closest("[data-act]"); if (b) acts[b.dataset.act](b); });
-  addEventListener("pageshow", e => { if (e.persisted) draw(); }); // coming back from Curious
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-act=reset]"); if (!b) return;
+    if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Tap again to clear everything"; return; }
+    try { TRAITS.forEach(t => localStorage.removeItem("fiveby-" + t.id)); } catch (e) {}
+    draw(); scrollTo(0, 0);
+  });
+  addEventListener("pageshow", e => { if (e.persisted) draw(); }); // coming back from a journey
   draw();
 })();
 </script>
