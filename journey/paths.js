@@ -1,4 +1,4 @@
-// The other seven traits, all the way down. Where each one starts comes from simple/picks.js;
+// Every trait except Curious, all the way down. Where each one starts comes from simple/picks.js;
 // this file holds what those starts lead to. Curious is written out in full in curious.js.
 //
 // For each part of life:
@@ -422,6 +422,183 @@ const JOURNEYS = {
       habit: [["Write down what made you laugh", "One line a day. You’ll forget otherwise.", "Notes app, back of hand, anywhere."], ["Read the funny part out loud", "Try to get through it with a straight face.", "You won’t."]],
       yours: [["The story you tell best", "You know where to pause.", "What’s it about?"], ["The running joke", "Nobody remembers how it started.", "What is it?"]],
       pass: [["Tell it at dinner", "Let someone else have the last line."], ["Give someone the book that made you snort", "Warn them about public transport."]] }
+  },
+
+  generous: {
+    own: { t: "Your next gift", row: "Your own ways to give", field: "What do you have plenty of?", stay: "Time counts. So does a ladder, a spare chair, or knowing how to fix things." },
+    cook: { time: ["An hour and a half", "1 hour", "40 minutes"], not: "210 120 201",
+      next: [[
+        D("What feeds a whole crowd?", "A big pot of red beans and rice", "A few dollars, and plenty for everyone.", "Soak a pound of dried red beans overnight, then drain. Soften onion, celery and green pepper, add the beans, garlic, thyme and fresh water to cover. Boil hard for 10 minutes, then simmer about two hours until creamy. Spoon over rice.", "2 hours, mostly waiting"),
+        D("Who’d love the second loaf?", "Leave it on a doorstep", "They don’t even have to answer the door.", "Let it cool, wrap it, and write down what’s in it in case of allergies.", "10 minutes")], [
+        D("Can it wait for a bad day?", "One for the freezer", "Someone’s week will fall apart, and you’ll be ready.", "Make it in a dish you don’t need back. Cool it, cover it tightly, and write the date and how to heat it on the lid.", "10 minutes"),
+        D("What would they really like?", "Ask for their favorite", "A guess is nice. Their actual favorite is better.", "Ask someone what they loved to eat when they were small. Then make that.", "One message")], [
+        D("What else keeps in a jar?", "Soup mix in a jar", "Dinner for someone, and they only add water.", "Layer red lentils, rice, dried onion and spices. Write how much water and how long to simmer on the tag.", "15 minutes"),
+        D("Where would it be welcome?", "Something for the front desk", "The clinic, the school, the library. They’re there every day.", "Leave it with a note saying what’s in it.", "10 minutes")]],
+      habit: [["Bake on the first Sunday", "Keep half. Give the other half away.", "Decide who gets it while it cools."], ["Buy one extra for the food bank", "A can or a bag of something good, each time you shop.", "Pick what you’d want to eat."]],
+      yours: [["The dish you drop off", "It travels well, and nobody ever has to ask.", "What is it?"], ["What you keep ready", "It’s in the freezer for whoever needs it.", "What’s in there?"]],
+      pass: [["Leave the recipe with it", "On a card, so they can make it for someone else."], ["Cook for people you don’t know", "A community kitchen can always use another pair of hands."]] },
+    wear: { not: "210 120 210",
+      next: [[
+        D("What else could somebody use?", "Fill one bag to give away", "Somebody needs that coat this winter.", "Start with what you didn’t wear last year. Wash it first, and ask what’s wanted.", "1 hour"),
+        D("Who’s always cold?", "Bring it even if you don’t need it", "There’s one in every group.", "Next time you’re out for the evening, take the jacket along and offer it.", "One evening")], [
+        D("Could I make one?", "A no-sew scarf", "Scissors are the only skill you need.", "Cut a strip of fleece about 10 inches wide and 60 long. Snip a fringe at both ends.", "20 minutes"),
+        D("Where do warm things go?", "Find your nearest coat drive", "Better to know before it gets cold.", "Ask a shelter, a school or the library what they’re short of. It’s often socks.", "10 minutes")], [
+        D("What should be in it?", "Pack five useful things", "You’ll be surprised how soon someone asks.", "Try bandages, tissues, a pen, a snack and a phone charger.", "10 minutes"),
+        D("Whose bag looks heavy?", "Carry something for someone", "Stairs, groceries, a stroller.", "Ask first, and take no for an answer.", "One minute")]],
+      habit: [["Carry a spare", "Gloves, an umbrella, a hair tie.", "Someone always needs one."], ["Hand things on while they’re still good", "Not once they’re worn out.", "Give what you’d be glad to get."]],
+      yours: [["What you’re known for lending", "The jacket, the good umbrella, the black shoes.", "What is it?"], ["What you fix for people", "A button, a hem, a stuck zipper.", "What do you fix?"]],
+      pass: [["Give away something you love", "To the person who always admired it."], ["Show someone how to sew on a button", "It takes ten minutes, and they’ll have it for life."]] },
+    watch: { not: "120 120 210",
+      next: [[
+        F("Who else gives everything?", "Babette’s Feast", "A cook spends everything she has on one dinner for other people.", "in Danish"),
+        D("Who did that for me?", "Thank someone who helped you", "George had no idea what he’d done for people. Most people don’t.", "Write three lines about one thing they did. Send it.", "10 minutes")], [
+        F("Who else gives it all up for a friend?", "The Iron Giant", "A boy, a very large robot and one brave choice."),
+        D("Who could use some mail?", "Send one letter", "In the film, that’s how it all begins.", "Paper, a stamp, half a page. Say what made you think of them.", "20 minutes")], [
+        F("Who else goes out of their way?", "Central Station", "A woman who writes letters for strangers helps a boy look for his father.", "in Portuguese"),
+        D("What would my street do?", "Team up for a neighbor", "It’s easier to ask when there are two of you.", "Pick one person and one small job: leaves, groceries, a lift somewhere.", "One afternoon")]],
+      habit: [["Open up your couch", "One night a month, for whoever’s around.", "You bring the popcorn."], ["Give the remote to whoever’s had the worst week", "They choose, and nobody sighs.", "Even if it’s that one again."]],
+      yours: [["The movie you give people", "You’d hand it to a friend after a hard week.", "Which movie?"], ["Your free movie night", "A sheet, a wall, whoever turns up.", "What do you call it?"]],
+      pass: [["Invite the person who’s new", "At work, on your street, anywhere."], ["Take someone who doesn’t get out much", "You drive, and you buy the popcorn."]] },
+    play: { not: "120 120 210",
+      next: [[
+        M("Who else showed up for people?", "The Concert for Bangladesh", "George Harrison and friends", "Here Comes the Sun", "He got his famous friends together to raise money for refugees."),
+        D("Who’s singing?", "The song he gave away", "Paul Simon wrote it, then gave it to Art Garfunkel to sing.", "Read how it was made, then listen again to the last verse.", "15 minutes")], [
+        M("Who did he sing with?", "Roberta Flack & Donny Hathaway", "Roberta Flack and Donny Hathaway", "Where Is the Love", "Two people making room for each other."),
+        D("Could I sing with a crowd?", "Sing with other people", "Nobody can hear you, and everybody can.", "Look for a community choir or a singalong. Many don’t ask you to audition.", "An evening")], [
+        D("What else does she give away?", "Dolly’s library", "She mails free books to children, millions of them.", "Look up her Imagination Library and see if it reaches your town.", "10 minutes"),
+        M("Who else sings about growing up poor?", "Coal Miner’s Daughter", "Loretta Lynn", "Coal Miner's Daughter", "Not much money, and plenty of love.")]],
+      habit: [["Buy it from the band", "Once a month, something small.", "It goes further there."], ["Tip the busker", "If you stopped to listen, leave something.", "Keep a few coins in your coat."]],
+      yours: [["Your playlists for other people", "One for new parents. One for a friend’s long drive.", "Who’s the next one for?"], ["The album you give as a present", "You’d buy it again tomorrow.", "Which one?"]],
+      pass: [["Get two tickets", "Work out who’s coming later. A free show counts."], ["Pass on an instrument", "That guitar in the closet could be somebody’s first."]] },
+    read: { mid: ["What would your three ghosts show you?", "Which page made you think of someone?", "What would you do in his place?"], not: "120 120 210",
+      next: [[
+        B("What do we owe for what we’re given?", "Braiding Sweetgrass", "Robin Wall Kimmerer", "A scientist on gifts, plants and saying thank you.", "What have you been given lately that you didn’t pay for?"),
+        D("Who could I surprise?", "Be the anonymous one", "Scrooge sends the turkey without saying who it’s from.", "Pay for a coffee, a lunch or a library fine. Don’t say it was you.", "5 minutes")], [
+        B("Who else gave away what he knew?", "Tuesdays with Morrie", "Mitch Albom", "An old teacher, a former student and one last class.", "Which teacher would you visit?"),
+        D("Could I draw one?", "Draw someone a card", "The wobbly lines are the good part.", "One small drawing, one line you mean. Post it.", "15 minutes")], [
+        B("What else did she write?", "Foster", "Claire Keegan", "A girl spends a summer with people who notice her.", "Who noticed you?"),
+        F("Is there a film?", "Small Things Like These", "Cillian Murphy says very little, and you understand all of it.", "the film")]],
+      habit: [["Finish it, pass it on", "Write your name inside first.", "Ask the next reader to do the same."], ["Buy one for the book drive", "One extra, every few books you buy.", "Schools and shelters often keep wish lists."]],
+      yours: [["Your giveaway book", "You buy it used whenever you see it.", "Which book?"], ["The note you write inside", "Two lines about why you thought of them.", "What does it say?"]],
+      pass: [["Fill a little free library", "Leave the good ones, not the ones you’re trying to get rid of."], ["Give a child a book to keep", "With their name in the front."]] }
+  },
+
+  confident: {
+    own: { t: "Your next bold thing", row: "Your own bold things", field: "What would you do if you weren’t nervous?", stay: "You can be nervous and do it anyway. That’s how it works for everyone." },
+    cook: { time: ["35 minutes", "20 minutes", "20 minutes"], not: "120 120 102",
+      next: [[
+        D("What’s stuck to the pan?", "A pan sauce", "Those brown bits are the best part.", "Pour off most of the fat. Add a splash of stock, scrape up the bits, let it bubble, and finish with a little butter.", "5 minutes"),
+        D("Does it work without meat?", "Seared cabbage", "The same patience, for a couple of dollars.", "Cut thick wedges. Cook them in hot oil, cut side down, without touching them until they’re dark. Finish with lemon and salt.", "20 minutes")], [
+        D("What if I change one thing?", "Your own version", "Lemon, anchovies, toasted breadcrumbs. You decide.", "Change one thing, and don’t look it up first.", "20 minutes"),
+        D("Can I do it by eye?", "Put the measuring spoons away", "Your mouth is a better guide.", "Add a little, taste, add a little more. Stop when it’s good.", "One dinner")], [
+        D("What’s in the sauce?", "Your own burger sauce", "Nobody can tell you it’s wrong.", "Start with mayo, mustard and chopped pickles. Then add whatever you like.", "5 minutes"),
+        D("Could I do this with people watching?", "Cook in front of someone", "Talk while you do it. They’re just glad to be fed.", "Chop and set everything out first, so your hands know where it is.", "An evening")]],
+      habit: [["One dinner a week, no recipe", "It won’t always be great. You’ll always eat.", "Start with something you’ve made before."], ["Decide what you want, and say it", "At the restaurant, at the counter, at home.", "No “what are you having?” first."]],
+      yours: [["The dish you don’t apologize for", "No “sorry, it’s a bit dry.” You put it down and sit.", "What is it?"], ["Your kitchen rule", "Always more garlic. Never a timer.", "What’s yours?"]],
+      pass: [["Hand over the pan", "Let someone else cook, and keep your hands to yourself."], ["Give someone shy the important job", "Then trust them with it."]] },
+    wear: { time: ["Today", "Whenever you find them", "Whenever you find it"], not: "021 102 102",
+      next: [[
+        D("Could it fit better?", "Get one thing altered", "Fit does more than a label, and it costs less.", "Ask a tailor or a dry cleaner for a price first. A hem is usually the cheapest place to start.", "A week or so"),
+        D("Where else could it go?", "Wear it somewhere bigger", "The groceries were practice.", "Dinner, work, a party. Same clothes, more people.", "One evening")], [
+        D("Do I look at the ground?", "Walk one block looking up", "It feels odd for about ten steps.", "Shoulders down, eyes on the far corner.", "5 minutes"),
+        D("Could my old ones look new?", "Clean the pair you have", "People do notice shoes.", "A damp cloth, new laces, and polish if they’re leather.", "20 minutes")], [
+        D("Which red is mine?", "Hold up three", "One of them will wake your face up.", "Stand near a window and hold each one under your chin.", "10 minutes"),
+        D("Could I go further?", "One color, head to toe", "It looks like you meant it, because you did.", "Any color. The shades don’t have to match.", "One day")]],
+      habit: [["Decide the night before", "Lay it out, and leave it there.", "In the morning, don’t reopen the case."], ["Take the compliment", "Say “thank you” and stop there.", "No “oh, this old thing?”"]],
+      yours: [["The piece people know you by", "A ring, a color, a pair of boots.", "What is it?"], ["What you wear when it matters", "The interview, the wedding, the hard talk.", "What is it?"]],
+      pass: [["Tell someone they look great", "When you mean it, and before they ask."], ["Go shopping with someone who hates it", "You hold the coats. They decide."]] },
+    watch: { not: "210 021 120",
+      next: [[
+        F("Who else got underestimated?", "Erin Brockovich", "A true story. No law degree, and she wouldn’t dress the part."),
+        D("What do I know that they don’t?", "Write down three things", "Elle wins on something nobody else in the room would know.", "Work, hair, engines, birds. If people ask you about it, it counts.", "10 minutes")], [
+        F("Who else wouldn’t back down?", "Norma Rae", "One woman, one handwritten sign, one very loud factory."),
+        D("Who was she really?", "The real Katherine Johnson", "John Glenn wanted her to check the computer before he’d fly.", "Read about how she did it, by hand, and how long it took.", "15 minutes")], [
+        F("Who else danced anyway?", "Billy Elliot", "He’s supposed to be learning to box."),
+        D("Could I dance like nobody’s judging?", "One song in the kitchen", "Nobody is.", "Lights low, volume up, socks on.", "4 minutes")]],
+      habit: [["Make up your mind first", "Decide what you thought before you read a single review.", "One sentence is enough."], ["Say when you didn’t like it", "Even when everyone else did.", "You’re allowed to love the silly one, too."]],
+      yours: [["The one you’ll stand up for", "A movie everyone gets wrong.", "Which one?"], ["The scene you watch before something hard", "It works every time.", "Which scene?"]],
+      pass: [["Show it to someone who disagrees", "Then really hear them out."], ["Ask a quiet person what they thought", "And give them time to answer."]] },
+    play: { not: "210 021 120",
+      next: [[
+        M("Who else has that nerve?", "Purple Rain", "Prince", "Let's Go Crazy", "Another small man who took up the whole stage."),
+        D("What did he look like doing it?", "See him play", "The piano barely survives.", "Find a clip from the 1950s and watch the people around him, too.", "5 minutes")], [
+        M("Who said it before her?", "Horses", "Patti Smith", "Gloria", "She takes someone else’s song and makes it hers."),
+        D("What am I not saying?", "Write the angry letter", "You don’t have to send it.", "Write it all down. Then find the one line that’s really true.", "15 minutes")], [
+        D("How did she start over?", "What she kept", "In the divorce, she fought for her name.", "Read about the years just before this album. Then play it again.", "15 minutes"),
+        M("Who else came back bigger?", "Believe", "Cher", "Strong Enough", "She was 52, and it was one of her biggest hits.")]],
+      habit: [["Sing out loud", "Once a day, at full volume.", "The car counts."], ["Choose the music", "Someone has to. Don’t say sorry for it.", "One song, no skipping."]],
+      yours: [["Your walking-in song", "You play it before anything that scares you.", "Which song?"], ["The song you know every word of", "Including the fast part.", "Which song?"]],
+      pass: [["Go first at karaoke", "Then everyone else can."], ["Turn up for someone’s first show", "Stand near the front. Clap loudest."]] },
+    read: { mid: ["What have you said yes to since you started?", "What would Mattie say to you?", "Where do you do your best thinking?"], not: "102 102 210",
+      next: [[
+        B("Who else won’t be made small?", "Anne of Green Gables", "L. M. Montgomery", "Nobody sent for her, and she still insists on Anne with an e.", "What do you insist on?"),
+        D("What have I been dodging?", "Say yes to one thing", "Pick the one that makes your stomach flip a little.", "Find an invitation you were about to turn down. Answer it today.", "One message")], [
+        F("Is the film as good?", "True Grit", "Hailee Steinfeld was 13, and she holds her own with everyone.", "the 2010 film"),
+        B("Who else goes her own way?", "Their Eyes Were Watching God", "Zora Neale Hurston", "Janie spends years finding a life that’s really hers.", "What has Janie worked out so far?")], [
+        D("How do quiet people do it?", "Watch her talk", "She’d rather be reading, and she does it anyway.", "Look up Susan Cain’s TED talk. It’s free.", "20 minutes"),
+        D("What fills me up?", "Keep score for a week", "Some plans give you energy. Some take it.", "After each one, write a plus or a minus. Then plan next week.", "One week")]],
+      habit: [["Quit books you don’t like", "No guilt. There are plenty more.", "Fifty pages is a fair try."], ["Ask when you don’t know", "The word, the name, the joke.", "Somebody else was wondering too."]],
+      yours: [["One page on what you know best", "You could talk about it for an hour.", "What’s it about?"], ["The line you live by", "From a book, a song or your grandmother.", "What is it?"]],
+      pass: [["Recommend one properly", "“You’ll love this,” not “it’s probably not your thing.”"], ["Read something a friend wrote", "Tell them the best line before anything else."]] }
+  },
+
+  listener: {
+    own: { t: "Your next conversation", row: "Your own conversations", field: "Who haven’t you heard from lately?", stay: "Ask one question, then wait a little longer than feels normal." },
+    cook: { time: ["1 hour", "50 minutes", "2 hours, mostly waiting"], not: "120 120 201",
+      next: [[
+        D("What does their family make?", "A friend’s family dish", "They’ll taste that you were listening.", "Ask how their family makes it. Then make it exactly that way, even the odd bits.", "An evening"),
+        D("Who else would like this?", "Ask someone quieter", "Some people only talk when they’re doing something else.", "Same recipe. Ask one question, then keep folding.", "1 hour")], [
+        D("How do they take it?", "Learn three people’s orders", "Milk first, two sugars, no lid.", "Notice, write it down, and get it right next time without asking.", "One week"),
+        D("Who’d like a visit?", "Take it to someone", "Company is the present. Shortbread is the excuse.", "Stay an hour, and let them do most of the talking.", "1 hour")], [
+        D("What can I hear in the pan?", "Cook by ear", "Onions tell you when they need you.", "Turn the music off. Listen for the sizzle to change, then look.", "One dinner"),
+        D("What goes with it?", "Garlic toast, made together", "Give your guest a job and they’ll start talking.", "Toast thick bread, rub it with a cut clove of garlic, and add oil and salt.", "10 minutes")]],
+      habit: [["Phones in a drawer at dinner", "Yours goes in first.", "Nobody’s stopping you at breakfast, either."], ["Ask something better than “how was your day?”", "“What was the best part?” works.", "Then ask what happened next."]],
+      yours: [["What you always remember", "Who hates cilantro. Who wants extra sauce.", "What do you never forget?"], ["Your spot for talking", "The counter, the back step, the end of the table.", "Where is it?"]],
+      pass: [["Get a recipe from someone older", "Ask if you can record them. The stories are the good part."], ["Set a place for someone who’s gone quiet", "And don’t make a thing of it."]] },
+    wear: { not: "021 021 201",
+      next: [[
+        D("What’s the story behind theirs?", "Ask about something they always wear", "The ring, the old jacket. There’s usually a story.", "“Where did you get that?” is enough. Then just listen.", "A conversation"),
+        D("What do I fiddle with?", "Leave one thing at home", "The bracelet you twist, the sleeve you pull.", "Notice what your hands do while someone’s talking.", "One day")], [
+        D("Could I go without my phone?", "One hour without it", "You have a watch now.", "Leave it in another room while you’re with someone.", "1 hour"),
+        D("Whose watch was it?", "Find something handed down", "Families keep more than they mention.", "Ask a relative if there’s a watch, a ring or a scarf with a story.", "A conversation")], [
+        D("Who would I walk with?", "Ask someone for a walk", "No table, no screens, and nobody has to look anybody in the eye.", "Pick a loop you both know, so you can’t get lost in anything but the talk.", "45 minutes"),
+        D("Where do people stop to talk?", "Sit on a bench", "The whole neighborhood comes past.", "Say hello to the first dog. The owner usually comes with it.", "20 minutes")]],
+      habit: [["Headphones off", "On one walk or one ride a day.", "See who talks to you."], ["Turn to face them", "Shoulders, feet, everything.", "People can tell."]],
+      yours: [["Something with a story", "You’d love to be asked about it.", "What is it?"], ["What you wear for the long talks", "Comfortable, and a bit worn in.", "What is it?"]],
+      pass: [["Remember what they admired", "Months later, find it secondhand and hand it over."], ["Ask about an old photo", "What they were wearing is a good place to start."]] },
+    watch: { not: "120 102 120",
+      next: [[
+        F("What happens if you hear it wrong?", "The Conversation", "He records people for a living, and still mishears what matters."),
+        F("What was he really like?", "Won’t You Be My Neighbor?", "He’s never in a hurry to fill a silence.", "the documentary")], [
+        F("What if you couldn’t hear?", "Sound of Metal", "A drummer loses his hearing, and you hear it the way he does."),
+        D("Could I say hello?", "Learn five signs", "Hello, thank you, sorry, again, friend.", "Find a video by a deaf teacher, and practice in a mirror.", "15 minutes")], [
+        F("Who else needed someone to listen?", "Ordinary People", "A family that can’t say it, and a doctor who helps one of them try."),
+        D("Could I wait like that?", "Count to three", "The best part often comes right after the pause.", "When someone stops talking, count to three before you answer.", "One day")]],
+      habit: [["Ask before you say", "“What stayed with you?” Then wait.", "Your turn comes after."], ["Watch without explaining", "If they haven’t seen it, let them find out.", "Even at the good part."]],
+      yours: [["The film that gets people talking", "It’s started three good conversations already.", "Which film?"], ["Your interview", "Twenty minutes, your phone, their life story. Ask first.", "Who’s it with?"]],
+      pass: [["Watch their favorite with them", "Then find out why it’s the one."], ["Help someone record their family", "A phone, a stack of books and one good question."]] },
+    play: { not: "120 120 102",
+      next: [[
+        D("What do my friends love?", "A friend’s favorite album", "It’s a good way to get to know someone you already know.", "Play it all the way through with nothing else on. Then tell them what you heard.", "45 minutes"),
+        D("What have I been hearing wrong?", "Look up the words", "To a song you’ve sung for years.", "Read them once, then play it again.", "10 minutes")], [
+        D("Who were they?", "The singer who’d stopped singing", "Ibrahim Ferrer was shining shoes for money when they came to find him.", "Read his story, then listen for his voice.", "15 minutes"),
+        M("What did he do next?", "Buena Vista Social Club Presents Ibrahim Ferrer", "Ibrahim Ferrer", "Silencio", "His own album, in his seventies.")], [
+        D("Who’s answering whom?", "Listen for the conversation", "The bass doesn’t just keep time. It talks back.", "Play “Gloria’s Step” and follow only the bass.", "5 minutes"),
+        D("Where can I hear that live?", "A small room with a band in it", "You can watch them listen to each other.", "Look for a jazz night or an open rehearsal. Sit close.", "An evening")]],
+      habit: [["Five minutes of nothing", "Turn it all off.", "Name everything you can hear."], ["Ask what they’re listening to", "Then play it that same day.", "Tell them one thing you liked."]],
+      yours: [["A sound you’d know anywhere", "A gate, a laugh, a kettle.", "What is it?"], ["The album you still hear new things in", "Even now.", "Which one?"]],
+      pass: [["Trade albums", "Ask about theirs before you explain yours."], ["Record a voice you love", "A story, a song, a voicemail. Keep it safe."]] },
+    read: { mid: ["Who listens to you like that?", "Who have you listened to better this week?", "What would you two talk about?"], not: "210 201 120",
+      next: [[
+        B("What do strangers say if you ask?", "Humans of New York: Stories", "Brandon Stanton", "He stopped people on the street and asked. You can read it a page at a time.", "Whose story stayed with you?"),
+        D("Could I listen like that?", "Don’t fix it", "Most people aren’t asking you to.", "Next time someone has a problem, just ask “what else?”", "One conversation")], [
+        D("Do I interrupt?", "Count your interruptions", "No need to feel bad. Just count.", "Keep a tally for a day. Try to halve it tomorrow.", "One day"),
+        B("How do I ask better questions?", "How to Know a Person", "David Brooks", "On making someone feel seen, and what to ask.", "Which question have you tried?")], [
+        F("Is there a film?", "Our Souls at Night", "Jane Fonda and Robert Redford, mostly talking.", "the film"),
+        B("What else did he write?", "Plainsong", "Kent Haruf", "A small town that looks after its own without saying much.", "Who would you trust in that town?")]],
+      habit: [["Read one interview a week", "Any person, any job.", "Notice the question that opened them up."], ["Read someone you disagree with", "All the way to the end.", "Look for the part you can agree with."]],
+      yours: [["Your small notebook", "The surgery on Tuesday, the sister’s name. Then you ask.", "What’s the last thing you wrote?"], ["The question you always ask", "It gets people talking every time.", "What is it?"]],
+      pass: [["Listen to a child read", "At home, or as a school volunteer. You barely have to say a word."], ["Write down someone’s story", "A page is enough. Give them the first copy."]] }
   }
 };
 

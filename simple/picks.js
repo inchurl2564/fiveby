@@ -169,5 +169,68 @@ const TRAITS = [
     read: [
       ["The Hitchhiker's Guide to the Galaxy", "Douglas Adams", "The world ends on page thirty or so. It’s hilarious.", ""],
       ["Bossypants", "Tina Fey", "Like having the funniest person at the table.", ""],
-      ["Where'd You Go, Bernadette", "Maria Semple", "A genius mother walks out on the school run.", ""]] } }
+      ["Where'd You Go, Bernadette", "Maria Semple", "A genius mother walks out on the school run.", ""]] } },
+  { id: "generous", word: "Generous", says: "You give before you’re asked.", picks: {
+    cook: [
+      ["Two loaves of banana bread", "", "One for you, one for the first person you think of.", "Mash six ripe bananas with two eggs, a cup and a half of sugar and ⅔ cup of oil. Stir in three cups of flour, two teaspoons of baking soda and a little salt. Split between two loaf pans and bake at 350°F for about an hour, until a toothpick comes out clean."],
+      ["A tray of baked pasta", "", "It makes plenty, so somebody else gets dinner too.", "Boil a pound of short pasta two minutes less than the packet says. Mix with a jar of tomato sauce and a tub of ricotta, top with mozzarella, and bake at 375°F for 30 minutes."],
+      ["A big batch of granola", "", "Cheap to make, and it looks like a present in a jar.", "Toss four cups of oats and a cup of nuts or seeds with ⅓ cup each of oil and honey and a pinch of salt. Bake at 325°F for 25 minutes, stirring once."]],
+    wear: [
+      ["The jacket you’d lend", "", "Warm, tough, and no worry if it never comes back.", "Thrift and army surplus stores are good for these. Roomy is better, so it fits other people too."],
+      ["A big scarf", "", "Long enough to share, and easy to give away.", "Look for wool or fleece. Thrift stores often have a whole bin of them."],
+      ["A bag that holds everything", "", "You’re the one with a snack, a tissue and a bandage.", "Canvas, with a flat bottom and straps that fit over a coat. You may already own one."]],
+    watch: [
+      ["It’s a Wonderful Life", "", "One man finds out what his small kindnesses added up to.", ""],
+      ["Klaus", "", "A selfish postman finds out that one kind act starts another.", ""],
+      ["Lars and the Real Girl", "", "A whole town decides to be kind to one very odd man.", ""]],
+    play: [
+      ["Bridge over Troubled Water", "Simon & Garfunkel", "The title song is a promise to show up.", "Bridge over Troubled Water"],
+      ["Live", "Donny Hathaway", "The crowd starts singing, and he lets them have the song.", "You've Got a Friend"],
+      ["Coat of Many Colors", "Dolly Parton", "A mother with no money sews love into every stitch.", "Coat of Many Colors"]],
+    read: [
+      ["A Christmas Carol", "Charles Dickens", "A short one about learning to give very late, and very well.", ""],
+      ["The Boy, the Mole, the Fox and the Horse", "Charlie Mackesy", "You can read it in an evening, then hand it to someone.", ""],
+      ["Small Things Like These", "Claire Keegan", "A coal merchant has to decide whether to help. It’s very short.", ""]] } },
+  { id: "confident", word: "Confident", says: "You don’t need to be anyone else.", picks: {
+    cook: [
+      ["Crispy chicken thighs", "", "Leave them alone in the pan. Trusting it is the whole skill.", "Dry and salt four thighs with the skin on. Start them skin side down in a cold pan over medium heat, and don’t move them for 15 minutes. Flip and cook about 10 more, until the thickest part reads 165°F."],
+      ["Garlic and chili spaghetti", "", "So few ingredients that there’s nowhere to hide.", "While half a pound of spaghetti boils, gently cook sliced garlic and chili flakes in plenty of olive oil until just golden. Toss with the pasta and a splash of its water."],
+      ["Smash burgers", "", "High heat, one firm press, no second-guessing.", "Press a loose ball of ground beef flat in a very hot pan. Leave it until the edges are brown and crisp, flip once, add cheese, and cook to 160°F."]],
+    wear: [
+      ["The thing you keep not wearing", "", "You bought it because you liked it. Wear it to get groceries.", "It’s at the back of the closet. If it still fits, it goes out today."],
+      ["Shoes you can stride in", "", "You stand differently when your feet don’t hurt.", "Try them on late in the day, when your feet are at their biggest, and walk around the shop."],
+      ["Something red", "", "You can’t hide in it, which is the idea.", "Start small, with socks or a hat. Many thrift stores sort by color."]],
+    watch: [
+      ["Legally Blonde", "", "She gets taken seriously without turning into someone else.", ""],
+      ["Hidden Figures", "", "Three women who knew they were right, and had the math to prove it.", ""],
+      ["Strictly Ballroom", "", "He’d rather lose with his own steps than win with theirs.", ""]],
+    play: [
+      ["Here’s Little Richard", "Little Richard", "He never once holds back.", "Tutti Frutti"],
+      ["Jagged Little Pill", "Alanis Morissette", "She says exactly what she thinks, at full volume.", "You Oughta Know"],
+      ["Private Dancer", "Tina Turner", "She started over in her forties, and got bigger than ever.", "What's Love Got to Do with It"]],
+    read: [
+      ["Year of Yes", "Shonda Rhimes", "She spent a year saying yes to what scared her.", ""],
+      ["True Grit", "Charles Portis", "Mattie Ross is fourteen, and nobody talks her out of anything.", ""],
+      ["Quiet", "Susan Cain", "You can be sure of yourself without being loud.", ""]] } },
+  { id: "listener", word: "A good listener", says: "You make people feel heard.", picks: {
+    cook: [
+      ["Dumplings, folded with a friend", "", "It’s easier to talk when your hands are busy.", "Mix ground pork or chopped mushrooms with cabbage, ginger, garlic and soy sauce. Spoon into store-bought wrappers and wet the edges to seal. Fry until golden, add a splash of water, and cover for about 6 minutes, until cooked through."],
+      ["Shortbread and a pot of tea", "", "A good excuse for someone to stay another hour.", "Mix a cup of soft butter, half a cup of sugar and two cups of flour. Press into a pan, prick it with a fork, and bake at 325°F for about 35 minutes."],
+      ["Slow-cooked white beans", "", "They look after themselves, so you can sit down with people.", "Soak a pound of white beans overnight, then drain. Cover with fresh water and boil hard for 10 minutes. Add garlic, sage and olive oil, and simmer until creamy, an hour or two. Salt them near the end."]],
+    wear: [
+      ["Clothes you can forget about", "", "If you’re not tugging at your sleeves, you’re paying attention.", "Soft, with nothing that scratches. Sit down in it before you buy it."],
+      ["A plain watch", "", "You can check the time without picking up your phone.", "A cheap one is fine. Look for big, clear numbers."],
+      ["Good walking shoes", "", "People say more when you’re side by side.", "Comfortable enough that you’d say yes to another lap."]],
+    watch: [
+      ["A Beautiful Day in the Neighborhood", "", "A journalist comes to question Mister Rogers, and ends up being heard.", ""],
+      ["CODA", "", "She’s been speaking for her family for years. Now it’s her turn.", ""],
+      ["Good Will Hunting", "", "Someone finally gets through to him, mostly by waiting.", ""]],
+    play: [
+      ["Bookends", "Simon & Garfunkel", "One track is just older people talking.", "America"],
+      ["Buena Vista Social Club", "Buena Vista Social Club", "Great old musicians in Havana, finally asked to play again.", "Chan Chan"],
+      ["Sunday at the Village Vanguard", "Bill Evans Trio", "Three players in a small club, listening to each other.", "Gloria's Step"]],
+    read: [
+      ["Momo", "Michael Ende", "A girl listens so well that people work out their own troubles.", ""],
+      ["You’re Not Listening", "Kate Murphy", "How we got so bad at it, and how to get better.", ""],
+      ["Our Souls at Night", "Kent Haruf", "Two older neighbors meet at night, just to talk.", ""]] } }
 ];

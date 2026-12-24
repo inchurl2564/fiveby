@@ -27,7 +27,7 @@ h2{font-size:clamp(24px,2.6vw,36px);font-weight:800;font-stretch:108%;letter-spa
 .traits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:clamp(20px,4svh,40px)}
 :is(.traits a,.traits button){color:inherit;text-decoration:none;font:inherit;background:var(--card);border:0;border-radius:10px;text-align:left;padding:18px;min-height:128px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;line-height:1.25}
 .traits b{max-width:100%;overflow-wrap:anywhere;hyphens:auto;font-size:clamp(21px,2.1vw,30px);font-weight:800;letter-spacing:-.02em;line-height:1}
-.traits span{color:var(--soft);font-size:16px}
+.traits span{text-wrap:balance;color:var(--soft);font-size:16px}
 @media(hover:hover){:is(.traits a,.traits button):hover{background:var(--ink);color:#fff}:is(.traits a,.traits button):hover span{color:#fff}}
 .own{margin-top:22px;max-width:640px}
 .own label{font-weight:700;font-size:18px}
@@ -66,10 +66,10 @@ footer{margin-top:44px;color:var(--soft);font-size:15px}
 <body>
 <header><a class="mark" href="./">Five by Life</a></header>
 <main id="page"></main>
-<script src="../journey/words.js?v=20261224230704"></script>
-<script src="picks.js?v=20261224230704"></script>
-<script src="../journey/curious.js?v=20261224230704"></script>
-<script src="../journey/paths.js?v=20261224230704"></script>
+<script src="../journey/words.js?v=20261224234549"></script>
+<script src="picks.js?v=20261224234549"></script>
+<script src="../journey/curious.js?v=20261224234549"></script>
+<script src="../journey/paths.js?v=20261224234549"></script>
 <script>
 (() => {
   const PARTS = Object.keys(PATH), page = document.getElementById("page");
@@ -110,11 +110,15 @@ footer{margin-top:44px;color:var(--soft);font-size:15px}
   }
 
   function draw() {
-    const mine = [...TRAITS, ...ownWords().map(w => ({ id: w.id, word: w.word, says: "In your own words." }))].map(t => ({ t, cards: (read("fiveby-" + t.id) || {}).cards || [] }));
+    // A word they typed themselves may since have become a journey here. Keep theirs if they've begun it.
+    const has = w => ((read("fiveby-" + w.id) || {}).cards || []).length, listed = w => TRAITS.some(t => t.word.toLowerCase() === w.word.toLowerCase());
+    if (ownWords().some(w => listed(w) && !has(w))) saveWords(ownWords().filter(w => !listed(w) || has(w)));
+    const kept = ownWords().map(w => w.word.toLowerCase());
+    const mine = [...TRAITS.filter(t => !kept.includes(t.word.toLowerCase())), ...ownWords().map(w => ({ id: w.id, word: w.word, says: "In your own words." }))].map(t => ({ t, cards: (read("fiveby-" + t.id) || {}).cards || [] }));
     const begun = mine.filter(m => m.cards.length), total = begun.reduce((n, m) => n + m.cards.length, 0);
     const u = f => `<u data-f="${f}">${f}</u>`;
     const traits = `<div class="traits">${mine.map(({ t, cards: c }) => `<a href="../journey/#${t.id}"><b>${safe(t.word)}</b><span>${c.length ? `${c.length} ${c.length === 1 ? "thing" : "things"} so far` : t.says}</span></a>`).join("")}</div>
-      <form class="own"><label for="word">Or say it in your own words</label><div><input id="word" name="word" maxlength="24" placeholder="Generous, a good listener…" autocomplete="off" autocapitalize="sentences" required><button class="btn">Go</button></div></form>`;
+      <form class="own"><label for="word">Or say it in your own words</label><div><input id="word" name="word" maxlength="24" placeholder="Creative, dependable…" autocomplete="off" autocapitalize="sentences" required><button class="btn">Go</button></div></form>`;
     // Who they're becoming down, the parts of life across. Each square is as far as they've got.
     const life = begun.length ? `${begun.map(({ t, cards }) => `<div class="row"><b>${safe(t.word)}</b>${PARTS.map(f => {
       const c = cards.filter(x => x.f === f).pop();
@@ -130,7 +134,7 @@ footer{margin-top:44px;color:var(--soft);font-size:15px}
     e.preventDefault();
     const w = e.target.elements.word.value.trim().replace(/\s+/g, " ").replace(/[.!]+$/, "");
     if (!w) return;
-    const same = [...TRAITS, ...ownWords()].find(t => t.word.toLowerCase() === w.toLowerCase());
+    const same = [...ownWords(), ...TRAITS].find(t => t.word.toLowerCase() === w.toLowerCase());
     if (same) { location.href = `../journey/#${same.id}`; return; }
     typed = cap(w); closest();
   });
