@@ -21,7 +21,7 @@ Open `index.html` in a browser. There is nothing to install or build.
 - `threads.js`: what runs through all five facets
 - `styles.css`: the look, for phone and desktop
 - `simple/`: a one-screen version to compare. Its picks are in `simple/picks.js`
-- `curious/`: one trait taken all the way down, as cards to collect. Its steps are in `curious/path.js`
+- `curious/`: one trait taken all the way down. `simple/` leads into it. Its steps are in `curious/path.js`
 - `fonts/`: Archivo, under the SIL Open Font License
 
 Progress is saved in the visitor's own browser. There are no accounts and nothing is sent anywhere.

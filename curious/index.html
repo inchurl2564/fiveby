@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Five by Life: Curious</title>
-<meta name="description" content="Becoming more curious, one card at a time: something to cook, wear, watch, play and read, five steps deep.">
+<meta name="description" content="Becoming more curious, one step at a time: something to cook, wear, watch, play and read, five steps deep.">
 <style>
 @font-face{font-family:Archivo;src:url(../fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 :root{--ink:#211a29;--soft:#625a6b;--ground:#f0edf0;--card:#fffdfb;--line:#c9c2cd}
@@ -17,25 +17,24 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 [data-f=watch]{--c:#e3ae3b;--on:#211a29}
 [data-f=play]{--c:#cba3c6;--on:#211a29}
 [data-f=read]{--c:#2b6a5b;--on:#fff}
-header{padding:20px clamp(16px,4vw,48px) 12px;font-weight:800;font-stretch:112%;font-size:20px;letter-spacing:-.02em}
+header{padding:12px clamp(16px,4vw,48px)}
+.mark{display:inline-block;padding:8px 0;font-weight:800;font-stretch:112%;font-size:20px;letter-spacing:-.02em;color:inherit;text-decoration:none}
 main{max-width:1480px;margin:0 auto;padding:clamp(4px,2svh,24px) clamp(16px,4vw,48px) 64px}
 h1{font-size:clamp(38px,6vw,84px);line-height:1;font-weight:800;font-stretch:112%;letter-spacing:-.035em}
 h2{font-size:clamp(24px,2.6vw,36px);font-weight:800;font-stretch:108%;letter-spacing:-.02em;line-height:1.1}
 .lead{font-size:clamp(17px,1.7vw,22px);margin-top:12px;max-width:52ch;text-wrap:pretty}
 .link{background:none;border:0;padding:9px 4px;text-decoration:underline;text-underline-offset:4px;text-align:left}
 
-/* The hand: five cards, one for each part of life */
-.hand{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:clamp(16px,3svh,30px)}
-.card{background:var(--card);border-radius:16px;padding:9px;box-shadow:0 1px 2px #211a2922,0 8px 22px #211a2914;display:flex;flex-direction:column;min-width:0}
-.face{border:2px solid var(--c);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;flex:1}
-.head{display:flex;justify-content:space-between;gap:8px;background:var(--c);color:var(--on);padding:7px 11px;font-weight:750;font-size:15px}
-.art{display:block;width:100%;aspect-ratio:16/10;background:color-mix(in srgb,var(--c) 20%,#fffdfb)}
-.text{padding:12px;display:flex;flex-direction:column;flex:1}
-.text h2{font-size:clamp(20px,1.6vw,25px);overflow-wrap:break-word;text-wrap:balance}
-.by,.time{font-size:14px;color:var(--soft)}
+/* Now: one next step in each part of life */
+.now{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:clamp(20px,4svh,36px)}
+.card{border-radius:10px;padding:16px;background:color-mix(in srgb,var(--c) 26%,#fff);display:flex;flex-direction:column;min-height:min(400px,50svh);min-width:0}
+.head{display:flex;justify-content:space-between;gap:8px;font-weight:650;font-size:15px;margin-bottom:6px}
+.text{display:flex;flex-direction:column;flex:1}
+.text h2{font-size:clamp(22px,1.8vw,28px);overflow-wrap:break-word;text-wrap:balance}
+.by,.time{font-size:15px}
 .text p{margin-top:6px}
-.how{border-top:1px solid var(--line);padding-top:8px;font-size:15px}
-.mid{background:color-mix(in srgb,var(--c) 24%,#fff);border-radius:7px;padding:9px 10px;font-weight:650}
+.how{border-top:1px solid currentColor;padding-top:8px;font-size:15px}
+.mid{background:#fff;border-radius:7px;padding:9px 10px;font-weight:650}
 .acts{margin-top:auto;padding-top:12px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
 .do{background:var(--ink);color:#fff;border:0;border-radius:8px;padding:12px 14px;font-weight:700;flex:1 0 100%}
 .opt{background:none;border:1.5px solid var(--ink);border-radius:8px;padding:11px 12px;font-weight:650;text-align:left;flex:1 0 100%;line-height:1.25}
@@ -44,48 +43,46 @@ h2{font-size:clamp(24px,2.6vw,36px);font-weight:800;font-stretch:108%;letter-spa
 form{display:grid;gap:8px;flex:1 0 100%}
 label{font-weight:650;display:grid;gap:5px}
 input{border:1.5px solid var(--ink);border-radius:8px;padding:11px;background:#fff;width:100%;min-width:0}
-.dots{display:flex;gap:6px;margin-top:10px}.dots i{width:20px;height:8px;border-radius:4px;border:1.5px solid var(--c)}.dots .on{background:var(--c)}
+.dots{display:flex;gap:6px;margin-top:10px}.dots i{width:24px;height:10px;border-radius:4px;border:1.5px solid var(--c);background:#fff}.dots .on{background:var(--c)}
 
 /* The collection */
 .mine{margin-top:52px}
 .mine>p{margin:6px 0 14px;color:var(--soft)}
-.row{display:grid;grid-template-columns:128px repeat(5,minmax(0,1fr));gap:8px;margin-top:8px}
+.row{display:grid;grid-template-columns:128px repeat(5,minmax(0,1fr));gap:6px;margin-top:6px}
 .row>b{align-self:center;font-weight:750;line-height:1.15}
-.slot{border:1.5px dashed var(--line);border-radius:9px;aspect-ratio:16/10;display:grid;place-items:center;color:var(--soft);font-size:14px;font-weight:650}
-.slot.now{border:2px solid var(--c)}
+.slot{border:1.5px dashed var(--line);border-radius:7px;min-height:66px;display:grid;place-items:center;color:var(--soft);font-size:14px;font-weight:650}
+.slot.next{border:2px solid var(--c)}
 .slot.half{border:2px solid var(--c);background:linear-gradient(0deg,color-mix(in srgb,var(--c) 45%,#fff) 50%,transparent 50%);color:var(--ink)}
-.got{border:0;border-radius:9px;overflow:hidden;padding:0;aspect-ratio:16/10;position:relative;background:var(--c);color:var(--on);text-align:left;min-width:0;box-shadow:0 1px 3px #211a2933}
-.got .art{position:absolute;inset:0;height:100%;aspect-ratio:auto;background:var(--c)}
-.got span{position:absolute;left:0;right:0;bottom:0;padding:5px 9px 7px;background:var(--c);font-weight:750;font-stretch:80%;font-size:15px;line-height:1.1;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-.got.new{animation:turn .7s cubic-bezier(.2,.8,.3,1)}
-@keyframes turn{from{transform:perspective(700px) rotateY(180deg) scale(.8)}}
+.got{border:0;border-radius:7px;min-height:66px;padding:8px;display:flex;align-items:flex-end;background:var(--c);color:var(--on);text-align:left;min-width:0;overflow:hidden}
+.got span{font-weight:700;font-stretch:76%;font-size:clamp(12px,1.1vw,16px);line-height:1.08;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;hyphens:auto;overflow-wrap:break-word;max-width:100%}
 .nots{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .nots button{border:1.5px solid var(--c);background:none;border-radius:8px;padding:9px 12px;font-weight:600}
 footer{margin-top:40px;color:var(--soft);font-size:15px}
 dialog{border:0;padding:0;background:none;margin:auto;width:min(360px,calc(100vw - 40px))}
 dialog::backdrop{background:#211a29b3}
-dialog .art{background:var(--c)}dialog .card{box-shadow:none}
+dialog .card{background:var(--c);color:var(--on);min-height:260px}dialog .do{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
 dialog .say{font-weight:700}
 
 @media(max-width:1000px){
-  .hand{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*clamp(16px,4vw,48px));padding:4px clamp(16px,4vw,48px) 26px;scrollbar-width:none}
-  .hand>.card{flex:0 0 min(78vw,320px);scroll-snap-align:center}
-  .mine{margin-top:26px}
+  .now{grid-template-columns:1fr;gap:8px}
+  .card{min-height:0;padding:14px}
+  .text p{margin-top:4px}
+  .do{flex:1 1 auto;padding:11px 14px}
+  .mine{margin-top:36px}
 }
 @media(max-width:700px){
   .row{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:4px}
   .row>b{grid-column:1/-1;margin-top:8px}
-  .slot,.got{aspect-ratio:3/4}.slot{font-size:12px;font-stretch:80%}
-  .got span{padding:4px 5px 5px;font-size:12px;font-stretch:66%;-webkit-line-clamp:3;hyphens:auto}
+  .slot,.got{min-height:58px;padding:5px}.slot{font-size:12px;font-stretch:76%;padding:0}
+  .got span{font-stretch:66%}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
-<header>Five by Life</header>
+<header><a class="mark" href="../simple/">Five by Life</a></header>
 <main id="page"></main>
-<dialog id="big" aria-label="Your card"></dialog>
-<script src="path.js?v=20261224005721"></script>
+<dialog id="big" aria-label="What you did"></dialog>
+<script src="path.js?v=20261224013558"></script>
 <script>
 (() => {
   const PARTS = Object.keys(PATH), KEY = "fiveby-curious", page = document.getElementById("page"), big = document.getElementById("big");
@@ -93,32 +90,9 @@ dialog .say{font-weight:700}
   // Each part keeps its own place, so a book never holds up the noodles.
   // lvl 0-4 are the five steps; 5 and up are their own questions.
   const fresh = () => ({ at: Object.fromEntries(PARTS.map(f => [f, { lvl: 0, cur: PATH[f].start[0], ask: "", going: false, n: 0, seen: [] }])), cards: [], nots: [] });
-  let state = fresh(), open = null, turned = -1;
+  let state = fresh(), open = null;
   try { state = Object.assign(state, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { /* private mode: keep it in memory */ }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
-
-  /* ---------- artwork: drawn from the title, so every card has its own ---------- */
-  function art(f, title, lvl) {
-    let h = 7; for (const c of title) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-    const rnd = () => (h = (h * 1664525 + 1013904223) >>> 0) / 4294967296, n = 3 + Math.min(lvl, 5), out = [];
-    const ln = (d, w = 3) => `<path d="${d}" stroke-width="${w}"/>`;
-    if (f === "cook") { // rings, like a pot from above
-      for (let i = 0; i < n; i++) out.push(`<circle cx="${80 + (rnd() - .5) * 16}" cy="${50 + (rnd() - .5) * 10}" r="${8 + i * (36 / n)}" stroke-width="${2 + rnd() * 3}"/>`);
-      for (let i = 0; i < n + 2; i++) out.push(`<circle class="s" cx="${20 + rnd() * 120}" cy="${14 + rnd() * 72}" r="${2 + rnd() * 5}"/>`);
-    } else if (f === "wear") { // cloth
-      const g = 6 + rnd() * 6; for (let x = -100; x < 170; x += g * 2) out.push(ln(`M${x} 100L${x + 100} 0`, 1.5 + rnd() * 3));
-      for (let i = 0; i < n; i++) out.push(ln(`M0 ${10 + rnd() * 80}H160`, 2 + rnd() * 4));
-    } else if (f === "watch") { // light from a projector
-      const y = 25 + rnd() * 50; for (let i = 0; i <= n * 2; i++) out.push(ln(`M14 ${y}L160 ${-10 + i * 120 / (n * 2)}`, 1.5 + rnd() * 2.5));
-      out.push(`<circle class="s" cx="14" cy="${y}" r="9"/>`);
-    } else if (f === "play") { // sound
-      for (let i = 0; i < n + 2; i++) { const y = 14 + i * (74 / (n + 1)), a = 4 + rnd() * 13; out.push(ln(`M0 ${y}C27 ${y - a} 53 ${y + a} 80 ${y}S133 ${y - a} 160 ${y}`, 1.5 + rnd() * 3.5)); }
-    } else { // an open book, page after page
-      for (let i = 0; i < n + 1; i++) { const s = 12 + i * 6, t = 14 + i * 5 * rnd(); out.push(ln(`M80 88Q${80 - s} ${70 - t * .3} ${18 + i * 3} ${78 - i * 9}M80 88Q${80 + s} ${70 - t * .3} ${142 - i * 3} ${78 - i * 9}`, 1.5 + rnd() * 2.5)); }
-      out.push(ln("M80 88V34", 3));
-    }
-    return `<svg class="art" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round">${out.join("").replace(/class="s"/g, 'fill="currentColor" stroke="none"')}</svg>`;
-  }
 
   /* ---------- where each step leads ---------- */
   const made = (f, lvl, i) => {
@@ -146,7 +120,7 @@ dialog .say{font-weight:700}
   }
   function earn(f, say, note) {
     const p = state.at[f], c = p.cur;
-    turned = state.cards.push({ f, lvl: p.lvl, t: p.name || c.t, by: c.by || "", why: c.why, say, note: note || p.note || "" }) - 1;
+    state.cards.push({ f, lvl: p.lvl, t: p.name || c.t, by: c.by || "", why: c.why, say, note: note || p.note || "" });
     p.note = p.name = "";
     if (p.back) { state.at[f] = p.back; return; } // a second try at something set aside: pick up where they were
     p.leads = leads(f, p.lvl, c); p.ask = "where";
@@ -187,23 +161,21 @@ dialog .say{font-weight:700}
   }
 
   function draw() {
-    const a = document.activeElement, sig = a && a.dataset && a.dataset.p, hand = page.querySelector(".hand"), x = hand ? hand.scrollLeft : 0;
+    const a = document.activeElement, sig = a && a.dataset && a.dataset.p;
     const n = state.cards.length, deep = Math.max(4, ...state.cards.map(c => c.lvl), ...PARTS.map(f => state.at[f].lvl));
-    const lead = !n ? "You see what others miss. That doesn’t happen in one evening, so there’s no rush and no finish. Start with any card."
-      : n < 5 ? "You’ve started. Each card you keep leads to another." : "This is becoming part of who you are. Follow whatever pulls you.";
+    const lead = !n ? "You see what others miss. That doesn’t happen in one evening, so there’s no rush and no finish. Start with any one you like."
+      : n < 5 ? "You’ve started. Each thing you do leads to another." : "This is becoming part of who you are. Follow whatever pulls you.";
     page.innerHTML = `<h1>Curious</h1><p class="lead">${lead}</p>
-      <div class="hand">${PARTS.map(f => { const p = state.at[f];
-        return `<section class="card" data-f="${f}" aria-label="${PATH[f].name}"><div class="face"><div class="head"><span>${PATH[f].name}</span><span>${p.rest ? "" : p.lvl > 4 ? "Your question" : STEPS[p.lvl]}</span></div>${art(f, p.name || p.cur.t, p.lvl)}<div class="text">${inside(f, p)}</div></div></section>`; }).join("")}</div>
-      <section class="mine"><h2>Your cards</h2><p>${n ? "Tap one to see it again." : "Every card you finish is kept here. Each part of life goes at its own pace."}</p>
+      <div class="now">${PARTS.map(f => { const p = state.at[f];
+        return `<section class="card" data-f="${f}" aria-label="${PATH[f].name}"><div class="head"><span>${PATH[f].name}</span><span>${p.rest ? "" : p.lvl > 4 ? "Your question" : STEPS[p.lvl]}</span></div><div class="text">${inside(f, p)}</div></section>`; }).join("")}</div>
+      <section class="mine"><h2>Your five by five</h2><p>${n ? "Tap one to see it again." : "It fills in as you go, and each part of life goes at its own pace."}</p>
       ${[...Array(deep + 1)].map((_, l) => `<div class="row"><b>${l < 5 ? STEPS[l] : l === 5 ? "Your own questions" : "And on"}</b>${PARTS.map(f => {
         const i = state.cards.findLastIndex(c => c.f === f && c.lvl === l), p = state.at[f];
-        if (i >= 0) return `<button class="got ${i === turned ? "new" : ""}" data-f="${f}" data-act="see" data-p="${f}" data-v="${i}">${art(f, state.cards[i].t, l)}<span>${safe(state.cards[i].t)}</span></button>`;
-        return p.lvl === l && !p.rest ? `<div class="slot ${p.going || p.n ? "half" : "now"}" data-f="${f}">${p.going || p.n ? "Under way" : "Next"}</div>` : '<div class="slot"></div>'; }).join("")}</div>`).join("")}</section>
+        if (i >= 0) return `<button class="got" data-f="${f}" data-act="see" data-p="${f}" data-v="${i}"><span>${safe(state.cards[i].t)}</span></button>`;
+        return p.lvl === l && !p.rest ? `<div class="slot ${p.going || p.n ? "half" : "next"}" data-f="${f}">${p.going || p.n ? "Under way" : "Next"}</div>` : '<div class="slot"></div>'; }).join("")}</div>`).join("")}</section>
       ${state.nots.length ? `<section class="mine"><h2>Not for you</h2><p>Knowing that counts too. Tap one if you ever want another go.</p><div class="nots">${state.nots.map((x, i) => `<button data-f="${x.f}" data-act="retry" data-p="${x.f}" data-v="${i}">${safe(x.step.t)}</button>`).join("")}</div></section>` : ""}
       ${n || state.nots.length ? '<footer>Saved in this browser only. <button class="link" data-act="reset">Start over</button></footer>' : ""}`;
-    turned = -1;
     save();
-    const h2 = page.querySelector(".hand"); h2.scrollLeft = x;
     if (sig && a !== document.activeElement) { const b = page.querySelector(`.card[data-f=${sig}] .acts button,.card[data-f=${sig}] .acts input`); if (b) b.focus({ preventScroll: true }); }
   }
 
@@ -235,7 +207,7 @@ dialog .say{font-weight:700}
     },
     see: (f, p, v) => {
       const c = state.cards[v];
-      big.innerHTML = `<section class="card" data-f="${f}"><div class="face"><div class="head"><span>${PATH[f].name}</span><span>${c.lvl < 5 ? STEPS[c.lvl] : "Your question"}</span></div>${art(f, c.t, c.lvl)}<div class="text"><h2>${safe(c.t)}</h2>${c.by ? `<p class="by">${c.by}</p>` : ""}<p>${safe(c.why)}</p><p class="say">You: ${c.say.toLowerCase()}${c.note && c.note !== c.t ? `, ${safe(c.note)}` : ""}</p><div class="acts"><button class="do" data-act="close">Close</button></div></div></div></section>`;
+      big.innerHTML = `<section class="card" data-f="${f}"><div class="head"><span>${PATH[f].name}</span><span>${c.lvl < 5 ? STEPS[c.lvl] : "Your question"}</span></div><div class="text"><h2>${safe(c.t)}</h2>${c.by ? `<p class="by">${c.by}</p>` : ""}<p>${safe(c.why)}</p><p class="say">You: ${c.say.toLowerCase()}${c.note && c.note !== c.t ? `, ${safe(c.note)}` : ""}</p><div class="acts"><button class="do" data-act="close">Close</button></div></div></section>`;
       big.showModal();
     }
   };

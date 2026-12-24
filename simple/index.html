@@ -102,6 +102,9 @@ footer{margin-top:44px;color:var(--soft);font-size:15px}
     return { pick, done: {} };
   }
 
+  // Curious goes all the way down, on its own page.
+  const JOURNEY = { curious: "../curious/" };
+  const steps = () => { try { return JSON.parse(localStorage.getItem("fiveby-curious")).cards.length; } catch (e) { return 0; } };
   const bar = g => `<div class="bar" aria-hidden="true">${PARTS.map(([f]) => `<i data-f="${f}" class="${g && g.done[f] ? "on" : ""}"></i>`).join("")}</div>`;
 
   function life() {
@@ -113,8 +116,8 @@ footer{margin-top:44px;color:var(--soft);font-size:15px}
   }
 
   function home() {
-    const traits = `<div class="traits">${TRAITS.map(t => { const g = state.go[t.id], n = count(g);
-        return `<button data-act="pick" data-v="${t.id}"><b>${t.word}</b><span>${n ? `${n} of 5 so far` : t.says}</span>${n ? bar(g) : ""}</button>`; }).join("")}</div>`;
+    const traits = `<div class="traits">${TRAITS.map(t => { const g = state.go[t.id], n = count(g), k = JOURNEY[t.id] ? steps() : 0;
+        return `<button data-act="pick" data-v="${t.id}"><b>${t.word}</b><span>${k ? `${k} ${k === 1 ? "thing" : "things"} so far` : n && !JOURNEY[t.id] ? `${n} of 5 so far` : t.says}</span>${n && !JOURNEY[t.id] ? bar(g) : ""}</button>`; }).join("")}</div>`;
     const u = (f, w) => `<u data-f="${f}">${w}</u>`;
     // Once there's a finished five, lead with what they've built.
     const top = state.rows.length
@@ -158,7 +161,7 @@ footer{margin-top:44px;color:var(--soft);font-size:15px}
 
   const acts = {
     home: () => go(""),
-    pick: b => go(b.dataset.v),
+    pick: b => { if (JOURNEY[b.dataset.v]) location.href = JOURNEY[b.dataset.v]; else go(b.dataset.v); },
     how: b => { open = open === b.dataset.v ? null : b.dataset.v; draw(); },
     swap: b => {
       const t = trait(location.hash.slice(1)), g = state.go[t.id], f = b.dataset.v;
@@ -182,6 +185,7 @@ footer{margin-top:44px;color:var(--soft);font-size:15px}
     }
   };
   document.addEventListener("click", e => { const b = e.target.closest("[data-act]"); if (b) acts[b.dataset.act](b); });
+  addEventListener("pageshow", e => { if (e.persisted) draw(); }); // coming back from Curious
   draw();
 })();
 </script>
