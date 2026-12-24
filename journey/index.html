@@ -20,7 +20,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 header{padding:12px clamp(16px,4vw,48px)}
 .mark{display:inline-block;padding:8px 0;font-weight:800;font-stretch:112%;font-size:20px;letter-spacing:-.02em;color:inherit;text-decoration:none}
 main{max-width:1480px;margin:0 auto;padding:clamp(4px,2svh,24px) clamp(16px,4vw,48px) 64px}
-h1{font-size:clamp(38px,6vw,84px);line-height:1;font-weight:800;font-stretch:112%;letter-spacing:-.035em}
+h1{font-size:clamp(38px,6vw,84px);line-height:1;font-weight:800;font-stretch:112%;letter-spacing:-.035em;overflow-wrap:anywhere}
 h2{font-size:clamp(24px,2.6vw,36px);font-weight:800;font-stretch:108%;letter-spacing:-.02em;line-height:1.1}
 .lead{font-size:clamp(17px,1.7vw,22px);margin-top:12px;max-width:52ch;text-wrap:pretty}
 .link{background:none;border:0;padding:9px 4px;text-decoration:underline;text-underline-offset:4px;text-align:left}
@@ -82,21 +82,26 @@ dialog .say{font-weight:700}
 <header><a class="mark" href="../simple/">Five by Life</a></header>
 <main id="page"></main>
 <dialog id="big" aria-label="What you did"></dialog>
-<script src="../simple/picks.js?v=20261224230046"></script>
-<script src="curious.js?v=20261224230046"></script>
-<script src="paths.js?v=20261224230046"></script>
+<script src="words.js?v=20261224230704"></script>
+<script src="../simple/picks.js?v=20261224230704"></script>
+<script src="curious.js?v=20261224230704"></script>
+<script src="paths.js?v=20261224230704"></script>
 <script>
 (() => {
   // The address says which trait: journey/#calm
-  const id = PATHS[location.hash.slice(1)] ? location.hash.slice(1) : "curious";
-  const TRAIT = TRAITS.find(t => t.id === id), WAY = PATHS[id], MINE = OWN[id];
+  const asked = location.hash.slice(1), own = ownWords().find(w => w.id === asked);
+  const id = own || PATHS[asked] ? asked : "curious", base = own ? own.base : id; // their own word borrows the steps of the closest trait
+  const TRAIT = own ? { id, word: own.word, says: "Your word, and your way of living it." } : TRAITS.find(t => t.id === id), WAY = PATHS[base], MINE = OWN[base];
   document.title = `Five by Life: ${TRAIT.word}`;
   addEventListener("hashchange", () => location.reload());
   const PARTS = Object.keys(WAY), KEY = "fiveby-" + id, page = document.getElementById("page"), big = document.getElementById("big");
   const safe = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   // Each part keeps its own place, so a book never holds up the noodles.
   // lvl 0-4 are the five steps; 5 and up are their own questions.
-  const fresh = () => ({ at: Object.fromEntries(PARTS.map(f => [f, { lvl: 0, cur: WAY[f].start[0], ask: "", going: false, n: 0, seen: [] }])), cards: [], nots: [] });
+  // Their own word starts with things they haven't already done in the trait it borrows from.
+  const before = own ? (() => { try { return JSON.parse(localStorage.getItem("fiveby-" + base)).cards.map(c => c.t); } catch (e) { return []; } })() : [];
+  const firstFor = f => WAY[f].start.find(s => !before.includes(s.t)) || WAY[f].start[0];
+  const fresh = () => ({ at: Object.fromEntries(PARTS.map(f => [f, { lvl: 0, cur: firstFor(f), ask: "", going: false, n: 0, seen: [] }])), cards: [], nots: [] });
   let state = fresh(), open = null;
   try { state = Object.assign(state, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { /* private mode: keep it in memory */ }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
@@ -172,7 +177,7 @@ dialog .say{font-weight:700}
     const n = state.cards.length, deep = Math.max(4, ...state.cards.map(c => c.lvl), ...PARTS.map(f => state.at[f].lvl));
     const lead = !n ? `${TRAIT.says} That doesn’t happen in one evening, so there’s no rush and no finish. Start with any one you like.`
       : n < 5 ? "You’ve started. Each thing you do leads to another." : "This is becoming part of who you are. Follow whatever pulls you.";
-    page.innerHTML = `<h1>${TRAIT.word}</h1><p class="lead">${lead}</p>
+    page.innerHTML = `<h1>${safe(TRAIT.word)}</h1><p class="lead">${lead}</p>
       <div class="now">${PARTS.map(f => { const p = state.at[f];
         return `<section class="card" data-f="${f}" aria-label="${WAY[f].name}"><div class="head"><span>${WAY[f].name}</span><span>${p.rest ? "" : p.lvl > 4 ? "Your own" : STEPS[p.lvl]}</span></div><div class="text">${inside(f, p)}</div></section>`; }).join("")}</div>
       <section class="mine"><h2>Your five by five</h2><p>${n ? "Tap one to see it again." : "It fills in as you go, and each part of life goes at its own pace."}</p>
@@ -181,7 +186,7 @@ dialog .say{font-weight:700}
         if (i >= 0) return `<button class="got" data-f="${f}" data-act="see" data-p="${f}" data-v="${i}"><span>${safe(state.cards[i].t)}</span></button>`;
         return p.lvl === l && !p.rest ? `<div class="slot ${p.going || p.n ? "half" : "next"}" data-f="${f}">${p.going || p.n ? "Under way" : "Next"}</div>` : '<div class="slot"></div>'; }).join("")}</div>`).join("")}</section>
       ${state.nots.length ? `<section class="mine"><h2>Not for you</h2><p>Knowing that counts too. Tap one if you ever want another go.</p><div class="nots">${state.nots.map((x, i) => `<button data-f="${x.f}" data-act="retry" data-p="${x.f}" data-v="${i}">${safe(x.step.t)}</button>`).join("")}</div></section>` : ""}
-      ${n || state.nots.length ? '<footer>Saved in this browser only. <button class="link" data-act="reset">Start ${TRAIT.word} over</button></footer>' : ""}`;
+      ${own || n || state.nots.length ? `<footer>Saved in this browser only. ${n || state.nots.length ? `<button class="link" data-act="reset">Start ${safe(TRAIT.word)} over</button>` : ""}${own ? ' <button class="link" data-act="remove">Remove this word</button>' : ""}</footer>` : ""}`;
     save();
     if (sig && a !== document.activeElement) { const b = page.querySelector(`.card[data-f=${sig}] .acts button,.card[data-f=${sig}] .acts input`); if (b) b.focus({ preventScroll: true }); }
   }
@@ -223,6 +228,11 @@ dialog .say{font-weight:700}
     const b = e.target.closest("button[data-act]"); if (!b) return;
     const { act, p: f, v } = b.dataset;
     if (act === "close") return big.close();
+    if (act === "remove") {
+      if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Tap again to remove it and its progress"; return; }
+      saveWords(ownWords().filter(w => w.id !== id)); try { localStorage.removeItem(KEY); } catch (e) {}
+      return location.href = "../simple/";
+    }
     if (act === "reset") {
       if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Tap again to clear everything"; return; }
       state = fresh(); open = null; draw(); return scrollTo(0, 0);

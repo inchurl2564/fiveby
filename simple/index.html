@@ -21,14 +21,23 @@ header{display:flex;justify-content:space-between;align-items:center;padding:12p
 .mark{color:inherit;text-decoration:none;display:inline-block;background:none;border:0;padding:8px 0;font-weight:800;font-stretch:112%;font-size:20px;letter-spacing:-.02em}
 .link{background:none;border:0;padding:10px 6px;text-decoration:underline;text-underline-offset:4px}
 main{max-width:1400px;margin:0 auto;padding:clamp(8px,3svh,40px) clamp(16px,4vw,48px) 64px}
-h1{font-size:clamp(36px,6vw,84px);line-height:1;font-weight:800;font-stretch:112%;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,84px);line-height:1;font-weight:800;font-stretch:112%;letter-spacing:-.035em;text-wrap:balance;overflow-wrap:anywhere}
 h2{font-size:clamp(24px,2.6vw,36px);font-weight:800;font-stretch:108%;letter-spacing:-.02em;line-height:1.1}
 .lead{font-size:clamp(18px,1.8vw,24px);margin-top:14px;max-width:46ch;text-wrap:pretty}
 .traits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:clamp(20px,4svh,40px)}
-.traits a{color:inherit;text-decoration:none;background:var(--card);border:0;border-radius:10px;text-align:left;padding:18px;min-height:128px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;line-height:1.25}
-.traits b{font-size:clamp(21px,2.1vw,30px);font-weight:800;letter-spacing:-.02em;line-height:1}
+:is(.traits a,.traits button){color:inherit;text-decoration:none;font:inherit;background:var(--card);border:0;border-radius:10px;text-align:left;padding:18px;min-height:128px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;line-height:1.25}
+.traits b{max-width:100%;overflow-wrap:anywhere;hyphens:auto;font-size:clamp(21px,2.1vw,30px);font-weight:800;letter-spacing:-.02em;line-height:1}
 .traits span{color:var(--soft);font-size:16px}
-@media(hover:hover){.traits a:hover{background:var(--ink);color:#fff}.traits a:hover span{color:#fff}}
+@media(hover:hover){:is(.traits a,.traits button):hover{background:var(--ink);color:#fff}:is(.traits a,.traits button):hover span{color:#fff}}
+.own{margin-top:22px;max-width:640px}
+.own label{font-weight:700;font-size:18px}
+.own div{display:flex;gap:8px;margin-top:8px}
+.own input{font:inherit;color:inherit;flex:1;min-width:0;border:1.5px solid var(--ink);border-radius:7px;background:#fff;padding:13px 14px}
+.own input::placeholder{color:var(--soft);opacity:1}
+input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.btn{background:var(--ink);color:#fff;border:0;border-radius:7px;padding:14px 22px;font-weight:700}
+.go{margin-top:22px}.back{margin-top:18px}
+h1:focus{outline:0}
 .life{margin-top:56px}
 .lead+.life{margin-top:24px}
 .next{margin-top:44px}
@@ -41,8 +50,8 @@ h2{font-size:clamp(24px,2.6vw,36px);font-weight:800;font-stretch:108%;letter-spa
 .row i.on{background:var(--c);color:var(--on);border:0}
 footer{margin-top:44px;color:var(--soft);font-size:15px}
 @media(max-width:1000px){
-  .traits{grid-template-columns:1fr 1fr;gap:8px}
-  .traits a{min-height:0;padding:14px}
+  .traits{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  :is(.traits a,.traits button){min-height:0;padding:14px}
   .traits span{font-size:15px}
 }
 @media(max-width:600px){
@@ -57,9 +66,10 @@ footer{margin-top:44px;color:var(--soft);font-size:15px}
 <body>
 <header><a class="mark" href="./">Five by Life</a></header>
 <main id="page"></main>
-<script src="picks.js?v=20261224230046"></script>
-<script src="../journey/curious.js?v=20261224230046"></script>
-<script src="../journey/paths.js?v=20261224230046"></script>
+<script src="../journey/words.js?v=20261224230704"></script>
+<script src="picks.js?v=20261224230704"></script>
+<script src="../journey/curious.js?v=20261224230704"></script>
+<script src="../journey/paths.js?v=20261224230704"></script>
 <script>
 (() => {
   const PARTS = Object.keys(PATH), page = document.getElementById("page");
@@ -86,26 +96,55 @@ footer{margin-top:44px;color:var(--soft);font-size:15px}
     } catch (e) { /* storage is full or off: leave the old copy alone */ }
   })();
 
+  let typed = ""; // a word waiting for the person to say which journey is closest
+  const cap = w => w[0].toUpperCase() + w.slice(1);
+
+  function closest() {
+    const guess = nearest(typed), t = TRAITS.find(x => x.id === guess);
+    const others = TRAITS.filter(x => x !== t).map(x => `<button data-act="base" data-v="${x.id}"><b>${x.word}</b><span>${x.says}</span></button>`).join("");
+    page.innerHTML = `<h1>${safe(typed)}</h1><p class="lead">${t ? `We’d start you with things from <b>${t.word}</b>. From there, your answers make it your own.` : "Good one. Which of these feels closest? That’s where we’ll start, and your answers make it your own."}</p>
+      ${t ? `<div class="go"><button class="btn" data-act="base" data-v="${t.id}">Start with ${t.word}</button></div><h2 class="next">Or is one of these closer?</h2>` : ""}
+      <div class="traits">${others}</div><button class="link back" data-act="back">Go back</button>`;
+    scrollTo(0, 0);
+    const h = page.querySelector("h1"); h.tabIndex = -1; h.focus({ preventScroll: true });
+  }
+
   function draw() {
-    const mine = TRAITS.map(t => ({ t, cards: (read("fiveby-" + t.id) || {}).cards || [] }));
+    const mine = [...TRAITS, ...ownWords().map(w => ({ id: w.id, word: w.word, says: "In your own words." }))].map(t => ({ t, cards: (read("fiveby-" + t.id) || {}).cards || [] }));
     const begun = mine.filter(m => m.cards.length), total = begun.reduce((n, m) => n + m.cards.length, 0);
     const u = f => `<u data-f="${f}">${f}</u>`;
-    const traits = `<div class="traits">${mine.map(({ t, cards: c }) => `<a href="../journey/#${t.id}"><b>${t.word}</b><span>${c.length ? `${c.length} ${c.length === 1 ? "thing" : "things"} so far` : t.says}</span></a>`).join("")}</div>`;
+    const traits = `<div class="traits">${mine.map(({ t, cards: c }) => `<a href="../journey/#${t.id}"><b>${safe(t.word)}</b><span>${c.length ? `${c.length} ${c.length === 1 ? "thing" : "things"} so far` : t.says}</span></a>`).join("")}</div>
+      <form class="own"><label for="word">Or say it in your own words</label><div><input id="word" name="word" maxlength="24" placeholder="Generous, a good listener…" autocomplete="off" autocapitalize="sentences" required><button class="btn">Go</button></div></form>`;
     // Who they're becoming down, the parts of life across. Each square is as far as they've got.
-    const life = begun.length ? `${begun.map(({ t, cards }) => `<div class="row"><b>${t.word}</b>${PARTS.map(f => {
+    const life = begun.length ? `${begun.map(({ t, cards }) => `<div class="row"><b>${safe(t.word)}</b>${PARTS.map(f => {
       const c = cards.filter(x => x.f === f).pop();
       return c ? `<i data-f="${f}" class="on"><span>${safe(c.t)}</span></i>` : "<i></i>"; }).join("")}</div>`).join("")}${`<div class="row blank"><b></b>${"<i></i>".repeat(5)}</div>`.repeat(Math.max(0, 5 - begun.length))}` : "";
     page.innerHTML = (total >= 5
       ? `<h1>Your five by five</h1><p class="lead">This is what people get to see. You’re never finished, and that’s the fun of it.</p><section class="life">${life}</section><h2 class="next">How would you like to be seen?</h2>${traits}`
       : `<h1>How would you like to be seen?</h1><p class="lead">Pick one to grow into. You’ll start with five small things that show it, something to ${u("cook")}, ${u("wear")}, ${u("watch")}, ${u("play")} and ${u("read")}, and each one leads to the next.</p>${traits}${life ? `<section class="life"><h2>Your five by five</h2><p>It fills in as you go.</p>${life}</section>` : ""}`)
-      + (total ? '<footer>Saved in this browser only. <button class="link" data-act="reset">Start everything over</button></footer>' : "");
+      + (total || ownWords().length ? '<footer>Saved in this browser only. <button class="link" data-act="reset">Start everything over</button></footer>' : "");
   }
   const safe = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
+  document.addEventListener("submit", e => {
+    e.preventDefault();
+    const w = e.target.elements.word.value.trim().replace(/\s+/g, " ").replace(/[.!]+$/, "");
+    if (!w) return;
+    const same = [...TRAITS, ...ownWords()].find(t => t.word.toLowerCase() === w.toLowerCase());
+    if (same) { location.href = `../journey/#${same.id}`; return; }
+    typed = cap(w); closest();
+  });
   document.addEventListener("click", e => {
-    const b = e.target.closest("[data-act=reset]"); if (!b) return;
+    const b = e.target.closest("[data-act]"); if (!b) return;
+    if (b.dataset.act === "back") { draw(); return scrollTo(0, 0); }
+    if (b.dataset.act === "base") {
+      const id = "own" + Date.now().toString(36);
+      if (saveWords([...ownWords(), { id, word: typed, base: b.dataset.v }])) location.href = `../journey/#${id}`;
+      else b.textContent = "This browser won’t let us save your word";
+      return;
+    }
     if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Tap again to clear everything"; return; }
-    try { TRAITS.forEach(t => localStorage.removeItem("fiveby-" + t.id)); } catch (e) {}
+    try { [...TRAITS, ...ownWords()].forEach(t => localStorage.removeItem("fiveby-" + t.id)); localStorage.removeItem("fiveby-words"); } catch (e) {}
     draw(); scrollTo(0, 0);
   });
   addEventListener("pageshow", e => { if (e.persisted) draw(); }); // coming back from a journey
