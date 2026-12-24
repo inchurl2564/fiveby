@@ -20,6 +20,7 @@ Open `index.html` in a browser. There is nothing to install or build.
 - `films.js`: the further movie grids and "seen this, try that"
 - `threads.js`: what runs through all five facets
 - `styles.css`: the look, for phone and desktop
+- `simple/`: a one-screen version to compare. Its picks are in `simple/picks.js`
 - `fonts/`: Archivo, under the SIL Open Font License
 
 Progress is saved in the visitor's own browser. There are no accounts and nothing is sent anywhere.
