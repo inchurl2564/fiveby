@@ -1,4 +1,4 @@
-// What the Tonight page mixes together. Everything here is built from data.js.
+// What the food and style picks add up to. Everything here is built from data.js.
 //
 // Dishes:  [name, why, how, parts from the food grid, extra tags (pasta, bread...)]
 // Outfits: [name, why, parts from the style grid]
@@ -31,37 +31,10 @@ const OUTFITS = [
   ["Big sweater, long coat, scarf", "Made for a long walk.", ["Fine-knit sweater", "Relaxed jeans", "Ankle boots", "Long coat", "Scarf"]]
 ];
 
-const MOMENTS = [
-  {
-    id: "friends", name: "Friends over", say: { books: "Bring up" },
-    food: ["Black bean tacos", "Weeknight chili", "Cajun shrimp and rice", "Chickpea spinach curry", "Bolognese-style pasta", "Loaded sweet potatoes"],
-    style: ["Tee, dark jeans, overshirt", "Stripes and chinos", "White button-up, dark jeans, loafers", "Knit polo and trousers"],
-    movies: ["The Princess Bride", "Airplane!", "Mean Girls", "Back to the Future", "Raiders of the Lost Ark", "Jurassic Park", "Die Hard", "The Big Lebowski", "Anchorman"],
-    music: ["Rumours", "Thriller", "Stankonia", "Future Nostalgia", "Songs in the Key of Life", "The Low End Theory", "Purple Rain", "Legend"],
-    books: ["Born a Crime", "Kitchen Confidential", "Sapiens", "The Thursday Murder Club", "The Hitchhiker's Guide to the Galaxy", "Gone Girl"]
-  },
-  {
-    id: "in", name: "Night in", say: {},
-    food: ["Mushroom rice", "White beans on toast", "Lentil and carrot soup", "Peanut noodles with tofu", "Chicken broccoli stir-fry", "Chickpea spinach curry"],
-    style: ["Cardigan and relaxed jeans", "Tee, dark jeans, overshirt"],
-    movies: ["The Fellowship of the Ring", "The Matrix", "The Godfather", "The Shawshank Redemption", "The Silence of the Lambs", "The Dark Knight", "Toy Story", "Star Wars", "Jaws"],
-    music: ["Kind of Blue", "Blue", "OK Computer", "The Dark Side of the Moon", "Baduizm", "Come Away with Me"],
-    books: ["And Then There Were None", "The Hobbit", "Rebecca", "Project Hail Mary", "The Hound of the Baskervilles", "Frankenstein"]
-  },
-  {
-    id: "date", name: "Date night", say: { books: "Talk about" },
-    food: ["Pesto chicken pasta", "Mushroom rice", "Roast chicken and carrots", "Cajun shrimp and rice", "Loaded sweet potatoes", "Warm chickpea salad"],
-    style: ["Fine knit, dark jeans, boots", "Tee, trousers, blazer", "Knit polo and trousers", "White button-up, dark jeans, loafers"],
-    movies: ["When Harry Met Sally...", "Dirty Dancing", "Titanic", "The Princess Bride", "Speed", "Up"],
-    music: ["Voodoo", "Back to Black", "What's Going On", "Buena Vista Social Club", "Come Away with Me", "Kind of Blue"],
-    books: ["Normal People", "Just Kids", "Pride and Prejudice", "The Alchemist", "Jane Eyre"]
-  },
-  {
-    id: "solo", name: "Day to myself", say: {},
-    food: ["Warm chickpea salad", "Lentil and carrot soup", "Peanut noodles with tofu", "White beans on toast", "Loaded sweet potatoes"],
-    style: ["Big sweater, long coat, scarf", "Cardigan and relaxed jeans", "Stripes and chinos"],
-    movies: ["Ferris Bueller's Day Off", "Goodfellas", "Forrest Gump", "Heat", "The Wizard of Oz", "E.T. the Extra-Terrestrial", "The Lion King"],
-    music: ["Abbey Road", "The Miseducation of Lauryn Hill", "Lemonade", "good kid, m.A.A.d city", "Born to Run", "Highway 61 Revisited", "Body Talk"],
-    books: ["Of Mice and Men", "Pachinko", "Station Eleven", "Into Thin Air", "Educated", "Life of Pi", "Dune"]
-  }
-];
+// What each outfit is good for.
+const OCCASIONS = {
+  "friends over": ["Tee, dark jeans, overshirt", "Stripes and chinos", "White button-up, dark jeans, loafers", "Knit polo and trousers"],
+  "a night in": ["Cardigan and relaxed jeans", "Tee, dark jeans, overshirt"],
+  "a date": ["Fine knit, dark jeans, boots", "Tee, trousers, blazer", "Knit polo and trousers", "White button-up, dark jeans, loafers"],
+  "a day to yourself": ["Big sweater, long coat, scarf", "Cardigan and relaxed jeans", "Stripes and chinos"]
+};

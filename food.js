@@ -94,22 +94,22 @@ const CHEF = [
   ]
 ];
 
-// [name, why, how, parts, extra tags, level, moments, place]
+// [name, why, how, parts, extra tags, level, place]
 const MORE_DISHES = [
-  ["Suya roasted cauliflower", "Smoky, nutty and gone in minutes.", "Toss florets with oil and suya spice, roast at 425°F until charred, and finish with lemon and raw onion.", ["Suya spice", "Cauliflower"], "", "wide", ["friends", "in", "solo"], "Nigeria"],
-  ["Black-eyed peas in obe ata", "One pot with a proper kick.", "Warm cooked peas in the sauce, add okra for the last 8 minutes, and serve over rice.", ["Obe ata", "Black-eyed peas", "Okra"], "", "wide", ["friends", "in"], "Nigeria"],
-  ["Adobo pork tacos", "The one people ask you to make again.", "Rub the pork, brown it, simmer in the broth until it shreds, then pile into corn tortillas with salsa.", ["Salsa roja", "Red chile broth", "Adobo rub", "Pork shoulder"], "", "wide", ["friends"], "Mexico"],
-  ["Za'atar eggplant with tahini", "Looks like a restaurant, costs like a Tuesday.", "Roast the eggplant until it collapses, spoon the sauce over, and shake za'atar on top.", ["Tahini-lemon sauce", "Za'atar", "Eggplant"], "", "wide", ["in", "date", "solo"], "Lebanon"],
-  ["Cauliflower and paneer masala", "Warm, golden and very hard to share.", "Brown the paneer and set it aside. Cook cauliflower with garam masala and a little broth until tender, then fold the paneer back in.", ["Rasam-style broth", "Garam masala", "Paneer", "Cauliflower"], "", "wide", ["in", "date", "friends"], "India"],
-  ["Dashi with tofu and daikon", "Quiet, clean and restoring.", "Simmer daikon in the dashi until tender, slide in the tofu to warm, and finish with ponzu.", ["Ponzu", "Kombu dashi", "Silken tofu", "Daikon"], "", "wide", ["solo", "in"], "Japan"],
-  ["Parmesan rind beans and greens", "Scraps, turned into the best thing you ate all week.", "Simmer white beans in the stock with fennel and chile, fold in torn radicchio, and spoon salsa verde on top.", ["Salsa verde", "Parmesan rind stock", "Fennel and chile", "White beans", "Radicchio"], "", "wide", ["in", "date", "solo"], "Italy"],
-  ["Roast chicken with velouté", "Sunday dinner, any day you like.", "Roast the chicken, turn its stock into velouté, and serve both with the carrots.", ["Velouté", "Brown chicken stock", "Spatchcocked chicken", "Glazed carrots"], "", "deep", ["friends", "date"]],
-  ["Braised beef and potato purée", "The house will smell incredible for hours.", "Braise the beef with the bouquet garni, reduce the liquid until glossy, and spoon it over the purée.", ["Bouquet garni", "Braised beef chuck", "Potato purée"], "", "deep", ["friends", "in"]],
-  ["Crisp fish with green beans", "Twenty minutes, and every one of them counts.", "Cook the fish skin-side down, rewarm the beans in the same pan, and scatter gremolata over both.", ["Gremolata", "Crisp-skinned fish", "Blanched green beans"], "", "deep", ["date", "solo"]],
-  ["Omelet with caramelized onions", "A late supper worth staying up for.", "Make the onions ahead. Roll them into the omelet just as it sets.", ["French omelet", "Caramelized onions"], "", "deep", ["solo", "in"]],
-  ["Leek and mushroom gratin", "Bubbling, golden and gone.", "Layer the leeks and mushrooms, cover with béchamel, and bake at 400°F until browned.", ["Béchamel", "Braised leeks", "Duxelles"], "", "deep", ["in", "friends"]],
-  ["White beans with gremolata", "Three simple things done properly.", "Cook the beans in the stock with the bouquet garni, reduce until creamy, and finish with gremolata.", ["Roasted vegetable stock", "Bouquet garni", "Gremolata", "Slow-cooked white beans"], "", "deep", ["friends", "in", "date", "solo"]],
-  ["Seared tofu with mushroom gravy", "Even the skeptics go back for more.", "Sear the tofu until it lets go of the pan, soften the onion beside it, and pour the hot gravy over.", ["Mushroom gravy", "Hard-seared tofu", "Perfect onion dice"], "", "deep", ["in", "date", "solo"]]
+  ["Suya roasted cauliflower", "Smoky, nutty and gone in minutes.", "Toss florets with oil and suya spice, roast at 425°F until charred, and finish with lemon and raw onion.", ["Suya spice", "Cauliflower"], "", "wide", "Nigeria"],
+  ["Black-eyed peas in obe ata", "One pot with a proper kick.", "Warm cooked peas in the sauce, add okra for the last 8 minutes, and serve over rice.", ["Obe ata", "Black-eyed peas", "Okra"], "", "wide", "Nigeria"],
+  ["Adobo pork tacos", "The one people ask you to make again.", "Rub the pork, brown it, simmer in the broth until it shreds, then pile into corn tortillas with salsa.", ["Salsa roja", "Red chile broth", "Adobo rub", "Pork shoulder"], "", "wide", "Mexico"],
+  ["Za'atar eggplant with tahini", "Looks like a restaurant, costs like a Tuesday.", "Roast the eggplant until it collapses, spoon the sauce over, and shake za'atar on top.", ["Tahini-lemon sauce", "Za'atar", "Eggplant"], "", "wide", "Lebanon"],
+  ["Cauliflower and paneer masala", "Warm, golden and very hard to share.", "Brown the paneer and set it aside. Cook cauliflower with garam masala and a little broth until tender, then fold the paneer back in.", ["Rasam-style broth", "Garam masala", "Paneer", "Cauliflower"], "", "wide", "India"],
+  ["Dashi with tofu and daikon", "Quiet, clean and restoring.", "Simmer daikon in the dashi until tender, slide in the tofu to warm, and finish with ponzu.", ["Ponzu", "Kombu dashi", "Silken tofu", "Daikon"], "", "wide", "Japan"],
+  ["Parmesan rind beans and greens", "Scraps, turned into the best thing you ate all week.", "Simmer white beans in the stock with fennel and chile, fold in torn radicchio, and spoon salsa verde on top.", ["Salsa verde", "Parmesan rind stock", "Fennel and chile", "White beans", "Radicchio"], "", "wide", "Italy"],
+  ["Roast chicken with velouté", "Sunday dinner, any day you like.", "Roast the chicken, turn its stock into velouté, and serve both with the carrots.", ["Velouté", "Brown chicken stock", "Spatchcocked chicken", "Glazed carrots"], "", "deep"],
+  ["Braised beef and potato purée", "The house will smell incredible for hours.", "Braise the beef with the bouquet garni, reduce the liquid until glossy, and spoon it over the purée.", ["Bouquet garni", "Braised beef chuck", "Potato purée"], "", "deep"],
+  ["Crisp fish with green beans", "Twenty minutes, and every one of them counts.", "Cook the fish skin-side down, rewarm the beans in the same pan, and scatter gremolata over both.", ["Gremolata", "Crisp-skinned fish", "Blanched green beans"], "", "deep"],
+  ["Omelet with caramelized onions", "A late supper worth staying up for.", "Make the onions ahead. Roll them into the omelet just as it sets.", ["French omelet", "Caramelized onions"], "", "deep"],
+  ["Leek and mushroom gratin", "Bubbling, golden and gone.", "Layer the leeks and mushrooms, cover with béchamel, and bake at 400°F until browned.", ["Béchamel", "Braised leeks", "Duxelles"], "", "deep"],
+  ["White beans with gremolata", "Three simple things done properly.", "Cook the beans in the stock with the bouquet garni, reduce until creamy, and finish with gremolata.", ["Roasted vegetable stock", "Bouquet garni", "Gremolata", "Slow-cooked white beans"], "", "deep"],
+  ["Seared tofu with mushroom gravy", "Even the skeptics go back for more.", "Sear the tofu until it lets go of the pan, soften the onion beside it, and pour the hot gravy over.", ["Mushroom gravy", "Hard-seared tofu", "Perfect onion dice"], "", "deep"]
 ];
 
 // Add everything to the shared lists, remembering where the core ends.
@@ -124,14 +124,14 @@ CHEF.forEach((list, c) => FOOD[c].items.push(...list));
 DISHES.push(...MORE_DISHES);
 
 // What someone can now do. Never a streak, never a count for its own sake.
-// [id, name, what it means, test]
+// [id, name, what it means, test, facet (if it belongs to one)]
 const STAMPS = [
-  ["desert", "Out of the Desert", "Cook your first dinner", s => Object.keys(s.made).length >= 1],
-  ["stocked", "Stocked", "Have something of yours in every column", s => FOOD.every(c => c.items.some(i => s.status["food:" + i[0]] === "mine"))],
-  ["regular", "House Regular", "Cook five different dinners", s => Object.keys(s.made).length >= 5],
-  ["moving", "Moving Up", "Move picks to your record and make room for what’s next", s => Object.keys(s.done).length > 0],
-  ["traveled", "Well Traveled", "Cook dinners from three places", s => new Set(DISHES.filter(d => s.made[d[0]] && d[7]).map(d => d[7])).size >= 3],
-  ["sauces", "Mother Lode", "Make all five mother sauces", s => CHEF[0].slice(0, 5).every(i => s.status["food:" + i[0]] === "mine")],
-  ["opinion", "Not For Me", "Pass on a pick, because taste means having opinions", s => Object.keys(s.no).some(k => k.startsWith("food:"))],
+  ["desert", "Out of the Desert", "Cook your first dinner", s => Object.keys(s.made).length >= 1, "food"],
+  ["stocked", "Stocked", "Have something of yours in every column", s => FOOD.every(c => c.items.some(i => s.status["food:" + i[0]] === "mine")), "food"],
+  ["regular", "House Regular", "Cook five different dinners", s => Object.keys(s.made).length >= 5, "food"],
+  ["moving", "Moving Up", "Keep what you’ve mastered and make room for what’s next", s => Object.keys(s.done).length > 0],
+  ["traveled", "Well Traveled", "Cook dinners from three places", s => new Set(DISHES.filter(d => s.made[d[0]] && d[6]).map(d => d[6])).size >= 3, "food"],
+  ["sauces", "Mother Lode", "Make all five mother sauces", s => CHEF[0].slice(0, 5).every(i => s.status["food:" + i[0]] === "mine"), "food"],
+  ["opinion", "Not For Me", "Pass on a pick, because taste means having opinions", s => Object.keys(s.no).length > 0],
   ["chapter", "New Chapter", "Change direction", s => s.turned]
 ];
