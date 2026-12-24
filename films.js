@@ -195,7 +195,7 @@ const FILM_GRIDS = {
 const GENRES = { crime: "Crime", scifi: "Sci-fi", comedy: "Comedy", horror: "Horror" };
 
 // Follow what you love: seen this, try that.
-const LEADS = {
+const FILM_LEADS = {
   "The Princess Bride": "Monty Python and the Holy Grail", "Forrest Gump": "The Straight Story", "Ferris Bueller's Day Off": "Superbad",
   "The Big Lebowski": "Kiss Kiss Bang Bang", "Mean Girls": "Lady Bird", "Airplane!": "Young Frankenstein", "Anchorman": "Best in Show",
   "Star Wars": "Forbidden Planet", "The Fellowship of the Ring": "Spirited Away", "Harry Potter and the Sorcerer's Stone": "Hunt for the Wilderpeople",
@@ -211,7 +211,8 @@ const LEADS = {
 };
 
 const FILM_CORE = FACETS.find(f => f.id === "movies").categories;
-const seenIn = (s, items) => items.filter(i => s.status["movies:" + i[0]] === "mine").length;
+const madeMine = (s, f, items) => items.filter(i => s.status[f + ":" + i[0]] === "mine").length;
+const seenIn = (s, items) => madeMine(s, "movies", items);
 const abroad = Object.values(FILM_GRIDS).flatMap(g => g[2].items);
 STAMPS.push(
   ["fluent", "Fluent", "Get every one of the 25 everyone quotes", s => FILM_CORE.every(c => seenIn(s, c.items.slice(0, 5)) === 5), "movies"],

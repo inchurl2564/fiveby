@@ -22,7 +22,28 @@
         wide: ["Well-rounded film lover", "Range: old, animated, true, and from all over the world."],
         deep: ["Expert in training", "Depth: one genre, from where it began to what most people missed."]
       }
+    },
+    music: {
+      title: "Who do you want to be when the music’s on?",
+      now: { new: "I mostly hear what’s on", some: "I know the usual ones", lots: "I know them all" },
+      goals: {
+        own: ["Always has the right song", "The 25 albums that change a room, whoever’s in it."],
+        wide: ["Well-rounded listener", "Range: early, live, quiet, made for dancing, and from all over the world."],
+        deep: ["Expert in training", "Depth: one style, from where it began to what most people missed."]
+      }
     }
+  };
+
+  // Facets that go on to a wider grid, or deep into one genre.
+  const FURTHER = {
+    movies: { grids: FILM_GRIDS, genres: GENRES, leads: FILM_LEADS, which: "Which genre?", label: "Genre", next: "Watch", know: "you’ve seen", all: "You’ve seen all of these.",
+      own: ["Everyone’s talking about 25 movies", "They’re behind the quotes and jokes other people seem to get. Tap the ones you’ve seen, and I’ll tell you what’s next."],
+      wide: ["25 films for a wider view", "Old, true, animated, and from all over the world. Tap the ones you’ve seen, and I’ll tell you what’s next."],
+      deep: g => [`25 films to know ${g.toLowerCase()} by heart`, "From where it began to what most people missed. Tap the ones you’ve seen, and I’ll tell you what’s next."] },
+    music: { grids: ALBUM_GRIDS, genres: SOUNDS, leads: ALBUM_LEADS, which: "Which style?", label: "Style", next: "Play", know: "you know", all: "You know all of these.",
+      own: ["25 albums that change a room", "The right record makes people stay longer. Tap the ones you know, and I’ll tell you what to play next. One song is enough to start."],
+      wide: ["25 albums for bigger ears", "Early, live, quiet, made for dancing, and from all over the world. Tap the ones you know, and I’ll tell you what to play next."],
+      deep: g => [`25 albums to know ${g === "Soul and R&B" ? g : g.toLowerCase()} by heart`, "From where it began to what most people missed. Tap the ones you know, and I’ll tell you what to play next."] }
   };
   const LEVELS = { basics: "Just the basics (5)", own: "Hold my own (25)" };
   const DIETS = {
@@ -46,13 +67,14 @@
     seen: false, first: null, level: {}, budget: { food: "mid", style: "mid" }, time: "some",
     diet: "all", avoid: [], foodAsked: false, status: {}, ways: {}, no: {}, slots: {},
     tap: "mark", step: "staples", look: "basics", have: {},
-    ans: {}, genre: "crime", places: [], made: {}, done: {}, stamps: {}, turned: false
+    ans: {}, genres: { movies: "crime", music: "rock" }, sig: {}, places: [], made: {}, done: {}, stamps: {}, turned: false
   });
   let state = fresh();
   try { state = Object.assign(state, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { /* private mode: keep it in memory */ }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(peek ? { ...state, [peek.k]: peek.step } : state)); } catch (e) {} };
 
   if (state.now) { state.ans.food = { now: state.now, goal: state.goal, path: state.path }; if (!Object.keys(state.have).length) state.step = "staples"; delete state.now; } // from before Movies asked too
+  if (state.genre) { state.genres.movies = state.genre; delete state.genre; } // from before Music had styles too
   const ans = f => state.ans[f] || (state.ans[f] = { now: null, goal: "own", path: "" });
 
   let page = "intro";
@@ -89,20 +111,21 @@
     return [...new Set(level === "wide" ? [...wide, ...core, ...deep] : level === "deep" ? [...lead(deep), ...wide, ...core] : [...lead(core), ...wide, ...deep])];
   }
 
-  // Movies has different columns for each goal. Everything else keeps the same five.
-  const gridKey = f => f === "movies" && levelOf(f) === "deep" ? state.genre : f === "movies" || f === "food" ? levelOf(f) : "";
-  const cats = f => f === "movies" && levelOf(f) !== "own" ? FILM_GRIDS[gridKey(f)] : facet(f).categories;
+  // Movies and Music have different columns for each goal. Everything else keeps the same five.
+  const gridKey = f => FURTHER[f] && levelOf(f) === "deep" ? state.genres[f] : FURTHER[f] || f === "food" ? levelOf(f) : "";
+  const cats = f => FURTHER[f] && levelOf(f) !== "own" ? FURTHER[f].grids[gridKey(f)] : facet(f).categories;
   const slotId = (f, c) => [f, gridKey(f), c].filter(x => x !== "").join(".");
-  const allCats = f => f === "movies" ? [...cats(f), ...facet(f).categories, ...Object.values(FILM_GRIDS).flat()] : facet(f).categories;
+  const allCats = f => FURTHER[f] ? [...cats(f), ...facet(f).categories, ...Object.values(FURTHER[f].grids).flat()] : facet(f).categories;
   const everything = f => [...new Map(allCats(f).flatMap(cat => cat.items.map(i => [i[0], { cat, i }]))).values()];
 
   // Everything that could sit in a column, best first. Anything on the record waits at the back.
   function lineup(f, c) {
     let list = cats(f)[c].items;
     if (f === "food") list = foodOrder(c, levelOf(f)).map(n => list.find(i => i[0] === n));
-    if (f === "movies") {
+    if (FURTHER[f]) {
+      const grids = FURTHER[f].grids;
       const here = new Set(cats(f).flatMap(x => x.items.map(i => i[0])));
-      list = [...list, ...[FILM_GRIDS.wide, facet(f).categories, ...Object.values(FILM_GRIDS)].flatMap(g => g[c].items).filter(i => !here.has(i[0]) && here.add(i[0]))];
+      list = [...list, ...[grids.wide, facet(f).categories, ...Object.values(grids)].flatMap(g => g[c].items).filter(i => !here.has(i[0]) && here.add(i[0]))];
     }
     return [...list.filter(i => !state.done[key(f, i)]), ...list.filter(i => state.done[key(f, i)])];
   }
@@ -219,7 +242,7 @@
       $("bar").innerHTML = `<header class="what">${aim()}<h2>${ASK[tab].title}</h2><p>Your answers build your grid. Change them any time.</p></header>`;
       return;
     }
-    const coach = tab === "movies" ? filmCoach() : coached() ? (tab === "food" && state.step === "pantry" ? GRID_COACH[levelOf("food")] : COACH[stepNow()]) : [levelOf(tab) === "own" ? f.title : f.title.replace("25", "5"), f.about];
+    const coach = FURTHER[tab] ? (levelOf(tab) === "deep" ? FURTHER[tab].deep(FURTHER[tab].genres[state.genres[tab]]) : FURTHER[tab][levelOf(tab)]) : coached() ? (tab === "food" && state.step === "pantry" ? GRID_COACH[levelOf("food")] : COACH[stepNow()]) : [levelOf(tab) === "own" ? f.title : f.title.replace("25", "5"), f.about];
     const what = (coached() ? stepper() : "") + `<header class="what">${aim()}<h2>${coach[0]}</h2><p>${coach[1]}</p></header>`;
     if (tab === "style" && !onGrid()) { $("bar").innerHTML = what; return; }
     if (tab === "food" && !onGrid()) {
@@ -232,7 +255,7 @@
     $("bar").innerHTML = what + `<div class="ways">${btn("tapmode", TAP[tab], `data-v="mark" ${pressed(state.tap === "mark")}`)}${btn("tapmode", "Tell me more", `data-v="read" ${pressed(state.tap === "read")}`)}</div>` +
       (tab === "style" ? "" : ASK[tab] ? select("level", "Seen as", levelOf(tab), Object.entries(ASK[tab].goals).map(([id, g]) => [id, g[0]])) : select("level", "Seen as", levelOf(tab), [["basics", LEVELS.basics], ["own", LEVELS.own], ["wide", "Well-rounded (soon)", 1], ["deep", "Expert in training (soon)", 1]])) +
       (state.tap === "read" ? tune + (tab === "food" ? select("time", "Time", state.time, [["little", "Not much"], ["some", "I like to cook"]]) : "") : "") +
-      (tab === "movies" && levelOf(tab) === "deep" ? select("genre", "Genre", state.genre, Object.entries(GENRES)) : "") +
+      (FURTHER[tab] && levelOf(tab) === "deep" ? select("genre", FURTHER[tab].label, state.genres[tab], Object.entries(FURTHER[tab].genres)) : "") +
       (ASK[tab] ? btn("needs", "Change my answers", 'class="pick"') : "");
   }
   const BUDGETS = [["tight", "Keep it cheap"], ["mid", "Balanced"], ["flex", "Happy to spend"]];
@@ -316,7 +339,7 @@
   const mastered = () => columns().flatMap(c => c.cells).filter(c => itemAt(c) && state.status[key(c.f, itemAt(c))] === "mine");
   // Ready for the grid they said they were aiming at?
   const canMoveUp = () => levelOf(tab) === "own" && ans(tab).goal !== "own" &&
-    (mastered().length >= (tab === "movies" ? 15 : 10) || (tab === "food" && dishes().filter(x => !x.need.length).length >= 2));
+    (mastered().length >= (FURTHER[tab] ? 15 : 10) || (tab === "food" && dishes().filter(x => !x.need.length).length >= 2));
 
   function drawPantryCoach() {
     const n = mastered().length, ready = dishes().filter(x => !x.need.length).length, nb = nextBuy(), up = canMoveUp();
@@ -407,32 +430,59 @@
     }).join("") || "<p>No outfits left that fit. Bring a piece back from My story to see some.</p>";
   }
 
-  /* ---------- movies ---------- */
+  /* ---------- movies and music ---------- */
 
-  const filmCoach = () => ({
-    own: ["Everyone’s talking about 25 movies", "They’re behind the quotes and jokes other people seem to get. Tap the ones you’ve seen, and I’ll tell you what’s next."],
-    wide: ["25 films for a wider view", "Old, true, animated, and from all over the world. Tap the ones you’ve seen, and I’ll tell you what’s next."],
-    deep: [`25 films to know ${GENRES[state.genre].toLowerCase()} by heart`, "From where it began to what most people missed. Tap the ones you’ve seen, and I’ll tell you what’s next."]
-  })[levelOf("movies")];
-  // Something they're curious about first, then something like a film they love, then the next one along.
-  function nextFilm() {
+  // Something they're curious about first, then something like one they love, then the next one along.
+  function nextUp() {
+    const { leads, know } = FURTHER[tab];
     const cells = columns()[0].cells.flatMap((_, r) => columns().map(c => c.cells[r])).filter(c => itemAt(c));
-    const st = c => state.status[key("movies", itemAt(c))];
+    const st = c => state.status[key(tab, itemAt(c))];
     const open = cells.filter(c => st(c) !== "mine");
-    const because = c => Object.keys(LEADS).find(t => LEADS[t] === itemAt(c)[0] && state.status["movies:" + t] === "mine");
+    const because = c => Object.keys(leads).find(t => leads[t] === itemAt(c)[0] && state.status[tab + ":" + t] === "mine");
     const cell = open.find(c => st(c) === "want") || open.find(because) || open[0];
-    return cell && { cell, why: st(cell) === "want" ? "You said you were curious." : because(cell) ? `Because you’ve seen ${because(cell)}.` : itemAt(cell)[2] };
+    return cell && { cell, why: st(cell) === "want" ? "You said you were curious." : because(cell) ? `Because ${know} ${because(cell)}.` : itemAt(cell)[2] };
   }
-  function drawFilmCoach() {
-    const n = mastered().length, up = canMoveUp(), nf = nextFilm();
-    const line = notice || (up ? `You’re fluent enough. <b>${ASK.movies.goals[ans("movies").goal][0]}</b> is next.` :
-      nf ? `Watch <b>${itemAt(nf.cell)[0]}</b> next. ${nf.why}` : "You’ve seen all of these. Bring in what’s next.");
+  function drawNextCoach() {
+    const n = mastered().length, up = canMoveUp(), nx = nextUp(), w = FURTHER[tab];
+    const line = notice || (up ? `You’re fluent enough. <b>${ASK[tab].goals[ans(tab).goal][0]}</b> is next.` :
+      nx ? `${w.next} <b>${itemAt(nx.cell)[0]}</b> next. ${nx.why}` : `${w.all} Bring in what’s next.`);
     coachCard(`<p class="score"><b>${n}</b> of 25</p><p class="why">${line}</p>
-      ${up ? btn("moveup", "Show me my next grid", 'class="btn"') : nf ? btn("look", "Tell me about it", `class="btn" data-c="${nf.cell.c}" data-r="${nf.cell.r}"`) : ""}
+      ${up ? btn("moveup", "Show me my next grid", 'class="btn"') : nx ? btn("look", "Tell me about it", `class="btn" data-c="${nx.cell.c}" data-r="${nx.cell.r}"`) : ""}
       ${n >= 5 ? btn("graduate", `Keep my ${n} and bring in new ones`, 'class="link"') : ""}`);
   }
 
-  /* ---------- the story: choose who to be, start with what you have, take a step, repeat ---------- */
+  /* ---------- signatures: one thing in each facet to be known for ---------- */
+
+  const SIG_AT = 10; // how much has to be theirs before it opens
+  const safe = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const mineIn = f => everything(f).filter(x => state.status[key(f, x.i)] === "mine").length;
+  const sigOpen = f => !!state.sig[f] || mineIn(f) >= SIG_AT;
+  let openSig = null;
+  function sigPanel(f) {
+    const S = SIGNATURES[f], mine = state.sig[f], list = S.list.filter(i => f !== "food" || edible(i[4]));
+    const about = i => `<b>${i[0]}</b><small>${i[1]}</small><p>${i[2]}</p>`;
+    if (!sigOpen(f)) {
+      const left = SIG_AT - mineIn(f);
+      return `<h4>${S.ask}</h4><p>Make ${left} more ${left === 1 ? "thing" : "things"} yours in ${facet(f).name}, and you can choose it. ${list[0] ? "One you could look forward to:" : ""}</p>
+        ${list[0] ? `<div class="sigpick">${about(list[0])}</div>` : ""}${btn("onward", `On to ${facet(f).name}`, `class="btn" data-v="${f}"`)}`;
+    }
+    if (!mine) return `<h4>${S.ask}</h4><p>Most people won’t know it. That’s the point. Choose one to grow into, or name your own.</p>
+      <div class="sigpicks">${list.map(i => btn("sigpick", about(i), `class="sigpick" data-f="${f}" data-v="${safe(i[0])}"`)).join("")}</div>
+      <form data-sig="${f}"><label>My own ${S.noun}<input name="own" maxlength="60" autocomplete="off" required></label><button class="btn">Choose it</button></form>`;
+    const i = S.list.find(x => x[0] === mine.name);
+    return `<h4>${safe(mine.name)}</h4>${i ? `<p><small>${i[1]}</small></p><p>${i[2]}</p><p><b>${mine.done ? "Keep it yours:" : "How to begin:"}</b> ${i[3]}</p>` : `<p>${mine.done ? "It’s yours. Share it." : "Your own idea, and the best kind. Take your time with it."}</p>`}
+      ${btn("sigdone", S.verb, `class="btn" data-f="${f}" ${pressed(!!mine.done)}`)}${btn("sigclear", "Choose another", `class="link" data-f="${f}"`)}`;
+  }
+  function signatures() {
+    return `<h3 id="known">What you’re known for</h3><p class="note">Your signatures: one thing in each part of life that most people don’t know, and you do. Each one opens when ten things there are yours.</p>
+      <div class="row sigs">${FACETS.map(({ id, name }) => {
+        const m = state.sig[id], n = mineIn(id);
+        return btn("sig", `<small>${name}</small><b>${m ? safe(m.name) : sigOpen(id) ? "Ready to choose" : `${n} of ${SIG_AT}`}</b>`,
+          `class="tile ${m && m.done ? "mine" : m ? "want" : sigOpen(id) ? "" : "locked"}" data-f="${id}" data-v="${id}" aria-expanded="${openSig === id}"`);
+      }).join("")}</div>${openSig ? `<div class="sigpanel" data-f="${openSig}">${sigPanel(openSig)}</div>` : ""}`;
+  }
+
+  /* ---------- the story:  /* ---------- the story: choose who to be, start with what you have, take a step, repeat ---------- */
 
   // Why each facet matters (the intro says it too), and what to call going there next. It's a loop: books leads back to food.
   const STORY = {
@@ -451,7 +501,8 @@
     // Something of theirs here that belongs with something they haven't tried elsewhere.
     const open = THREADS.filter(t => holds(t, tab)).map(t => ({ t, next: FACETS.find(f => f.id !== tab && !holds(t, f.id) && !passed(t, f.id)) }))
       .filter(x => x.next).sort((a, b) => count(b.t) - count(a.t))[0];
-    const all = btn("onward", "See the whole you", 'class="link" data-v="story"');
+    const all = btn("onward", "See the whole you", 'class="link" data-v="story"') +
+      (sigOpen(tab) && !state.sig[tab] ? btn("sig", `Choose my signature ${SIGNATURES[tab].noun}`, `class="link" data-v="${tab}"`) : "");
     if (open) {
       const pick = open.t.picks[open.next.id];
       $("onward").innerHTML = `<p>${open.t.picks[tab][0]} says something about you: <b>${low1(open.t.says)}</b>. So does ${pick[0]}.</p><div>${btn("goto", `On to ${pick[0]}`, `class="btn" data-f="${open.next.id}" data-v="${pick[0]}"`)}${all}</div>`;
@@ -514,6 +565,7 @@
     return `<h2>You’re becoming someone who ${promise()}.</h2><p class="lead">${line}</p>
       <h3>The whole you</h3><p class="note">Each row is something people could say about you, across all five parts of life. Tap any square to go to it.</p>
       ${lifeGrid()}
+      ${signatures()}
       <h3>How far you’ve come</h3>
       <div class="chapters">${all.map(({ f, c }) => btn("onward", `<b>${f.name}</b><span>${c[1]}</span>`, `class="${c[0] ? "begun" : ""}" data-f="${f.id}" data-v="${f.id}"`)).join("")}</div>
       ${btn("direction", "Change direction", 'class="link"')}
@@ -528,8 +580,8 @@
     const a = ans(tab), q = ASK[tab];
     const two = q && `<h3>Where are you now?</h3><div class="opts">${Object.entries(q.now).map(([id, t]) => btn("now", t, `data-v="${id}" ${pressed((a.now || "new") === id)}`)).join("")}</div>
       <h3>How would you like to be seen?</h3><div class="opts tight">${Object.entries(q.goals).map(([id, g]) => btn("goal", g[0], `data-v="${id}" ${pressed(a.goal === id)}`)).join("")}</div><p class="note goal">${q.goals[a.goal][1]}</p>`;
-    if (tab === "movies") return `<div class="ask" data-f="movies">${two}
-      ${a.goal === "deep" ? `<h3>Which genre?</h3><div class="opts">${Object.entries(GENRES).map(([id, t]) => btn("genre", t, `data-v="${id}" ${pressed(state.genre === id)}`)).join("")}</div>` : ""}
+    if (FURTHER[tab]) return `<div class="ask" data-f="${tab}">${two}
+      ${a.goal === "deep" ? `<h3>${FURTHER[tab].which}</h3><div class="opts">${Object.entries(FURTHER[tab].genres).map(([id, t]) => btn("genre", t, `data-v="${id}" ${pressed(state.genres[tab] === id)}`)).join("")}</div>` : ""}
       ${btn("needsdone", "Build my grid", 'class="btn"')}</div>`;
     return `<div class="${swapping ? "" : "ask"}" data-f="food">
       ${swapping ? "<h2>Before I swap it: anything you don’t eat?</h2>" : two}
@@ -576,12 +628,13 @@
     if (hide) return;
     card.dataset.f = sel.f;
     card.classList.toggle("tally", state.tap === "mark" && mode !== "needs");
-    if (state.tap === "mark" && mode !== "needs") { if (tab === "food") drawPantryCoach(); else if (tab === "style") drawClosetCoach(); else if (tab === "movies") drawFilmCoach(); else drawScore(); return; }
+    if (state.tap === "mark" && mode !== "needs") { if (tab === "food") drawPantryCoach(); else if (tab === "style") drawClosetCoach(); else if (FURTHER[tab]) drawNextCoach(); else drawScore(); return; }
     if (mode === "needs") { card.innerHTML = needsForm(true); return; }
     const f = facet(sel.f), cat = cats(sel.f)[sel.c], item = itemAt(sel), k = key(sel.f, item);
     const way = wayOf(sel.f, item), [text, small] = wayText(sel, item, way);
     const media = sel.f !== "food" && sel.f !== "style";
     const labels = cat.ways || WAYS[sel.f];
+    const lead = FURTHER[sel.f] && FURTHER[sel.f].leads[item[0]], listed = lead && state.status[sel.f + ":" + lead];
     const why = media ? item[2] : item[1];
     const react = mode === "reason"
       ? `<p><b>What put you off?</b></p>` + f.reasons.map(([id, t]) => btn("reason", t, `data-v="${id}"`)).join("") + btn("cancel", "Never mind", 'class="link" style="border:0"')
@@ -590,12 +643,12 @@
     card.innerHTML = `
       ${notice ? `<p class="note" style="margin:0 0 10px">${notice}</p>` : ""}
       <p class="kind">${cat.name}${sel.f === "food" && placeOf[item[0]] ? `, from ${placeOf[item[0]]}` : ""}</p>
-      <h2>${item[0]}</h2>${media ? `<p class="by">${item[1]}</p>` : ""}
+      <h2>${item[0]}</h2>${media ? `<p class="by">${item[1]}${sel.f === "music" && item[4] ? `, ${item[4]}` : ""}</p>` : ""}
       <p class="why">${why}</p>
       <div class="ways">${labels.map((l, i) => btn("way", l, `data-v="${i}" ${pressed(i === way)}`)).join("")}</div>
       <div class="how"><p>${text}</p>${small ? `<small>${small}</small>` : ""}</div>
       <div class="react" ${mode === "reason" ? 'style="grid-template-columns:1fr"' : ""}>${react}</div>
-      ${media && LEADS[item[0]] && state.status[k] === "mine" ? `<div class="thread"><p>Loved it? Try <b>${LEADS[item[0]]}</b>.</p>${btn("follow", state.status["movies:" + LEADS[item[0]]] ? "It’s on your list" : "Add it to my list", `data-v="${LEADS[item[0]].replace(/"/g, "&quot;")}" ${state.status["movies:" + LEADS[item[0]]] ? "disabled" : ""}`)}</div>` : ""}
+      ${lead && state.status[k] === "mine" ? `<div class="thread"><p>Loved it? Try <b>${lead}</b>.</p>${btn("follow", listed === "mine" ? "Already yours" : listed ? "It’s on your list" : "Add it to my list", `data-f="${sel.f}" data-v="${safe(lead)}" ${listed ? "disabled" : ""}`)}</div>` : ""}
       ${threadNote(sel.f, item[0])}
       <div class="steprow">${btn("prev", "Previous", 'class="link"')}${btn("next", "Next", 'class="link"')}</div>`;
   }
@@ -697,8 +750,16 @@
     have: b => { const n = b.dataset.v; if (state.have[n]) delete state.have[n]; else state.have[n] = true; draw(); },
     haveall: () => { staples().forEach(n => { state.have[n] = true; }); draw(); },
     look: b => { sel = { f: tab, c: +b.dataset.c, r: +b.dataset.r }; state.tap = "read"; draw(); },
-    follow: b => { state.status["movies:" + b.dataset.v] = "want"; draw(); toast(`${b.dataset.v} is on your list`); },
-    genre: b => { state.genre = b.dataset.v; draw(); },
+    follow: b => { state.status[b.dataset.f + ":" + b.dataset.v] = "want"; draw(); toast(`${b.dataset.v} is on your list`); },
+    genre: b => { state.genres[tab] = b.dataset.v; draw(); },
+    sig: b => {
+      const f = b.dataset.v, here = tab === "story";
+      openSig = here && openSig === f ? null : f;
+      if (here) draw(); else { openTab("story"); show("app"); $("known").scrollIntoView(); }
+    },
+    sigpick: b => { state.sig[b.dataset.f] = { name: b.dataset.v }; draw(); },
+    sigclear: b => { delete state.sig[b.dataset.f]; draw(); },
+    sigdone: b => { const m = state.sig[b.dataset.f]; m.done = !m.done; draw(); if (m.done) toast(`You’re known for ${m.name}`); },
     dish: b => { openDish = openDish === b.dataset.v ? null : b.dataset.v; draw(); },
     part: b => { const k = b.dataset.f + ":" + b.dataset.v; if (state.status[k] === "mine") delete state.status[k]; else state.status[k] = "mine"; draw(); noticeThread(b.dataset.f, b.dataset.v); },
     tapmode: b => { state.tap = b.dataset.v; mode = null; notice = ""; draw(); },
@@ -757,8 +818,8 @@
           a.path = path; state.tap = "mark";
           state.level[tab] = a.now === "new" ? "own" : a.goal;
           if (tab === "food") state.step = "staples"; // everyone's kitchen starts here
-          if (tab === "movies" && a.now === "lots") facet("movies").categories.forEach(c => c.items.slice(0, 5).forEach(i => {
-            const k = key("movies", i); if (!state.no[k]) { state.status[k] = "mine"; state.done[k] = true; }
+          if (FURTHER[tab] && a.now === "lots") facet(tab).categories.forEach(c => c.items.slice(0, 5).forEach(i => {
+            const k = key(tab, i); if (!state.no[k]) { state.status[k] = "mine"; state.done[k] = true; }
           }));
         }
       }
@@ -796,7 +857,7 @@
     },
     reset: b => {
       if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = "Tap again to clear everything"; return; }
-      state = fresh(); sel = null; tab = "story"; show("intro");
+      state = fresh(); sel = null; tab = "story"; openSig = null; show("intro");
     }
   };
   // Filters changed, so refill food from the core rather than from old swaps.
@@ -811,9 +872,15 @@
     if (!c) return;
     if (c === "level") state.level[tab] = v;
     if (c === "budget") { state.budget[tab] = v; if (tab === "food") state.slots = dropFood(); }
-    if (c === "genre") state.genre = v;
+    if (c === "genre") state.genres[tab] = v;
     if (c === "time") state.time = v;
     draw();
+  });
+
+  document.addEventListener("submit", e => {
+    e.preventDefault();
+    const f = e.target.dataset.sig, name = f && e.target.elements.own.value.trim();
+    if (name) { state.sig[f] = { name }; draw(); }
   });
 
   // Swipe between cards on a phone.
@@ -849,7 +916,9 @@
   let settled = false;       // has the opening line shrunk into place yet?
   let complete = () => {};   // shows the rest of the line at once
 
-  $("mosaic").innerHTML = FACETS.map((f, c) => f.categories.map((cat, r) =>
+  // Each column is headed by the word it goes with in the line.
+  const HEADS = { food: "Dinner", style: "Outfit", movies: "Film", music: "Song", books: "Book" };
+  $("mosaic").innerHTML = FACETS.map((f, c) => `<b class="${f.id}" data-col="${c}">${HEADS[f.id]}</b>` + f.categories.map((cat, r) =>
     `<i data-f="${f.id}" data-col="${c}" style="--r:${4 - r};--d:${c + r}">${cat.items[0][0]}</i>`).join("")).join("");
   $("choices").innerHTML = FACETS.map((f, i) => btn("choose", f.promise, `data-f="${f.id}" data-v="${f.id}" style="--r:${i}"`)).join("") +
     btn("choose", "does a bit of all of it", 'data-v="all" style="--r:5"');

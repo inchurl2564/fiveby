@@ -18,6 +18,8 @@ Open `index.html` in a browser. There is nothing to install or build.
 - `app.js`: My story, the grids, swaps, filters, saved progress and the intro
 - `food.js`: the further food grids, their dinners, and stamps
 - `films.js`: the further movie grids and "seen this, try that"
+- `albums.js`: the further music grids and "know this, try that"
+- `signatures.js`: the lesser-known things people can grow into being known for
 - `threads.js`: what runs through all five facets
 - `styles.css`: the look, for phone and desktop
 - `fonts/`: Archivo, under the SIL Open Font License
@@ -51,5 +53,5 @@ think about which thread it belongs to.
 ## Levels
 
 `food.js` holds the Well-rounded and Chef in training grids, their dinners and the
-stamps, and `films.js` does the same for Movies. Where someone is now sets where they start; how they want to be seen sets
+stamps, and `films.js` and `albums.js` do the same for Movies and Music. Where someone is now sets where they start; how they want to be seen sets
 the grid. The recipes are untested drafts.
