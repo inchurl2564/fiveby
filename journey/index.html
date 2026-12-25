@@ -82,10 +82,11 @@ dialog .say{font-weight:700}
 <header><a class="mark" href="../simple/">Five by Life</a></header>
 <main id="page"></main>
 <dialog id="big" aria-label="What you did"></dialog>
-<script src="words.js?v=20261224234549"></script>
-<script src="../simple/picks.js?v=20261224234549"></script>
-<script src="curious.js?v=20261224234549"></script>
-<script src="paths.js?v=20261224234549"></script>
+<script src="words.js?v=20261225001043"></script>
+<script src="../simple/picks.js?v=20261225001043"></script>
+<script src="curious.js?v=20261225001043"></script>
+<script src="paths.js?v=20261225001043"></script>
+<script src="typed.js?v=20261225001043"></script>
 <script>
 (() => {
   // The address says which trait: journey/#calm
@@ -186,7 +187,7 @@ dialog .say{font-weight:700}
         if (i >= 0) return `<button class="got" data-f="${f}" data-act="see" data-p="${f}" data-v="${i}"><span>${safe(state.cards[i].t)}</span></button>`;
         return p.lvl === l && !p.rest ? `<div class="slot ${p.going || p.n ? "half" : "next"}" data-f="${f}">${p.going || p.n ? "Under way" : "Next"}</div>` : '<div class="slot"></div>'; }).join("")}</div>`).join("")}</section>
       ${state.nots.length ? `<section class="mine"><h2>Not for you</h2><p>Knowing that counts too. Tap one if you ever want another go.</p><div class="nots">${state.nots.map((x, i) => `<button data-f="${x.f}" data-act="retry" data-p="${x.f}" data-v="${i}">${safe(x.step.t)}</button>`).join("")}</div></section>` : ""}
-      ${own || n || state.nots.length ? `<footer>Saved in this browser only. ${n || state.nots.length ? `<button class="link" data-act="reset">Start this one over</button>` : ""}${own ? ' <button class="link" data-act="remove">Remove this word</button>' : ""}</footer>` : ""}`;
+      ${own || TRAIT.typed || n || state.nots.length ? `<footer>Saved in this browser only. ${n || state.nots.length ? `<button class="link" data-act="reset">Start this one over</button>` : ""}${own || TRAIT.typed ? ' <button class="link" data-act="remove">Remove this word</button>' : ""}</footer>` : ""}`;
     save();
     if (sig && a !== document.activeElement) { const b = page.querySelector(`.card[data-f=${sig}] .acts button,.card[data-f=${sig}] .acts input`); if (b) b.focus({ preventScroll: true }); }
   }
@@ -230,7 +231,7 @@ dialog .say{font-weight:700}
     if (act === "close") return big.close();
     if (act === "remove") {
       if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Tap again to remove it and its progress"; return; }
-      saveWords(ownWords().filter(w => w.id !== id)); try { localStorage.removeItem(KEY); } catch (e) {}
+      if (own) saveWords(ownWords().filter(w => w.id !== id)); else saveFound(found().filter(x => x !== id)); try { localStorage.removeItem(KEY); } catch (e) {}
       return location.href = "../simple/";
     }
     if (act === "reset") {

@@ -22,6 +22,7 @@ Open `index.html` in a browser. There is nothing to install or build.
 - `styles.css`: the look, for phone and desktop
 - `simple/`: the one-screen version: pick a trait. Where each trait starts is in `simple/picks.js`
 - `journey/`: one trait at a time, five steps deep (`journey/#calm`). Steps are in `journey/curious.js` and `journey/paths.js`
+- `journey/typed.js`: journeys people find by typing the word
 - `journey/words.js`: guesses which journey suits a word someone types themselves
 - `curious/`: sends the old address to `journey/`
 - `fonts/`: Archivo, under the SIL Open Font License

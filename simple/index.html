@@ -66,10 +66,11 @@ footer{margin-top:44px;color:var(--soft);font-size:15px}
 <body>
 <header><a class="mark" href="./">Five by Life</a></header>
 <main id="page"></main>
-<script src="../journey/words.js?v=20261224234549"></script>
-<script src="picks.js?v=20261224234549"></script>
-<script src="../journey/curious.js?v=20261224234549"></script>
-<script src="../journey/paths.js?v=20261224234549"></script>
+<script src="../journey/words.js?v=20261225001043"></script>
+<script src="picks.js?v=20261225001043"></script>
+<script src="../journey/curious.js?v=20261225001043"></script>
+<script src="../journey/paths.js?v=20261225001043"></script>
+<script src="../journey/typed.js?v=20261225001043"></script>
 <script>
 (() => {
   const PARTS = Object.keys(PATH), page = document.getElementById("page");
@@ -101,7 +102,7 @@ footer{margin-top:44px;color:var(--soft);font-size:15px}
 
   function closest() {
     const guess = nearest(typed), t = TRAITS.find(x => x.id === guess);
-    const others = TRAITS.filter(x => x !== t).map(x => `<button data-act="base" data-v="${x.id}"><b>${x.word}</b><span>${x.says}</span></button>`).join("");
+    const others = TRAITS.filter(x => x !== t && !x.typed).map(x => `<button data-act="base" data-v="${x.id}"><b>${x.word}</b><span>${x.says}</span></button>`).join("");
     page.innerHTML = `<h1>${safe(typed)}</h1><p class="lead">${t ? `We’d start you with things from <b>${t.word}</b>. From there, your answers make it your own.` : "Good one. Which of these feels closest? That’s where we’ll start, and your answers make it your own."}</p>
       ${t ? `<div class="go"><button class="btn" data-act="base" data-v="${t.id}">Start with ${t.word}</button></div><h2 class="next">Or is one of these closer?</h2>` : ""}
       <div class="traits">${others}</div><button class="link back" data-act="back">Go back</button>`;
@@ -112,13 +113,17 @@ footer{margin-top:44px;color:var(--soft);font-size:15px}
   function draw() {
     // A word they typed themselves may since have become a journey here. Keep theirs if they've begun it.
     const has = w => ((read("fiveby-" + w.id) || {}).cards || []).length, listed = w => TRAITS.some(t => t.word.toLowerCase() === w.word.toLowerCase());
-    if (ownWords().some(w => listed(w) && !has(w))) saveWords(ownWords().filter(w => !listed(w) || has(w)));
+    const now = ownWords().filter(w => listed(w) && !has(w));
+    if (now.length) {
+      saveFound([...found(), ...now.map(w => TRAITS.find(t => t.word.toLowerCase() === w.word.toLowerCase())).filter(t => t.typed).map(t => t.id)]);
+      saveWords(ownWords().filter(w => !now.some(n => n.id === w.id)));
+    }
     const kept = ownWords().map(w => w.word.toLowerCase());
-    const mine = [...TRAITS.filter(t => !kept.includes(t.word.toLowerCase())), ...ownWords().map(w => ({ id: w.id, word: w.word, says: "In your own words." }))].map(t => ({ t, cards: (read("fiveby-" + t.id) || {}).cards || [] }));
+    const mine = [...TRAITS.filter(t => !kept.includes(t.word.toLowerCase()) && (!t.typed || found().includes(t.id) || has(t))), ...ownWords().map(w => ({ id: w.id, word: w.word, says: "In your own words." }))].map(t => ({ t, cards: (read("fiveby-" + t.id) || {}).cards || [] }));
     const begun = mine.filter(m => m.cards.length), total = begun.reduce((n, m) => n + m.cards.length, 0);
     const u = f => `<u data-f="${f}">${f}</u>`;
     const traits = `<div class="traits">${mine.map(({ t, cards: c }) => `<a href="../journey/#${t.id}"><b>${safe(t.word)}</b><span>${c.length ? `${c.length} ${c.length === 1 ? "thing" : "things"} so far` : t.says}</span></a>`).join("")}</div>
-      <form class="own"><label for="word">Or say it in your own words</label><div><input id="word" name="word" maxlength="24" placeholder="Creative, dependable…" autocomplete="off" autocapitalize="sentences" required><button class="btn">Go</button></div></form>`;
+      <form class="own"><label for="word">Or say it in your own words</label><div><input id="word" name="word" maxlength="24" placeholder="Creative, a good friend…" autocomplete="off" autocapitalize="sentences" required><button class="btn">Go</button></div></form>`;
     // Who they're becoming down, the parts of life across. Each square is as far as they've got.
     const life = begun.length ? `${begun.map(({ t, cards }) => `<div class="row"><b>${safe(t.word)}</b>${PARTS.map(f => {
       const c = cards.filter(x => x.f === f).pop();
@@ -126,7 +131,7 @@ footer{margin-top:44px;color:var(--soft);font-size:15px}
     page.innerHTML = (total >= 5
       ? `<h1>Your five by five</h1><p class="lead">This is what people get to see. You’re never finished, and that’s the fun of it.</p><section class="life">${life}</section><h2 class="next">How would you like to be seen?</h2>${traits}`
       : `<h1>How would you like to be seen?</h1><p class="lead">Pick one to grow into. You’ll start with five small things that show it, something to ${u("cook")}, ${u("wear")}, ${u("watch")}, ${u("play")} and ${u("read")}, and each one leads to the next.</p>${traits}${life ? `<section class="life"><h2>Your five by five</h2><p>It fills in as you go.</p>${life}</section>` : ""}`)
-      + (total || ownWords().length ? '<footer>Saved in this browser only. <button class="link" data-act="reset">Start everything over</button></footer>' : "");
+      + (total || ownWords().length || found().length ? '<footer>Saved in this browser only. <button class="link" data-act="reset">Start everything over</button></footer>' : "");
   }
   const safe = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -135,6 +140,7 @@ footer{margin-top:44px;color:var(--soft);font-size:15px}
     const w = e.target.elements.word.value.trim().replace(/\s+/g, " ").replace(/[.!]+$/, "");
     if (!w) return;
     const same = [...ownWords(), ...TRAITS].find(t => t.word.toLowerCase() === w.toLowerCase());
+    if (same && same.typed) saveFound([...found(), same.id]);
     if (same) { location.href = `../journey/#${same.id}`; return; }
     typed = cap(w); closest();
   });
@@ -148,7 +154,7 @@ footer{margin-top:44px;color:var(--soft);font-size:15px}
       return;
     }
     if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Tap again to clear everything"; return; }
-    try { [...TRAITS, ...ownWords()].forEach(t => localStorage.removeItem("fiveby-" + t.id)); localStorage.removeItem("fiveby-words"); } catch (e) {}
+    try { [...TRAITS, ...ownWords()].forEach(t => localStorage.removeItem("fiveby-" + t.id)); localStorage.removeItem("fiveby-words"); localStorage.removeItem("fiveby-found"); } catch (e) {}
     draw(); scrollTo(0, 0);
   });
   addEventListener("pageshow", e => { if (e.persisted) draw(); }); // coming back from a journey

@@ -622,7 +622,7 @@ const HOW = {
 // PATH is Curious, from curious.js. The others share its names, buttons and "liked one thing" steps.
 const PATHS = { curious: PATH };
 const OWN = { curious: { t: "Your next question", row: "Your own questions", field: "What are you wondering about now?", stay: "Stay with it until you have an answer, or a better question." } };
-for (const [id, J] of Object.entries(JOURNEYS)) {
+function build(id, J) {
   const picks = TRAITS.find(t => t.id === id).picks;
   OWN[id] = J.own;
   PATHS[id] = Object.fromEntries(Object.keys(PATH).map(f => {
@@ -638,3 +638,4 @@ for (const [id, J] of Object.entries(JOURNEYS)) {
     }];
   }));
 }
+for (const [id, J] of Object.entries(JOURNEYS)) build(id, J);
